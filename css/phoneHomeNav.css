@@ -38,9 +38,9 @@
         box-shadow: 0 10px 10px rgba(0,0,0, 0.3);
         backdrop-filter: blur(5px);
         -webkit-backdrop-filter: blur(7px);
-        padding: 0.8rem 2rem;
+        padding: 0.8rem 1.25rem;
         width: 90%; 
-        max-width: 650px; 
+        max-width: 500px; 
         margin: 0 auto;
         border-radius: 90px;
         z-index: 1000;
@@ -50,7 +50,7 @@
     #navbar ul {
         display: flex;
         justify-content: center;
-        gap: clamp(1rem, 5vw, 3rem);
+        gap: clamp(0.65rem, 4vw, 1.5rem);
         list-style: none;
         white-space: nowrap; 
         align-items: center;

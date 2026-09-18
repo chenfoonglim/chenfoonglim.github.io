@@ -46,6 +46,7 @@ img {
 #aboutMe, #portfolio, #contact {
     overflow-x: clip;
     overflow-y: clip;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .blobSpace {
@@ -112,7 +113,7 @@ img {
 
 .sectionDivider {
     border: none;
-    border-top: 1px solid #555555;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
     width: 100%;
     max-width: 900px;
     margin: 0 auto 2.5rem;
@@ -219,6 +220,210 @@ img {
     border-color: rgba(24, 182, 255, 0.35);
     color: #18B6FF;
     background: rgba(24, 182, 255, 0.05);
+}
+
+/* Approved About layout */
+#aboutMe {
+    min-height: auto;
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+    scroll-margin-top: 4rem;
+}
+
+#aboutMe > .blobSpace,
+.legacyAboutContent {
+    display: none !important;
+}
+
+#aboutInner {
+    --about-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    --about-gap: clamp(2.5rem, 7vw, 6.25rem);
+    margin-top: 0;
+    max-width: 2100px;
+}
+
+.aboutGridRow {
+    display: grid;
+    grid-template-columns: var(--about-columns);
+    gap: var(--about-gap);
+    width: 100%;
+}
+
+.aboutHeader {
+    align-items: end;
+    padding-bottom: 2.125rem;
+    border-bottom: 1px solid #484a4e;
+}
+
+.aboutHeader h1 {
+    margin: 0;
+    color: #efefee;
+    font-size: clamp(2.625rem, 6vw, 4.375rem);
+    font-weight: 300;
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+.aboutIntro {
+    width: 100%;
+    margin: 0;
+    color: #c5c7c8;
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    font-weight: 300;
+    line-height: 1.55;
+}
+
+.aboutContent {
+    padding: 2.375rem 0 2.625rem;
+}
+
+.aboutBioNew,
+.aboutDisciplines {
+    width: 100%;
+}
+
+.aboutBioNew h2,
+.aboutDisciplines h2,
+.skillsSection > h2 {
+    margin: 0 0 0.625rem;
+    color: #e1e2e2;
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.aboutBioNew > p {
+    margin: 0 0 1.375rem;
+    color: #969a9d;
+    font-size: 0.8125rem;
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+.academicResult {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    align-items: end;
+    margin-top: 1.5625rem;
+    padding: 1.125rem 0;
+    border-top: 1px solid #4c4e51;
+    border-bottom: 1px solid #3d3f42;
+}
+
+.degreeDetails {
+    margin: 0;
+    color: #898d90;
+    font-size: 0.6875rem;
+    font-weight: 300;
+    line-height: 1.55;
+}
+
+.wamResult {
+    text-align: right;
+}
+
+.wamResult strong {
+    display: block;
+    color: #48cbe9;
+    font-size: clamp(2.125rem, 4.5vw, 3.375rem);
+    font-weight: 300;
+    letter-spacing: -0.045em;
+    line-height: 0.85;
+}
+
+.wamResult span {
+    color: #85898c;
+    font-size: 0.625rem;
+}
+
+.disciplineHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.25rem;
+    margin-bottom: 1.125rem;
+}
+
+.disciplineHeading h2 {
+    margin: 0;
+    color: #eeeeed;
+    font-size: clamp(1.6875rem, 3.4vw, 2.375rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+}
+
+.disciplineHeading span {
+    color: #73777a;
+    font-size: 0.6875rem;
+}
+
+.disciplineList {
+    width: 100%;
+    border-top: 1px solid #55585b;
+}
+
+.disciplineRow {
+    display: grid;
+    grid-template-columns: 2rem minmax(8.4375rem, 0.65fr) minmax(0, 1.35fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1.0625rem 0;
+    border-bottom: 1px solid #3d3f42;
+}
+
+.disciplineNumber {
+    color: #42c8e9;
+    font-size: 0.6875rem;
+}
+
+.disciplineRow h3 {
+    margin: 0;
+    color: #e1e2e2;
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.disciplineRow p {
+    margin: 0;
+    color: #969a9d;
+    font-size: 0.6875rem;
+    font-weight: 300;
+    line-height: 1.65;
+}
+
+.skillsSection {
+    padding-top: 1.375rem;
+    border-top: 1px solid #55585b;
+}
+
+.skillsSection > h2 {
+    margin: 0;
+}
+
+.skillsGroupsNew {
+    border-top: 1px solid #3d3f42;
+}
+
+.skillGroupNew {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 0.42fr) minmax(0, 1.58fr);
+    gap: 1.375rem;
+    padding: 0.6875rem 0;
+    border-bottom: 1px solid #34363a;
+}
+
+.skillGroupNew strong {
+    color: #777c7f;
+    font-size: 0.6875rem;
+    font-weight: 500;
+}
+
+.skillGroupNew p {
+    margin: 0;
+    color: #a7aaac;
+    font-size: 0.75rem;
+    font-weight: 300;
+    line-height: 1.65;
 }
 
 
@@ -1139,4 +1344,527 @@ section#footer {
     .modal-gallery  { gap: 0.4rem; }
     .modal-body     { padding: 1.25rem; }
     .modal-title    { font-size: 1.3rem; }
+}
+
+@media (min-width: 801px) and (max-width: 1200px) {
+    #aboutInner {
+        margin-top: 0;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 800px) {
+    #aboutMe {
+        padding: 5.5rem 1.5rem 4.5rem;
+    }
+
+    #aboutInner {
+        --about-gap: clamp(1.25rem, 4vw, 2rem);
+        margin-top: 0;
+    }
+
+    .aboutHeader h1 {
+        font-size: clamp(2.375rem, 7vw, 3.25rem);
+    }
+
+    .aboutIntro {
+        font-size: clamp(0.8125rem, 2.2vw, 1rem);
+    }
+
+    .aboutBioNew > p {
+        font-size: 0.6875rem;
+    }
+
+    .disciplineHeading h2 {
+        font-size: clamp(1.5rem, 4.5vw, 2rem);
+    }
+
+    .disciplineHeading span {
+        font-size: 0.5625rem;
+    }
+
+    .disciplineRow {
+        grid-template-columns: 1.5rem minmax(5.5rem, 0.7fr) minmax(0, 1.3fr);
+        gap: 0.5rem;
+    }
+
+    .disciplineRow h3 {
+        font-size: 0.75rem;
+    }
+
+    .disciplineRow p,
+    .disciplineNumber,
+    .skillGroupNew strong {
+        font-size: 0.5625rem;
+    }
+
+    .skillGroupNew {
+        grid-template-columns: minmax(5.5rem, 0.42fr) minmax(0, 1.58fr);
+        gap: 0.75rem;
+    }
+
+    .skillGroupNew p {
+        font-size: 0.625rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #aboutMe {
+        padding: 5.5rem 1.5rem 4.5rem;
+    }
+
+    #aboutInner {
+        --about-columns: minmax(0, 1fr);
+        --about-gap: 1.625rem;
+        margin-top: 0;
+    }
+
+    .aboutHeader {
+        align-items: start;
+    }
+
+    .aboutContent {
+        padding-top: 1.875rem;
+    }
+
+    .disciplineHeading span {
+        display: none;
+    }
+
+    .disciplineRow {
+        grid-template-columns: 1.75rem minmax(0, 1fr);
+    }
+
+    .disciplineRow p {
+        grid-column: 2;
+    }
+
+    .skillsSection {
+        gap: 0.75rem;
+    }
+
+    .skillGroupNew {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+    }
+}
+
+/* About: one document grid instead of separate floating text blocks */
+#aboutInner {
+    --about-columns: minmax(12rem, 0.45fr) minmax(0, 1.55fr);
+    --about-gap: clamp(3rem, 7vw, 7rem);
+    max-width: 1320px;
+}
+
+.aboutHeader,
+.aboutBioNew,
+.aboutDisciplines,
+.skillsSection {
+    display: grid;
+    grid-template-columns: var(--about-columns);
+    column-gap: var(--about-gap);
+    row-gap: 0;
+    width: 100%;
+}
+
+.aboutHeader {
+    padding: 2.5rem 0;
+}
+
+.aboutHeader h1 {
+    font-size: clamp(2.625rem, 5vw, 3.75rem);
+    white-space: nowrap;
+}
+
+.aboutContent {
+    display: block;
+    padding: 0;
+}
+
+.aboutBioNew,
+.aboutDisciplines,
+.skillsSection {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid #484a4e;
+}
+
+.aboutBioNew h2,
+.skillsSection > h2 {
+    margin: 0;
+}
+
+.aboutBioNew > p {
+    grid-column: 2;
+    margin: 0;
+    color: #a5a8aa;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+}
+
+.academicResult {
+    grid-column: 2;
+    margin-top: 1.75rem;
+}
+
+.aboutDisciplines {
+    align-items: start;
+}
+
+.disciplineHeading {
+    display: block;
+    margin: 0;
+}
+
+.disciplineHeading h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.05;
+}
+
+.disciplineHeading span {
+    display: block;
+    margin-top: 0.75rem;
+}
+
+.disciplineList {
+    grid-column: 2;
+}
+
+.skillsSection {
+    border-top: 0;
+}
+
+.skillsGroupsNew {
+    grid-column: 2;
+}
+
+@media (max-width: 680px) {
+    #aboutInner {
+        --about-columns: minmax(0, 1fr);
+        --about-gap: 1.25rem;
+    }
+
+    .aboutHeader,
+    .aboutBioNew,
+    .aboutDisciplines,
+    .skillsSection {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.25rem;
+    }
+
+    .aboutBioNew > p,
+    .academicResult,
+    .disciplineList,
+    .skillsGroupsNew {
+        grid-column: 1;
+    }
+
+    .aboutHeader,
+    .aboutBioNew,
+    .aboutDisciplines,
+    .skillsSection {
+        padding: 2rem 0;
+    }
+
+    .aboutHeader h1 {
+        font-size: clamp(2.5rem, 10vw, 3.5rem);
+        white-space: normal;
+    }
+
+    .aboutIntro {
+        font-size: 1rem;
+    }
+
+    .aboutBioNew > p {
+        font-size: 0.875rem;
+    }
+
+    .disciplineRow {
+        grid-template-columns: 1.75rem minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .disciplineRow p {
+        grid-column: 2;
+    }
+
+    .disciplineRow h3 {
+        font-size: 0.875rem;
+    }
+
+    .disciplineRow p,
+    .disciplineNumber,
+    .skillGroupNew strong {
+        font-size: 0.6875rem;
+    }
+
+    .skillGroupNew {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    .skillGroupNew p {
+        font-size: 0.75rem;
+    }
+}
+
+/* About: readable, grouped cards */
+#aboutInner {
+    max-width: 1280px;
+}
+
+.aboutHeader {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.6fr) minmax(0, 1.4fr);
+    column-gap: clamp(3rem, 7vw, 7rem);
+    align-items: end;
+    padding: 2rem 0 2.25rem;
+    border: 0;
+}
+
+.aboutHeader h1 {
+    font-size: clamp(3.25rem, 5vw, 4.25rem);
+    line-height: 0.95;
+    white-space: nowrap;
+}
+
+.aboutIntro {
+    max-width: 47rem;
+    color: #d0d2d3;
+    font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+    line-height: 1.55;
+}
+
+.aboutContent {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.35fr);
+    gap: 1.5rem;
+    padding: 0;
+}
+
+.aboutBioNew,
+.aboutDisciplines,
+.skillsSection {
+    display: block;
+    min-width: 0;
+    padding: clamp(1.75rem, 3vw, 2.25rem);
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 1.25rem;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.12);
+}
+
+.aboutBioNew h2,
+.aboutDisciplines h2,
+.skillsSection > h2 {
+    margin: 0;
+    color: #f0f1f1;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.aboutBioNew > p {
+    grid-column: auto;
+    margin: 1.25rem 0 2rem;
+    color: #b8bbbd;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+.academicResult {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    align-items: end;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    border-bottom: 0;
+}
+
+.degreeDetails {
+    color: #aeb1b3;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.wamResult strong {
+    font-size: clamp(3.25rem, 5vw, 4rem);
+}
+
+.wamResult span {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+}
+
+.disciplineHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin: 0 0 1.75rem;
+}
+
+.disciplineHeading h2 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.disciplineHeading span {
+    display: block;
+    margin: 0;
+    color: #929699;
+    font-size: 0.875rem;
+}
+
+.disciplineList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
+    width: 100%;
+    border: 0;
+}
+
+.disciplineRow {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.45rem 0.75rem;
+    align-items: baseline;
+    padding: 0;
+    border: 0;
+}
+
+.disciplineNumber {
+    color: #4bcbed;
+    font-size: 0.875rem;
+}
+
+.disciplineRow h3 {
+    color: #e8e9e9;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.disciplineRow p {
+    grid-column: 2;
+    color: #aeb1b3;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.skillsSection {
+    display: grid;
+    grid-template-columns: minmax(11rem, 0.35fr) minmax(0, 1.65fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    margin-top: 1.5rem;
+}
+
+.skillsGroupsNew {
+    grid-column: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 3rem;
+    border: 0;
+}
+
+.skillGroupNew {
+    display: block;
+    padding: 0;
+    border: 0;
+}
+
+.skillGroupNew strong {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: #eef0f0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.skillGroupNew p {
+    color: #b2b5b7;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+    .aboutHeader {
+        grid-template-columns: minmax(12rem, 0.65fr) minmax(0, 1.35fr);
+        column-gap: 2.5rem;
+    }
+
+    .aboutContent {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .skillsSection {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .aboutHeader {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.25rem;
+        padding: 1.5rem 0 2rem;
+    }
+
+    .aboutHeader h1 {
+        font-size: clamp(2.75rem, 13vw, 3.5rem);
+        white-space: normal;
+    }
+
+    .aboutIntro,
+    .aboutBioNew > p {
+        font-size: 1rem;
+    }
+
+    .aboutBioNew,
+    .aboutDisciplines,
+    .skillsSection {
+        padding: 1.5rem;
+        border-radius: 1rem;
+    }
+
+    .disciplineHeading {
+        display: block;
+        margin-bottom: 1.75rem;
+    }
+
+    .disciplineHeading span {
+        margin-top: 0.5rem;
+    }
+
+    .disciplineList,
+    .skillsGroupsNew {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .disciplineRow h3 {
+        font-size: 1.0625rem;
+    }
+
+    .disciplineRow p,
+    .skillGroupNew p {
+        font-size: 0.9375rem;
+    }
+
+    .disciplineNumber,
+    .skillGroupNew strong {
+        font-size: 0.875rem;
+    }
+
+    .academicResult {
+        gap: 1rem;
+    }
+
+    .degreeDetails {
+        font-size: 0.8125rem;
+    }
 }

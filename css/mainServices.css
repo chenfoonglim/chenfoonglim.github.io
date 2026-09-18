@@ -2,6 +2,28 @@
     background-color: #FFFFFF04;
 }
 
+#aboutServices {
+    margin-top: 3.5rem;
+}
+
+.mergedSectionDivider {
+    margin-bottom: 2.5rem;
+}
+
+.mergedServicesHeader {
+    max-width: 680px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.mergedServicesHeader .subHeading {
+    margin-bottom: 0.75rem;
+}
+
+.mergedServicesHeader .bodyText {
+    margin-bottom: 0;
+}
+
 #serviceTitle{
     display: flex;
     align-items: center;
@@ -31,7 +53,7 @@
     flex-direction: row;
     flex-wrap: nowrap;
     height: auto;
-    width: 92%;
+    width: 100%;
     justify-content: center;
     align-items: stretch;
     margin: 0 auto;
@@ -125,6 +147,10 @@
 }
 
 @media (max-width: 800px) {
+    #aboutServices {
+        margin-top: 2.5rem;
+    }
+
     #sBoxes {
         flex-wrap: wrap;
         height: auto;

@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio - Chen Foong</title>
     <link rel="icon" href="content/icon.png">
-    <link href="css/mainHomeNav.css" rel="stylesheet">
-    <link href="css/phoneHomeNav.css" rel="stylesheet">
-    <link href="css/tabletHomeNav.css" rel="stylesheet">
+    <link href="css/mainHomeNav.css?v=20260918-2" rel="stylesheet">
+    <link href="css/phoneHomeNav.css?v=20260918-2" rel="stylesheet">
+    <link href="css/tabletHomeNav.css?v=20260918-2" rel="stylesheet">
     <link href="css/mainServices.css" rel="stylesheet">
-    <link href="css/mainContent.css" rel="stylesheet">
+    <link href="css/mainContent.css?v=20260918-3" rel="stylesheet">
 
 </head>
 <body>
@@ -18,7 +18,6 @@
     <nav id="navbar">
         <ul>
             <li><a href="#home" class="navLink">Home</a></li>
-            <li><a href="#services" class="navLink">Services</a></li>
             <li><a href="#aboutMe" class="navLink">About Me</a></li>
             <li><a href="#portfolio" class="navLink">Portfolio</a></li>
             <li><a href="#contact" class="navLink">Contact Me</a></li>
@@ -100,34 +99,122 @@
         </div>
         
     </section>
-    <section id="services">
-        <div id="stickySpace">
-            <svg xmlns="http://www.w3.org/2000/svg" width="818" height="693" viewBox="0 0 818 693" fill="none" id="serviceBG">
-               <g filter="url(#filter0_f_1_8)">
-                   <path d="M250.916 149C381.916 191 329.159 99 421.159 99C539.659 99 493.978 208.899 619.159 204.755C744.339 200.611 748.659 305.503 646.659 362.255C544.658 419.008 629.22 492.372 581.416 540.427C526.014 596.121 487.458 540.427 408.902 540.427C330.345 540.427 263.916 643.497 165.916 563.255C67.9157 483.014 253.159 410.255 148.159 341.755C43.1586 273.255 119.916 107 250.916 149Z" fill="url(#paint0_linear_1_8)"/>
-               </g>
-               <defs>
-                   <filter id="filter0_f_1_8" x="0" y="0" width="817.52" height="692.83" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                       <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                       <!-- <feGaussianBlur stdDeviation="49.5" result="effect1_foregroundBlur_1_8"/> -->
-                   </filter>
-                   <linearGradient id="paint0_linear_1_8" x1="330.793" y1="153.645" x2="694.967" y2="507.355" gradientUnits="userSpaceOnUse">
-                       <stop stop-color="#00FFFF" stop-opacity="0.05"/>
-                       <stop offset="1" stop-color="#209BFF" stop-opacity="0.05"/>
-                   </linearGradient>
-               </defs>
-                       
-               </svg>
-            
+    <!-- ======== ABOUT ME ======== -->
+    <section id="aboutMe">
+        <div class="blobSpace blobLeft">
+            <svg class="stickyBlobSVG" xmlns="http://www.w3.org/2000/svg" width="818" height="693" viewBox="0 0 818 693" fill="none">
+                <g filter="url(#filterAbout)">
+                    <path d="M250.916 149C381.916 191 329.159 99 421.159 99C539.659 99 493.978 208.899 619.159 204.755C744.339 200.611 748.659 305.503 646.659 362.255C544.658 419.008 629.22 492.372 581.416 540.427C526.014 596.121 487.458 540.427 408.902 540.427C330.345 540.427 263.916 643.497 165.916 563.255C67.9157 483.014 253.159 410.255 148.159 341.755C43.1586 273.255 119.916 107 250.916 149Z" fill="url(#paintAbout)"/>
+                </g>
+                <defs>
+                    <filter id="filterAbout" x="0" y="0" width="817.52" height="692.83" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                        <feGaussianBlur stdDeviation="49.5" result="effectAbout"/>
+                    </filter>
+                    <linearGradient id="paintAbout" x1="330.793" y1="153.645" x2="694.967" y2="507.355" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#00FFFF" stop-opacity="0.07"/>
+                        <stop offset="1" stop-color="#209BFF" stop-opacity="0.07"/>
+                    </linearGradient>
+                </defs>
+            </svg>
         </div>
-        <div id="serviceContent">
+        <div id="aboutInner" class="sectionInner">
+            <header class="aboutGridRow aboutHeader">
+                <h1>About me</h1>
+                <p class="aboutIntro">I'm Sam, a Computer Science and Cybersecurity graduate from UWA. My work sits between software development and visual design.</p>
+            </header>
 
-            <div id="serviceTitle">
-                <h1>Services</h1>
-                <h2>Code, Design and everything in between</h2>
+            <div class="aboutGridRow aboutContent">
+                <div class="aboutBioNew">
+                    <h2>A little background</h2>
+                    <p>I've built full-stack websites, mobile apps and desktop software; worked directly with clients; and made tools for students. Outside of code, I was Creative Assistant Director for UWA's Malaysian Cultural Society, where I designed posters, merchandise and promotional material.</p>
+                    <div class="academicResult">
+                        <p class="degreeDetails">Bachelor of Science<br>Computer Science &amp; Cybersecurity<br>University of Western Australia · 2026</p>
+                        <div class="wamResult"><strong>83.0</strong><span>WAM</span></div>
+                    </div>
+                </div>
+
+                <div class="aboutDisciplines">
+                    <div class="disciplineHeading">
+                        <h2>Four disciplines</h2>
+                        <span>What I work across</span>
+                    </div>
+                    <div class="disciplineList">
+                        <div class="disciplineRow"><span class="disciplineNumber">01</span><h3>Web development</h3><p>Full-stack websites and interfaces using React, TypeScript, PHP and Supabase.</p></div>
+                        <div class="disciplineRow"><span class="disciplineNumber">02</span><h3>Software development</h3><p>Mobile and desktop applications using React Native, Java, Python and Swift.</p></div>
+                        <div class="disciplineRow"><span class="disciplineNumber">03</span><h3>Cybersecurity</h3><p>Security-aware thinking informed by my degree and applied throughout development.</p></div>
+                        <div class="disciplineRow"><span class="disciplineNumber">04</span><h3>Art &amp; design</h3><p>Posters, merchandise, interfaces and illustration using Figma, Affinity and Procreate.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="aboutGridRow skillsSection">
+                <h2>Skills &amp; tools</h2>
+                <div class="skillsGroupsNew">
+                    <div class="skillGroupNew"><strong>Languages</strong><p>Python · Java · TypeScript · JavaScript · Swift · HTML · CSS · PHP</p></div>
+                    <div class="skillGroupNew"><strong>Frameworks &amp; app development</strong><p>React · Next.js · React Native · JavaFX · Flask · SQLAlchemy · ChatGPT API integration</p></div>
+                    <div class="skillGroupNew"><strong>Backend &amp; data</strong><p>Supabase · MySQL · SQLite</p></div>
+                    <div class="skillGroupNew"><strong>Workflow</strong><p>Git · OOP · Agile · Microsoft Excel · Google Sheets</p></div>
+                    <div class="skillGroupNew"><strong>Design</strong><p>UI/UX Design · Figma · Photoshop · Canva · Procreate · Affinity</p></div>
+                </div>
+            </div>
+
+            <div class="sectionHeader legacyAboutContent">
+                <h1 class="sectionTitle">About Me</h1>
+                <p class="sectionSubtitle">Computer Science and Cybersecurity graduate from UWA, working across software development, cybersecurity, and creative design.</p>
             </div>
             <hr class="sectionDivider">
+            <div id="aboutGrid" class="legacyAboutContent">
+                <div id="aboutBio">
+                    <h2 class="subHeading">Who I Am</h2>
+                    <p class="bodyText">I graduated in Computer Science and Cybersecurity from UWA with a WAM of 83.0, with hands-on experience across full-stack web, mobile (React Native), and desktop development. I've worked directly with real clients, shipped a hackathon project under tight deadlines, and built software designed for students.</p>
+                    <p class="bodyText">Outside of code, I served as Creative Assistant Director for UWA's Malaysian Cultural Society, designing event posters, merchandise, and promotional materials. I also create digital illustrations under <em style="color:#959595">@floofing_doodles</em> on Instagram.</p>
+                </div>
+                <div id="aboutSkills">
+                    <h2 class="subHeading">Skills &amp; Tools</h2>
+                    <div class="skillsGroup">
+                        <p class="skillsLabel">Tech</p>
+                        <div class="skillsGrid">
+                            <span class="skillTag">Python</span>
+                            <span class="skillTag">Java</span>
+                            <span class="skillTag">TypeScript</span>
+                            <span class="skillTag">JavaScript</span>
+                            <span class="skillTag">Swift</span>
+                            <span class="skillTag">HTML / CSS</span>
+                            <span class="skillTag">React</span>
+                            <span class="skillTag">Next.js</span>
+                            <span class="skillTag">React Native</span>
+                            <span class="skillTag">JavaFX</span>
+                            <span class="skillTag">PHP</span>
+                            <span class="skillTag">Supabase</span>
+                            <span class="skillTag">MySQL</span>
+                            <span class="skillTag">Microsoft Excel</span>
+                            <span class="skillTag">Google Sheets</span>
+                            <span class="skillTag">Git</span>
+                            <span class="skillTag">OOP</span>
+                            <span class="skillTag">Agile</span>
+                            <span class="skillTag">UI/UX Design</span>
+                        </div>
+                    </div>
+                    <div class="skillsGroup">
+                        <p class="skillsLabel">Design</p>
+                        <div class="skillsGrid">
+                            <span class="skillTag">Figma</span>
+                            <span class="skillTag">Photoshop</span>
+                            <span class="skillTag">Canva</span>
+                            <span class="skillTag">Procreate</span>
+                            <span class="skillTag">Affinity</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="aboutServices" class="legacyAboutContent">
+                <hr class="sectionDivider mergedSectionDivider">
+                <div class="mergedServicesHeader">
+                    <h2 class="subHeading">What I Do</h2>
+                    <p class="bodyText">I work across software development, web development, cybersecurity, and visual design.</p>
+                </div>
             <div id="sBoxes">
 
                 <!-- Web Development -->
@@ -193,86 +280,15 @@
                         </svg>
                     </div>
                     <div class="serviceType">Cybersecurity</div>
-                    <div class="serviceDescription">Security-aware software design, backed by a CS and Cybersecurity degree from UWA, graduating 2026.</div>
+                    <div class="serviceDescription">Security-aware software design, backed by a CS and Cybersecurity degree from UWA, completed in 2026.</div>
                 </a>
 
             </div>
-        </div>
 
-    </section>
-    <!-- ======== ABOUT ME ======== -->
-    <section id="aboutMe">
-        <div class="blobSpace blobLeft">
-            <svg class="stickyBlobSVG" xmlns="http://www.w3.org/2000/svg" width="818" height="693" viewBox="0 0 818 693" fill="none">
-                <g filter="url(#filterAbout)">
-                    <path d="M250.916 149C381.916 191 329.159 99 421.159 99C539.659 99 493.978 208.899 619.159 204.755C744.339 200.611 748.659 305.503 646.659 362.255C544.658 419.008 629.22 492.372 581.416 540.427C526.014 596.121 487.458 540.427 408.902 540.427C330.345 540.427 263.916 643.497 165.916 563.255C67.9157 483.014 253.159 410.255 148.159 341.755C43.1586 273.255 119.916 107 250.916 149Z" fill="url(#paintAbout)"/>
-                </g>
-                <defs>
-                    <filter id="filterAbout" x="0" y="0" width="817.52" height="692.83" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                        <feGaussianBlur stdDeviation="49.5" result="effectAbout"/>
-                    </filter>
-                    <linearGradient id="paintAbout" x1="330.793" y1="153.645" x2="694.967" y2="507.355" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#00FFFF" stop-opacity="0.07"/>
-                        <stop offset="1" stop-color="#209BFF" stop-opacity="0.07"/>
-                    </linearGradient>
-                </defs>
-            </svg>
-        </div>
-        <div id="aboutInner" class="sectionInner">
-            <div class="sectionHeader">
-                <h1 class="sectionTitle">About Me</h1>
-                <p class="sectionSubtitle">Final-year Computer Science and Cybersecurity student at UWA, with a genuine interest in both software development and creative design.</p>
             </div>
-            <hr class="sectionDivider">
-            <div id="aboutGrid">
-                <div id="aboutBio">
-                    <h2 class="subHeading">Who I Am</h2>
-                    <p class="bodyText">I'm studying CS and Cybersecurity at UWA (WAM 83.5), with hands-on experience across full-stack web, mobile (React Native), and desktop development. I've worked directly with real clients, shipped a hackathon project under tight deadlines, and built software designed for students.</p>
-                    <p class="bodyText">Outside of code, I served as Creative Assistant Director for UWA's Malaysian Cultural Society, designing event posters, merchandise, and promotional materials. I also create digital illustrations under <em style="color:#959595">@floofing_doodles</em> on Instagram.</p>
-                </div>
-                <div id="aboutSkills">
-                    <h2 class="subHeading">Skills &amp; Tools</h2>
-                    <div class="skillsGroup">
-                        <p class="skillsLabel">Tech</p>
-                        <div class="skillsGrid">
-                            <span class="skillTag">Python</span>
-                            <span class="skillTag">Java</span>
-                            <span class="skillTag">TypeScript</span>
-                            <span class="skillTag">JavaScript</span>
-                            <span class="skillTag">Swift</span>
-                            <span class="skillTag">HTML / CSS</span>
-                            <span class="skillTag">React</span>
-                            <span class="skillTag">Next.js</span>
-                            <span class="skillTag">React Native</span>
-                            <span class="skillTag">JavaFX</span>
-                            <span class="skillTag">PHP</span>
-                            <span class="skillTag">Supabase</span>
-                            <span class="skillTag">MySQL</span>
-                            <span class="skillTag">Microsoft Excel</span>
-                            <span class="skillTag">Google Sheets</span>
-                            <span class="skillTag">Git</span>
-                            <span class="skillTag">OOP</span>
-                            <span class="skillTag">Agile</span>
-                            <span class="skillTag">UI/UX Design</span>
-                        </div>
-                    </div>
-                    <div class="skillsGroup">
-                        <p class="skillsLabel">Design</p>
-                        <div class="skillsGrid">
-                            <span class="skillTag">Figma</span>
-                            <span class="skillTag">Photoshop</span>
-                            <span class="skillTag">Canva</span>
-                            <span class="skillTag">Procreate</span>
-                            <span class="skillTag">Affinity</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="aboutStats">
+            <div id="aboutStats" class="legacyAboutContent">
                 <div class="statCard">
-                    <h3 class="statNum">83.5</h3>
+                    <h3 class="statNum">83.0</h3>
                     <p class="statLabel">WAM at UWA</p>
                 </div>
                 <div class="statCard">
@@ -281,7 +297,7 @@
                 </div>
                 <div class="statCard">
                     <h3 class="statNum">2026</h3>
-                    <p class="statLabel">Graduating</p>
+                    <p class="statLabel">Graduated</p>
                 </div>
             </div>
         </div>
