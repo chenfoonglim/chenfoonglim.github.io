@@ -9,10 +9,20 @@
     <link href="css/phoneHomeNav.css?v=20260918-2" rel="stylesheet">
     <link href="css/tabletHomeNav.css?v=20260918-2" rel="stylesheet">
     <link href="css/mainServices.css" rel="stylesheet">
-    <link href="css/mainContent.css?v=20260918-3" rel="stylesheet">
+    <link href="css/mainContent.css?v=20260918-19" rel="stylesheet">
 
 </head>
 <body>
+
+    <svg class="interactiveFilterDefs" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="interactiveGoo" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="13" result="gooBlur" />
+                <feColorMatrix in="gooBlur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="gooShape" />
+                <feComposite in="SourceGraphic" in2="gooShape" operator="atop" />
+            </filter>
+        </defs>
+    </svg>
 
 
     <nav id="navbar">
@@ -120,14 +130,14 @@
             </svg>
         </div>
         <div id="aboutInner" class="sectionInner">
-            <header class="aboutGridRow aboutHeader">
+            <header class="aboutHeader">
                 <h1>About me</h1>
-                <p class="aboutIntro">I'm Sam, a Computer Science and Cybersecurity graduate from UWA. My work sits between software development and visual design.</p>
             </header>
 
             <div class="aboutGridRow aboutContent">
                 <div class="aboutBioNew">
                     <h2>A little background</h2>
+                    <p class="aboutLead">I'm Sam, a Computer Science and Cybersecurity graduate from UWA. My work sits between software development and visual design.</p>
                     <p>I've built full-stack websites, mobile apps and desktop software; worked directly with clients; and made tools for students. Outside of code, I was Creative Assistant Director for UWA's Malaysian Cultural Society, where I designed posters, merchandise and promotional material.</p>
                     <div class="academicResult">
                         <p class="degreeDetails">Bachelor of Science<br>Computer Science &amp; Cybersecurity<br>University of Western Australia · 2026</p>
@@ -680,6 +690,7 @@
 
     <script src="js/navColorChange.js"></script>
     <script src="js/portfolio.js"></script>
+    <script src="js/interactiveBackground.js?v=20260918-29"></script>
     <script>
         /* Basic image protection — disables right-click save and drag-to-desktop */
         document.addEventListener('contextmenu', function(e) {
