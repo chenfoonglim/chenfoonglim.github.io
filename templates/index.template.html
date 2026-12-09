@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <link rel="icon" href="content/icon.png">
+
+    <!-- Font: Jost, the site's only typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&display=swap">
+
+    <!-- Styles, in order: variables, base, layout, components, sections.
+         Each "asset" placeholder becomes the file path plus a version
+         fingerprint, so browsers re-download a file only when it changes (see build.py). -->
+    <link rel="stylesheet" href="{{asset css/tokens.css}}">
+    <link rel="stylesheet" href="{{asset css/base.css}}">
+    <link rel="stylesheet" href="{{asset css/layout.css}}">
+    <link rel="stylesheet" href="{{asset css/components/panel.css}}">
+    <link rel="stylesheet" href="{{asset css/components/nav.css}}">
+    <link rel="stylesheet" href="{{asset css/components/buttons.css}}">
+    <link rel="stylesheet" href="{{asset css/components/tags.css}}">
+    <link rel="stylesheet" href="{{asset css/components/forms.css}}">
+    <link rel="stylesheet" href="{{asset css/components/dialogs.css}}">
+    <link rel="stylesheet" href="{{asset css/sections/hero.css}}">
+    <link rel="stylesheet" href="{{asset css/sections/about.css}}">
+    <link rel="stylesheet" href="{{asset css/sections/portfolio.css}}">
+    <link rel="stylesheet" href="{{asset css/sections/contact.css}}">
+    <link rel="stylesheet" href="{{asset css/sections/footer.css}}">
+</head>
+<body>
+    <!-- Interactive dot grid behind the whole page (js/features/dot-field.js) -->
+    <canvas class="dot-field" id="dot-field" aria-hidden="true"></canvas>
+
+    <nav class="site-nav" aria-label="Sections">
+        <ul class="site-nav-list">
+            {{nav}}
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Section ids (home, aboutMe, portfolio, contact) are kept from the old
+             site so links people already have to e.g. chenfoong.com/#portfolio still work. -->
+        <section class="hero" id="home">
+            <div class="hero-layout">
+                {{hero}}
+            </div>
+        </section>
+
+        <section class="section section-about" id="aboutMe">
+            <div class="container">
+                {{about}}
+            </div>
+        </section>
+
+        <section class="section section-portfolio" id="portfolio">
+            <div class="container container-wide">
+                {{portfolio}}
+            </div>
+        </section>
+
+        <section class="section section-contact" id="contact">
+            <div class="container">
+                {{contact}}
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>{{copyright}}</p>
+    </footer>
+
+    <!-- Project details: filled in by js/features/project-dialog.js -->
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+        <div class="project-dialog-card">
+            <button class="icon-button project-dialog-close" type="button" data-close-dialog aria-label="Close">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#close"></use></svg>
+            </button>
+            <div class="project-dialog-gallery" id="project-dialog-gallery"></div>
+            <div class="project-dialog-body">
+                <div class="project-dialog-meta">
+                    <ul class="tag-list" id="project-dialog-tags" aria-label="Type and tools"></ul>
+                    <span class="project-dialog-year" id="project-dialog-year"></span>
+                </div>
+                <h2 class="project-dialog-title" id="project-dialog-title"></h2>
+                <p class="project-dialog-description" id="project-dialog-description"></p>
+                <div class="project-dialog-links" id="project-dialog-links"></div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Full-screen image viewer: js/features/lightbox.js -->
+    <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+        <button class="icon-button lightbox-close" type="button" data-close-dialog aria-label="Close image viewer">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#close"></use></svg>
+        </button>
+        <button class="icon-button lightbox-arrow lightbox-previous" type="button" id="lightbox-previous" aria-label="Previous image">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#chevron-left"></use></svg>
+        </button>
+        <div class="lightbox-track" id="lightbox-track"></div>
+        <button class="icon-button lightbox-arrow lightbox-next" type="button" id="lightbox-next" aria-label="Next image">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#chevron-right"></use></svg>
+        </button>
+    </dialog>
+
+    <!-- Contact form result: js/features/contact-form.js -->
+    <dialog class="form-result" id="form-result" aria-labelledby="form-result-title">
+        <div class="form-result-card">
+            <svg class="form-result-icon" id="form-result-icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#success"></use></svg>
+            <h2 class="form-result-title" id="form-result-title"></h2>
+            <p class="form-result-message" id="form-result-message"></p>
+            <button class="form-result-button" type="button" data-close-dialog>OK</button>
+        </div>
+    </dialog>
+
+    <!-- Text the scripts need (roles, project details, form messages), written by build.py -->
+    <script type="application/json" id="page-data">
+        {{pageData}}
+    </script>
+    <script type="module" src="{{asset js/main.js}}"></script>
+</body>
+</html>

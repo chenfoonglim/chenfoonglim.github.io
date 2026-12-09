@@ -1,0 +1,68 @@
+/* ============================================================
+   tokens.css: every colour, font and corner size the site uses.
+   Change the look here; the other CSS files only use these names.
+
+   Breakpoints (CSS variables can't be used inside @media, so they
+   are written as numbers in each file):
+     phone    up to 800px      (the default styles: mobile-first)
+     tablet   801px and up     @media (min-width: 801px)
+     desktop  1201px and up    @media (min-width: 1201px)
+   A few components also use 601px and 901px for in-between widths.
+
+   Contrast (WCAG): body text 16.7:1, muted text ≥ 4.8:1,
+   accent 8.8:1, button text 8.4:1. Keep body text at 4.5:1 or more.
+   ============================================================ */
+
+:root {
+    /* Backgrounds */
+    --color-background: #0f1114;          /* graphite page background */
+    --color-background-footer: #0c0e10;
+    --color-surface: #1a1d22;             /* solid panels, the photo disc */
+
+    /* Text, from strongest to faintest */
+    --color-text: #eef1f5;
+    --color-text-secondary: #aab2bc;
+    --color-text-muted: #87909b;
+    --color-text-faint: #808994;          /* years, small labels */
+
+    /* Accent: desaturated denim blue */
+    --color-accent: #8fb3e8;
+    --color-accent-light: #a9c4ee;        /* start of the accent gradient */
+    --color-on-accent: #0d1726;           /* text on an accent-coloured button */
+    --color-error: #ff4d4d;
+
+    --color-line: #262a31;
+
+    /* The same colours as r g b numbers, for see-through versions:
+       rgb(var(--ink-rgb) / 0.1) is the text colour at 10% opacity. */
+    --ink-rgb: 236 241 247;
+    --accent-rgb: 143 179 232;
+    --surface-rgb: 26 29 34;
+
+    --gradient-accent: linear-gradient(90deg, var(--color-accent-light) 0.34%, var(--color-accent) 90.34%);
+
+    /* Glass panels: a faint fill, a blur of what's behind, and a hairline edge */
+    --glass-fill: linear-gradient(180deg, rgb(var(--ink-rgb) / 0.045), rgb(var(--ink-rgb) / 0.015));
+    --glass-blur: blur(14px) saturate(160%);
+    --glass-edge: inset 0 0 0 0.5px rgb(var(--ink-rgb) / 0.09);
+
+    /* Hover / active / focus highlight: a 1px accent line, no glow */
+    --highlight-ring: 0 0 0 1px rgb(var(--accent-rgb) / 0.7);
+
+    /* Type */
+    --font-family: 'Jost', system-ui, sans-serif;
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+
+    /* Corners */
+    --radius-small: 5px;      /* tags */
+    --radius-medium: 8px;     /* buttons, inputs, tabs */
+    --radius-large: 12px;     /* panels and cards */
+    --radius-pill: 90px;      /* the nav bar */
+
+    /* Dot field canvas (read by js/features/dot-field.js) */
+    --dot-color: #8e98a4;
+    --dot-opacity: 0.16;
+}

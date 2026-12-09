@@ -1,0 +1,348 @@
+/* ============================================================
+   dialogs.css: the three pop-ups, all native <dialog> elements
+   (the browser handles Esc, focus and the dimmed background):
+     .project-dialog   project details with an image strip
+     .lightbox         full-screen image viewer
+     .form-result      "Message sent" / "Something went wrong"
+   ============================================================ */
+
+dialog {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--color-text);
+}
+
+@keyframes dialog-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Project dialog ── */
+
+.project-dialog {
+    width: calc(100% - 2rem);
+    max-width: 780px;
+    max-height: 88vh;
+    margin: auto;
+    overflow: visible;
+}
+
+.project-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+}
+
+.project-dialog-card {
+    position: relative;
+    max-height: 88vh;
+    overflow-y: auto;
+    border: 1px solid rgb(var(--ink-rgb) / 0.08);
+    border-radius: var(--radius-large);
+    background: linear-gradient(160deg, rgb(var(--surface-rgb) / 0.62), rgb(var(--surface-rgb) / 0.72));
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: var(--glass-edge), 0 30px 60px rgba(0, 0, 0, 0.6);
+    scrollbar-width: thin;
+}
+
+.project-dialog[open] .project-dialog-card {
+    animation: dialog-appear 0.25s ease;
+}
+
+.project-dialog-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 1;
+    width: 2.2rem;
+    height: 2.2rem;
+}
+
+.project-dialog-close .icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Horizontal strip of project images; each opens the lightbox */
+.project-dialog-gallery {
+    display: flex;
+    gap: 0.75rem;
+    margin: 1.5rem 1.5rem 0;
+    overflow-x: auto;
+    border-radius: 1rem;
+    scrollbar-width: none;
+}
+
+.project-dialog-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.project-dialog-image-button {
+    flex-shrink: 0;
+    height: 220px;
+    padding: 0;
+    border: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: none;
+    cursor: zoom-in;
+    transition: opacity 0.2s ease;
+}
+
+.project-dialog-image-button:hover {
+    opacity: 0.85;
+}
+
+.project-dialog-image-button img {
+    width: auto;
+    height: 100%;
+    max-width: none;
+}
+
+.project-dialog-body {
+    padding: 1.75rem;
+}
+
+.project-dialog-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.project-dialog-year {
+    color: var(--color-text-faint);
+    font-size: 0.85rem;
+    font-weight: var(--font-weight-light);
+}
+
+.project-dialog-title {
+    margin-bottom: 1rem;
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.03em;
+}
+
+.project-dialog-description {
+    margin-bottom: 1.5rem;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    font-weight: var(--font-weight-light);
+    line-height: 1.8;
+}
+
+.project-dialog-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+}
+
+/* Projects without links don't show an empty divider line */
+.project-dialog-links:empty {
+    display: none;
+}
+
+/* ── Lightbox ── */
+
+.lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    max-height: none;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.92);
+}
+
+.lightbox::backdrop {
+    background: transparent;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+}
+
+.lightbox-track {
+    display: flex;
+    width: 100vw;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.lightbox-track::-webkit-scrollbar {
+    display: none;
+}
+
+.lightbox-slide {
+    display: flex;
+    flex: 0 0 100vw;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+.lightbox-slide img {
+    max-height: 80vh;
+    border-radius: 1rem;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 2;
+    width: 2.6rem;
+    height: 2.6rem;
+}
+
+.lightbox-close .icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: none;          /* phones swipe instead */
+    width: 2.8rem;
+    height: 2.8rem;
+    border-color: rgb(var(--accent-rgb) / 0.3);
+    background: rgba(10, 10, 20, 0.45);
+    color: var(--color-text);
+    transform: translateY(-50%);
+}
+
+.lightbox-arrow .icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.lightbox-arrow:hover {
+    border-color: rgb(var(--accent-rgb) / 0.6);
+    background: rgb(var(--accent-rgb) / 0.15);
+}
+
+.lightbox-arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.lightbox-previous {
+    left: 1.5rem;
+}
+
+.lightbox-next {
+    right: 1.5rem;
+}
+
+@media (min-width: 601px) {
+    .lightbox-arrow {
+        display: flex;
+    }
+
+    /* With a single image there is nowhere to go */
+    .lightbox.has-one-image .lightbox-arrow {
+        display: none;
+    }
+}
+
+/* ── Contact form result ── */
+
+.form-result {
+    width: calc(100% - 2rem);
+    max-width: 380px;
+    margin: auto;
+}
+
+.form-result::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.form-result-card {
+    padding: 2.5rem 2rem;
+    border: 1px solid rgb(var(--ink-rgb) / 0.08);
+    border-radius: var(--radius-large);
+    background: linear-gradient(160deg, rgb(var(--surface-rgb) / 0.62), rgb(var(--surface-rgb) / 0.72));
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: var(--glass-edge), 0 30px 60px rgba(0, 0, 0, 0.6);
+    text-align: center;
+}
+
+.form-result[open] .form-result-card {
+    animation: dialog-appear 0.25s ease;
+}
+
+.form-result-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 1.25rem;
+    color: var(--color-accent);
+}
+
+.form-result-title {
+    margin-bottom: 0.6rem;
+    font-size: 2rem;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.03em;
+}
+
+.form-result-message {
+    margin-bottom: 1.75rem;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-weight: var(--font-weight-light);
+    line-height: 1.7;
+}
+
+.form-result-button {
+    padding: 0.6rem 2rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 2rem;
+    background: transparent;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.form-result-button:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+/* Error version: red instead of the accent */
+.form-result.is-error .form-result-icon,
+.form-result.is-error .form-result-title {
+    color: var(--color-error);
+}
+
+.form-result.is-error .form-result-button {
+    border-color: var(--color-error);
+    color: var(--color-error);
+}
+
+.form-result.is-error .form-result-button:hover {
+    background: var(--color-error);
+    color: var(--color-on-accent);
+}

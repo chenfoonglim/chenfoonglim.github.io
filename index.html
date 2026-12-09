@@ -1,747 +1,754 @@
 <!DOCTYPE html>
+<!--
+  GENERATED FILE: do not edit by hand.
+  This page is built by build.py from content/*.json and templates/index.template.html.
+  Edit those files, then run:  python3 build.py
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio - Chen Foong</title>
+    <meta name="description" content="Chen Foong (Sam) Lim: Computer Science and Cybersecurity graduate from UWA who builds and designs websites and apps.">
     <link rel="icon" href="content/icon.png">
-    <link href="css/mainHomeNav.css?v=20261108-1" rel="stylesheet">
-    <link href="css/phoneHomeNav.css?v=20261108-1" rel="stylesheet">
-    <link href="css/tabletHomeNav.css?v=20261108-1" rel="stylesheet">
-    <link href="css/mainServices.css" rel="stylesheet">
-    <link href="css/mainContent.css?v=20261108-1" rel="stylesheet">
-    <link href="css/liquidGlass.css?v=20261108-1" rel="stylesheet">
-    <link href="css/about.css?v=20261108-1" rel="stylesheet">
+
+    <!-- Font: Jost, the site's only typeface -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&display=swap" rel="stylesheet">
-    <link href="css/theme.css?v=20261209-1" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&display=swap">
 
+    <!-- Styles, in order: variables, base, layout, components, sections.
+         Each "asset" placeholder becomes the file path plus a version
+         fingerprint, so browsers re-download a file only when it changes (see build.py). -->
+    <link rel="stylesheet" href="css/tokens.css?v=3e8d998d">
+    <link rel="stylesheet" href="css/base.css?v=c50fe94f">
+    <link rel="stylesheet" href="css/layout.css?v=e9996940">
+    <link rel="stylesheet" href="css/components/panel.css?v=0b03b226">
+    <link rel="stylesheet" href="css/components/nav.css?v=51190fa5">
+    <link rel="stylesheet" href="css/components/buttons.css?v=7e8f221b">
+    <link rel="stylesheet" href="css/components/tags.css?v=d536c376">
+    <link rel="stylesheet" href="css/components/forms.css?v=c15b7ec7">
+    <link rel="stylesheet" href="css/components/dialogs.css?v=22177711">
+    <link rel="stylesheet" href="css/sections/hero.css?v=2a2425f9">
+    <link rel="stylesheet" href="css/sections/about.css?v=1b90d859">
+    <link rel="stylesheet" href="css/sections/portfolio.css?v=f0d475d9">
+    <link rel="stylesheet" href="css/sections/contact.css?v=2ef76d24">
+    <link rel="stylesheet" href="css/sections/footer.css?v=23710264">
 </head>
 <body>
+    <!-- Interactive dot grid behind the whole page (js/features/dot-field.js) -->
+    <canvas class="dot-field" id="dot-field" aria-hidden="true"></canvas>
 
-    <canvas id="dotField" aria-hidden="true"></canvas>
-
-    <svg class="interactiveFilterDefs" aria-hidden="true" focusable="false">
-        <defs>
-            <filter id="interactiveGoo" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="13" result="gooBlur" />
-                <feColorMatrix in="gooBlur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="gooShape" />
-                <feComposite in="SourceGraphic" in2="gooShape" operator="atop" />
-            </filter>
-        </defs>
-    </svg>
-
-
-    <nav id="navbar">
-        <ul>
-            <li><a href="#home" class="navLink">Home</a></li>
-            <li><a href="#aboutMe" class="navLink">About Me</a></li>
-            <li><a href="#portfolio" class="navLink">Portfolio</a></li>
-            <li><a href="#contact" class="navLink">Contact Me</a></li>
+    <nav class="site-nav" aria-label="Sections">
+        <ul class="site-nav-list">
+            <li><a class="nav-link" href="#home">Home</a></li>
+            <li><a class="nav-link" href="#aboutMe">About Me</a></li>
+            <li><a class="nav-link" href="#portfolio">Portfolio</a></li>
+            <li><a class="nav-link" href="#contact">Contact Me</a></li>
         </ul>
     </nav>
-    
-    <section id="home">
-        <div id="movableSVG">
 
-            <div class="stickySvg">
-                <svg xmlns="http://www.w3.org/2000/svg" width="818" height="693" viewBox="0 0 818 693" fill="none" >
-                    <g filter="url(#filter0_f_1_8)">
-                        <path d="M250.916 149C381.916 191 329.159 99 421.159 99C539.659 99 493.978 208.899 619.159 204.755C744.339 200.611 748.659 305.503 646.659 362.255C544.658 419.008 629.22 492.372 581.416 540.427C526.014 596.121 487.458 540.427 408.902 540.427C330.345 540.427 263.916 643.497 165.916 563.255C67.9157 483.014 253.159 410.255 148.159 341.755C43.1586 273.255 119.916 107 250.916 149Z" fill="url(#paint0_linear_1_8)"/>
-                    </g>
-                    <defs>
-                        <filter id="filter0_f_1_8" x="0" y="0" width="817.52" height="692.83" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                            <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                            <feGaussianBlur stdDeviation="49.5" result="effect1_foregroundBlur_1_8"/>
-                        </filter>
-                        <linearGradient id="paint0_linear_1_8" x1="330.793" y1="153.645" x2="694.967" y2="507.355" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#00FFFF" stop-opacity="0.05"/>
-                            <stop offset="1" stop-color="#209BFF" stop-opacity="0.05"/>
-                        </linearGradient>
-                    </defs>
-                    
-                </svg>
-            </div>
-        </div>
-        <div id="homeContainer">
-            <p class="phone">Hi, I am</p>
-            <h2 class="phone">Chen Foong Lim (Sam)</h2>
-            <div id="textDiv" class="cardDiv">
-                <p>Hey, I'm</p>
-                <h2>Chen Foong Lim (Sam)</h2>
-
-                <h1><span id="roleCycler">Software Developer</span></h1>
-                <div id="social">
-                    <a id="git" href="https://github.com/chenfoonglim" target="_blank">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#BABABA" viewBox="0 0 24 24">
-                            <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.09 3.29 9.4 7.86 10.94.58.11.79-.25.79-.56v-2.14c-3.2.69-3.87-1.54-3.87-1.54-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.21 1.79 1.21 1.04 1.78 2.73 1.26 3.4.96.1-.76.4-1.26.72-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.3 1.2-3.11-.12-.29-.52-1.46.12-3.05 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.82 0c2.2-1.49 3.18-1.18 3.18-1.18.65 1.59.25 2.76.13 3.05.75.81 1.2 1.85 1.2 3.11 0 4.43-2.69 5.4-5.25 5.68.41.35.77 1.03.77 2.08v3.08c0 .31.21.68.8.56A10.99 10.99 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5z"/>
-                        </svg>
-                    </a>
-                     <a id="linkedIn" href="https://www.linkedin.com/in/chenfoong" target="_blank">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <path d="M1.74081 6.12508C1.24605 5.66572 1 5.09711 1 4.42057C1 3.74403 1.24736 3.15039 1.74081 2.6897C2.23556 2.23034 2.87244 2 3.65273 2C4.43303 2 5.04491 2.23034 5.53835 2.6897C6.03311 3.14907 6.27915 3.72692 6.27915 4.42057C6.27915 5.11422 6.03179 5.66572 5.53835 6.12508C5.04359 6.58445 4.41592 6.81479 3.65273 6.81479C2.88954 6.81479 2.23556 6.58445 1.74081 6.12508ZM5.86336 8.76018V22.8439H1.41448V8.76018H5.86336Z" fill="#BABABA"/>
-                            <path d="M20.6732 10.1514C21.643 11.2044 22.1272 12.6496 22.1272 14.4897V22.595H17.902V15.0609C17.902 14.133 17.6612 13.4117 17.1809 12.8984C16.7007 12.385 16.0533 12.127 15.2427 12.127C14.4321 12.127 13.7847 12.3837 13.3044 12.8984C12.8242 13.4117 12.5834 14.133 12.5834 15.0609V22.595H8.33321V8.72065H12.5834V10.5607C13.0136 9.94738 13.594 9.463 14.3229 9.1063C15.0519 8.7496 15.8717 8.5719 16.7836 8.5719C18.4073 8.5719 19.7047 9.09839 20.6732 10.1514Z" fill="#BABABA"/>
-                        </svg>
-                    </a>
-                    <a id="insta" href="https://www.instagram.com/floofing_doodles/" target="_blank" >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 17.7383 21.3889 19.2135 20.3012 20.3012C19.2135 21.3889 17.7383 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 6.26174 2.61107 4.78649 3.69878 3.69878C4.78649 2.61107 6.26174 2 7.8 2ZM7.6 4C6.64522 4 5.72955 4.37928 5.05442 5.05442C4.37928 5.72955 4 6.64522 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4C17.3548 20 18.2705 19.6207 18.9456 18.9456C19.6207 18.2705 20 17.3548 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6ZM17.25 5.5C17.5815 5.5 17.8995 5.6317 18.1339 5.86612C18.3683 6.10054 18.5 6.41848 18.5 6.75C18.5 7.08152 18.3683 7.39946 18.1339 7.63388C17.8995 7.8683 17.5815 8 17.25 8C16.9185 8 16.6005 7.8683 16.3661 7.63388C16.1317 7.39946 16 7.08152 16 6.75C16 6.41848 16.1317 6.10054 16.3661 5.86612C16.6005 5.6317 16.9185 5.5 17.25 5.5ZM12 7C13.3261 7 14.5979 7.52678 15.5355 8.46447C16.4732 9.40215 17 10.6739 17 12C17 13.3261 16.4732 14.5979 15.5355 15.5355C14.5979 16.4732 13.3261 17 12 17C10.6739 17 9.40215 16.4732 8.46447 15.5355C7.52678 14.5979 7 13.3261 7 12C7 10.6739 7.52678 9.40215 8.46447 8.46447C9.40215 7.52678 10.6739 7 12 7ZM12 9C11.2044 9 10.4413 9.31607 9.87868 9.87868C9.31607 10.4413 9 11.2044 9 12C9 12.7956 9.31607 13.5587 9.87868 14.1213C10.4413 14.6839 11.2044 15 12 15C12.7956 15 13.5587 14.6839 14.1213 14.1213C14.6839 13.5587 15 12.7956 15 12C15 11.2044 14.6839 10.4413 14.1213 9.87868C13.5587 9.31607 12.7956 9 12 9Z" fill="#BABABA"/>
-                        </svg>
-                    </a>
-                   
-                    <a id="youTube" href="https://www.youtube.com/@floofingdoodles" target="_blank">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <path d="M23.804 8.28916C23.6627 6.92868 23.3587 5.42472 22.2399 4.63435C21.3733 4.02144 20.2342 3.99878 19.1709 4.00004C16.9231 4.0013 14.674 4.00382 12.4262 4.00508C10.2641 4.0076 8.1021 4.00886 5.94007 4.01138C5.03691 4.01264 4.15897 3.94217 3.32014 4.33231C2.59988 4.66709 2.03604 5.30389 1.69672 6.01245C1.22622 6.99789 1.12784 8.11423 1.07107 9.20412C0.966378 11.1888 0.97773 13.1786 1.10261 15.1621C1.19469 16.6094 1.42805 18.209 2.54943 19.1315C3.54341 19.9483 4.94608 19.9886 6.23523 19.9898C10.3272 19.9936 14.4204 19.9974 18.5137 19.9999C19.0384 20.0012 19.5859 19.9911 20.1207 19.9332C21.1727 19.8199 22.1755 19.5191 22.8516 18.7414C23.534 17.9573 23.7094 16.8661 23.8128 15.8329C24.0651 13.3258 24.0626 10.7949 23.804 8.28916ZM10.0598 15.5144V8.4855L16.1599 11.9993L10.0598 15.5144Z" fill="#BABABA"/>
-                        </svg>
-                    </a>
-                    
+    <main>
+        <!-- Section ids (home, aboutMe, portfolio, contact) are kept from the old
+             site so links people already have to e.g. chenfoong.com/#portfolio still work. -->
+        <section class="hero" id="home">
+            <div class="hero-layout">
+                <div class="hero-intro">
+                    <p class="hero-greeting">Hey, I&#x27;m</p>
+                    <h1 class="hero-name">Chen Foong Lim (Sam)</h1>
                 </div>
-                <div id="homeButton">
-                    <a href="#contact" id="messageMe">Message Me</a>
-                    <a href="content/CV-LimChenFoong.pdf" id="downloadCV" download>Download CV</a>
-                    <!-- <button id="messageMe">Message Me</button>
-                    <button id="downloadCV">Download CV</button> -->
+
+                <div class="hero-photo">
+                    <span class="hero-photo-circle" aria-hidden="true"></span>
+                    <img class="hero-photo-image" src="images/web/selfPhoto-800.webp" alt="Portrait of Chen Foong (Sam) Lim" width="800" height="1280" fetchpriority="high">
                 </div>
-            </div>
-            <!-- <div id="circleDiv">
 
-                <div id="picDiv" class="cardDiv"></div>
-                
-            </div> -->
-            <div id="circleWrapper">
-                <div id="imagePop"></div>
-                <div id="circleMask"></div>
-            </div>
-        </div>
-        
-    </section>
-    <!-- ======== ABOUT ME ======== -->
-    <section id="aboutMe">
-        <div class="blobSpace blobLeft">
-            <svg class="stickyBlobSVG" xmlns="http://www.w3.org/2000/svg" width="818" height="693" viewBox="0 0 818 693" fill="none">
-                <g filter="url(#filterAbout)">
-                    <path d="M250.916 149C381.916 191 329.159 99 421.159 99C539.659 99 493.978 208.899 619.159 204.755C744.339 200.611 748.659 305.503 646.659 362.255C544.658 419.008 629.22 492.372 581.416 540.427C526.014 596.121 487.458 540.427 408.902 540.427C330.345 540.427 263.916 643.497 165.916 563.255C67.9157 483.014 253.159 410.255 148.159 341.755C43.1586 273.255 119.916 107 250.916 149Z" fill="url(#paintAbout)"/>
-                </g>
-                <defs>
-                    <filter id="filterAbout" x="0" y="0" width="817.52" height="692.83" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                        <feGaussianBlur stdDeviation="49.5" result="effectAbout"/>
-                    </filter>
-                    <linearGradient id="paintAbout" x1="330.793" y1="153.645" x2="694.967" y2="507.355" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#00FFFF" stop-opacity="0.07"/>
-                        <stop offset="1" stop-color="#209BFF" stop-opacity="0.07"/>
-                    </linearGradient>
-                </defs>
-            </svg>
-        </div>
-        <div id="aboutInner" class="sectionInner">
-            <h1 class="aboutTitle">About me</h1>
-
-            <div class="aboutLayout">
-                <article class="aboutCard aboutIntro">
-                    <h2>Background</h2>
-                    <p>I finished my Bachelor of Science at UWA in 2026, majoring in Computer Science and Cybersecurity. I build websites and apps, and I usually design them too.</p>
-                    <p>For the UWA School of Nursing, I built STARS, a React Native app that helps nursing students keep track of their internship requirements. I worked with staff from the school to figure out what it needed to do.</p>
-                    <p>Away from code, I was Creative Assistant Director for UWA's Malaysian Cultural Society, making posters and merch for our events. I also post digital illustrations as <a href="https://www.instagram.com/floofing_doodles/" target="_blank" rel="noopener noreferrer">@floofing_doodles</a>.</p>
-                </article>
-
-                <aside class="aboutCard aboutEdu" aria-label="Education">
-                    <h2>Education</h2>
-                    <p class="eduDegree">Bachelor of Science<br>Computer Science &amp; Cybersecurity</p>
-                    <p class="eduSchool">University of Western Australia, 2026</p>
-                    <p class="eduWam"><strong>83.0</strong> <span>WAM</span></p>
-                </aside>
-
-                <div role="region" class="aboutCard aboutAreas" aria-labelledby="areasTitle">
-                    <h2 id="areasTitle">What I work on</h2>
-                    <div class="areaList">
-                        <div class="area">
-                            <h3>Web development</h3>
-                            <p>Full-stack sites and web apps with React, Next.js, TypeScript, PHP and Supabase.</p>
-                        </div>
-                        <div class="area">
-                            <h3>Mobile &amp; desktop</h3>
-                            <p>Mobile apps in React Native and Swift. Desktop software in Java (JavaFX) and Python.</p>
-                        </div>
-                        <div class="area">
-                            <h3>Cybersecurity</h3>
-                            <p>Half of my degree. I plan logins, permissions and how user data is stored before I start building.</p>
-                        </div>
-                        <div class="area">
-                            <h3>Art &amp; design</h3>
-                            <p>Posters, merch, report layouts and digital illustration in Figma, Affinity, Procreate and Canva.</p>
-                        </div>
+                <div class="hero-details">
+                    <p class="hero-role"><span class="hero-role-text" id="hero-role-text">Software Developer</span></p>
+                    <ul class="social-links">
+                        <li><a class="social-link" href="https://github.com/chenfoonglim" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#github"></use></svg></a></li>
+                        <li><a class="social-link" href="https://www.linkedin.com/in/chenfoong" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#linkedin"></use></svg></a></li>
+                        <li><a class="social-link" href="https://www.instagram.com/floofing_doodles/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#instagram"></use></svg></a></li>
+                        <li><a class="social-link" href="https://www.youtube.com/@floofingdoodles" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#youtube"></use></svg></a></li>
+                    </ul>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#contact">Message Me</a>
+                        <a class="button button-secondary" href="content/CV-LimChenFoong.pdf" download>Download CV</a>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div role="region" class="aboutCard aboutSkills" aria-labelledby="skillsTitle">
-                    <h2 id="skillsTitle">Skills &amp; tools</h2>
-                    <dl class="skillRows">
-                        <div class="skillRow">
-                            <dt>Languages</dt>
-                            <dd><ul class="skillChips"><li>Python</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>Swift</li><li>PHP</li><li>HTML</li><li>CSS</li></ul></dd>
+        <section class="section section-about" id="aboutMe">
+            <div class="container">
+                <h2 class="section-title">About me</h2>
+
+                <div class="about-grid">
+                    <article class="panel about-card about-background">
+                        <h3 class="about-card-title">Background</h3>
+                        <p>I finished my Bachelor of Science at UWA in 2026, majoring in Computer Science and Cybersecurity. I build websites and apps, and I usually design them too.</p>
+                        <p>For the UWA School of Nursing, I built STARS, a React Native app that helps nursing students keep track of their internship requirements. I worked with staff from the school to figure out what it needed to do.</p>
+                        <p>Away from code, I was Creative Assistant Director for UWA&#x27;s Malaysian Cultural Society, making posters and merch for our events. I also post digital illustrations as <a href="https://www.instagram.com/floofing_doodles/" target="_blank" rel="noopener noreferrer">@floofing_doodles</a>.</p>
+                    </article>
+
+                    <article class="panel about-card about-education">
+                        <h3 class="about-card-title">Education</h3>
+                        <p class="education-degree">Bachelor of Science<br>Computer Science &amp; Cybersecurity</p>
+                        <p class="education-school">University of Western Australia, 2026</p>
+                        <p class="education-wam"><strong class="education-wam-score">83.0</strong> <span class="education-wam-label">WAM</span></p>
+                    </article>
+
+                    <article class="panel about-card about-work-areas">
+                        <h3 class="about-card-title">What I work on</h3>
+                        <div class="work-area-list">
+                            <div class="work-area">
+                                <h4 class="work-area-title">Web development</h4>
+                                <p class="work-area-text">Full-stack sites and web apps with React, Next.js, TypeScript, PHP and Supabase.</p>
+                            </div>
+                            <div class="work-area">
+                                <h4 class="work-area-title">Mobile &amp; desktop</h4>
+                                <p class="work-area-text">Mobile apps in React Native and Swift. Desktop software in Java (JavaFX) and Python.</p>
+                            </div>
+                            <div class="work-area">
+                                <h4 class="work-area-title">Cybersecurity</h4>
+                                <p class="work-area-text">Half of my degree. I plan logins, permissions and how user data is stored before I start building.</p>
+                            </div>
+                            <div class="work-area">
+                                <h4 class="work-area-title">Art &amp; design</h4>
+                                <p class="work-area-text">Posters, merch, report layouts and digital illustration in Figma, Affinity, Procreate and Canva.</p>
+                            </div>
                         </div>
-                        <div class="skillRow">
-                            <dt>Frameworks</dt>
-                            <dd><ul class="skillChips"><li>React</li><li>Next.js</li><li>React Native</li><li>JavaFX</li><li>Flask</li><li>SQLAlchemy</li></ul></dd>
+                    </article>
+
+                    <article class="panel about-card about-skills">
+                        <h3 class="about-card-title">Skills &amp; tools</h3>
+                        <dl class="skill-rows">
+                            <div class="skill-row">
+                                <dt class="skill-row-label">Languages</dt>
+                                <dd><ul class="skill-tag-list"><li class="skill-tag">Python</li><li class="skill-tag">Java</li><li class="skill-tag">TypeScript</li><li class="skill-tag">JavaScript</li><li class="skill-tag">Swift</li><li class="skill-tag">PHP</li><li class="skill-tag">HTML</li><li class="skill-tag">CSS</li></ul></dd>
+                            </div>
+                            <div class="skill-row">
+                                <dt class="skill-row-label">Frameworks</dt>
+                                <dd><ul class="skill-tag-list"><li class="skill-tag">React</li><li class="skill-tag">Next.js</li><li class="skill-tag">React Native</li><li class="skill-tag">JavaFX</li><li class="skill-tag">Flask</li><li class="skill-tag">SQLAlchemy</li><li class="skill-tag">Tailwind CSS</li></ul></dd>
+                            </div>
+                            <div class="skill-row">
+                                <dt class="skill-row-label">Data &amp; APIs</dt>
+                                <dd><ul class="skill-tag-list"><li class="skill-tag">Supabase</li><li class="skill-tag">MySQL</li><li class="skill-tag">SQLite</li><li class="skill-tag">ChatGPT API</li><li class="skill-tag">Ollama</li></ul></dd>
+                            </div>
+                            <div class="skill-row">
+                                <dt class="skill-row-label">Design</dt>
+                                <dd><ul class="skill-tag-list"><li class="skill-tag">UI/UX design</li><li class="skill-tag">Figma</li><li class="skill-tag">Photoshop</li><li class="skill-tag">Affinity</li><li class="skill-tag">Procreate</li><li class="skill-tag">Canva</li></ul></dd>
+                            </div>
+                            <div class="skill-row">
+                                <dt class="skill-row-label">Workflow</dt>
+                                <dd><ul class="skill-tag-list"><li class="skill-tag">Git</li><li class="skill-tag">Agile</li><li class="skill-tag">OOP</li><li class="skill-tag">Excel</li><li class="skill-tag">Google Sheets</li></ul></dd>
+                            </div>
+                        </dl>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-portfolio" id="portfolio">
+            <div class="container container-wide">
+                <header class="section-header">
+                    <h2 class="section-title">Portfolio</h2>
+                    <p class="section-subtitle">A selection of my work across software development and creative design, from mobile apps and AI-powered tools to event posters and digital illustrations.</p>
+                </header>
+                <hr class="section-divider">
+
+                <div class="project-tabs" role="group" aria-label="Project type">
+                    <button class="project-tab" type="button" data-track="software" aria-pressed="true">Dev Projects</button>
+                    <button class="project-tab" type="button" data-track="design" aria-pressed="false">Art Portfolio</button>
+                </div>
+
+                <div class="project-panel" data-track-panel="software">
+                    <ul class="project-strip">
+                        <li>
+                            <article class="panel project-card">
+                                <img class="project-card-image" src="images/web/portfolio/1-800.webp" alt="" loading="lazy">
+                                <div class="project-card-body">
+                                    <ul class="tag-list" aria-label="Type and tools"><li class="tag tag-type">Website</li><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li></ul>
+                                    <h3 class="project-card-title">
+                                        <button class="project-card-button" type="button" data-project-id="portfolio">Personal Portfolio Website</button>
+                                    </h3>
+                                    <p class="project-card-summary">This site. Built from scratch with vanilla HTML, CSS, and JavaScript with a project lightbox, swipeable gallery, and responsive layout.</p>
+                                    <p class="project-card-year">2026</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="panel project-card">
+                                <img class="project-card-image" src="images/web/aipaca/Chat_window-800.webp" alt="" loading="lazy">
+                                <div class="project-card-body">
+                                    <ul class="tag-list" aria-label="Type and tools"><li class="tag tag-type">Web app</li><li class="tag">Next.js</li><li class="tag">React</li><li class="tag">TypeScript</li></ul>
+                                    <h3 class="project-card-title">
+                                        <button class="project-card-button" type="button" data-project-id="aipaca">AIpaca</button>
+                                    </h3>
+                                    <p class="project-card-summary">A local AI chat app powered by Ollama. Runs fully offline with multi-conversation history, streaming, and per-chat settings.</p>
+                                    <p class="project-card-year">2026</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="panel project-card">
+                                <img class="project-card-image" src="images/web/stars/dashboard-800.webp" alt="" loading="lazy">
+                                <div class="project-card-body">
+                                    <ul class="tag-list" aria-label="Type and tools"><li class="tag tag-type">Mobile app</li><li class="tag">React Native</li><li class="tag">TypeScript</li><li class="tag">Supabase</li></ul>
+                                    <h3 class="project-card-title">
+                                        <button class="project-card-button" type="button" data-project-id="stars">UWA STARS App</button>
+                                    </h3>
+                                    <p class="project-card-summary">A React Native mobile app helping nursing students track internship pre-requisites and deadlines.</p>
+                                    <p class="project-card-year">2025</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="panel project-card">
+                                <img class="project-card-image" src="images/web/ai-matcher/login-800.webp" alt="" loading="lazy">
+                                <div class="project-card-body">
+                                    <ul class="tag-list" aria-label="Type and tools"><li class="tag tag-type">Web app</li><li class="tag">PHP</li><li class="tag">MySQL</li><li class="tag">ChatGPT API</li></ul>
+                                    <h3 class="project-card-title">
+                                        <button class="project-card-button" type="button" data-project-id="ai-matcher">AI Job Matching Web App</button>
+                                    </h3>
+                                    <p class="project-card-summary">Full-stack hackathon web app using ChatGPT API to intelligently match employees with employers.</p>
+                                    <p class="project-card-year">2024</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="panel project-card">
+                                <img class="project-card-image" src="images/web/survey-mgmt/login-800.webp" alt="" loading="lazy">
+                                <div class="project-card-body">
+                                    <ul class="tag-list" aria-label="Type and tools"><li class="tag tag-type">Desktop app</li><li class="tag">Java</li><li class="tag">JavaFX</li><li class="tag">OOP</li></ul>
+                                    <h3 class="project-card-title">
+                                        <button class="project-card-button" type="button" data-project-id="survey-mgmt">Survey Management Software</button>
+                                    </h3>
+                                    <p class="project-card-summary">A desktop survey tool with persistent storage, analytics dashboards, and clean UI design.</p>
+                                    <p class="project-card-year">2023</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="panel project-card">
+                                <img class="project-card-image" src="images/web/snake-game/snake-800.webp" alt="" loading="lazy">
+                                <div class="project-card-body">
+                                    <ul class="tag-list" aria-label="Type and tools"><li class="tag tag-type">Game</li><li class="tag">Python</li><li class="tag">OOP</li></ul>
+                                    <h3 class="project-card-title">
+                                        <button class="project-card-button" type="button" data-project-id="snake-game">Multiplayer Retro Snake Game</button>
+                                    </h3>
+                                    <p class="project-card-summary">A two-player retro Snake game with real-time state management, collision detection, and score tracking.</p>
+                                    <p class="project-card-year">2022</p>
+                                </div>
+                            </article>
+                        </li>
+                    </ul>
+                </div>
+                <div class="project-panel" data-track-panel="design" hidden>
+                    <ul class="project-strip">
+                        <li>
+                            <article class="panel project-card">
+                                <img class="project-card-image" src="images/web/bright/1-800.webp" alt="" loading="lazy">
+                                <div class="project-card-body">
+                                    <ul class="tag-list" aria-label="Type and tools"><li class="tag tag-type">Branding</li><li class="tag">Canva</li><li class="tag">Affinity</li></ul>
+                                    <h3 class="project-card-title">
+                                        <button class="project-card-button" type="button" data-project-id="brighttanica">Brighttanica Perth</button>
+                                    </h3>
+                                    <p class="project-card-summary">Designed a business card and promotional banner for Brighttanica Perth.</p>
+                                    <p class="project-card-year">2026</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="panel project-card">
+                                <img class="project-card-image" src="images/web/ltw/1-800.webp" alt="" loading="lazy">
+                                <div class="project-card-body">
+                                    <ul class="tag-list" aria-label="Type and tools"><li class="tag tag-type">Report design</li><li class="tag">Canva</li><li class="tag">Affinity</li></ul>
+                                    <h3 class="project-card-title">
+                                        <button class="project-card-button" type="button" data-project-id="ltw">Leading Thriving Workplaces</button>
+                                    </h3>
+                                    <p class="project-card-summary">Designed a professional report template as part of a Digital Content internship at UWA&#x27;s School of Health and Clinical Sciences. Also led photographer selection and documented usage agreements for the final report.</p>
+                                    <p class="project-card-year">2025</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="panel project-card">
+                                <img class="project-card-image" src="images/web/event-posters/0-800.webp" alt="" loading="lazy">
+                                <div class="project-card-body">
+                                    <ul class="tag-list" aria-label="Type and tools"><li class="tag tag-type">Posters</li><li class="tag">Canva</li><li class="tag">Procreate</li></ul>
+                                    <h3 class="project-card-title">
+                                        <button class="project-card-button" type="button" data-project-id="mcs">Malaysian Cultural Society</button>
+                                    </h3>
+                                    <p class="project-card-summary">Served as Creative Assistant Director for UWA&#x27;s Malaysian Cultural Society. Designed event posters, merchandise, and promotional materials, and helped shape the club&#x27;s visual identity across social media and physical events.</p>
+                                    <p class="project-card-year">2024–2025</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="panel project-card">
+                                <img class="project-card-image" src="images/web/digital-illus/1-800.webp" alt="" loading="lazy">
+                                <div class="project-card-body">
+                                    <ul class="tag-list" aria-label="Type and tools"><li class="tag tag-type">Illustration</li><li class="tag">Procreate</li><li class="tag">Affinity</li><li class="tag">Photoshop</li></ul>
+                                    <h3 class="project-card-title">
+                                        <button class="project-card-button" type="button" data-project-id="digital-illus">Digital Illustrations</button>
+                                    </h3>
+                                    <p class="project-card-summary">Original digital illustrations and character art posted on @floofing_doodles, ranging from fan art to original characters and scenes.</p>
+                                    <p class="project-card-year">2021 – Present</p>
+                                </div>
+                            </article>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-contact" id="contact">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="section-title">Contact Me</h2>
+                    <p class="section-subtitle">Have a project in mind, want to collaborate, or just want to say hi? Feel free to reach out.</p>
+                </header>
+                <hr class="section-divider">
+
+                <div class="contact-body">
+                    <dl class="contact-details">
+                        <div class="panel contact-detail">
+                            <span class="contact-detail-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#mail"></use></svg></span>
+                            <div>
+                                <dt class="contact-detail-label">Email</dt>
+                                <dd class="contact-detail-value">s.chenfoong.lim@gmail.com</dd>
+                            </div>
                         </div>
-                        <div class="skillRow">
-                            <dt>Data &amp; APIs</dt>
-                            <dd><ul class="skillChips"><li>Supabase</li><li>MySQL</li><li>SQLite</li><li>ChatGPT API</li></ul></dd>
+                        <div class="panel contact-detail">
+                            <span class="contact-detail-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#location"></use></svg></span>
+                            <div>
+                                <dt class="contact-detail-label">Location</dt>
+                                <dd class="contact-detail-value">Perth, WA, Australia</dd>
+                            </div>
                         </div>
-                        <div class="skillRow">
-                            <dt>Design</dt>
-                            <dd><ul class="skillChips"><li>UI/UX design</li><li>Figma</li><li>Photoshop</li><li>Affinity</li><li>Procreate</li><li>Canva</li></ul></dd>
-                        </div>
-                        <div class="skillRow">
-                            <dt>Workflow</dt>
-                            <dd><ul class="skillChips"><li>Git</li><li>Agile</li><li>OOP</li><li>Excel</li><li>Google Sheets</li></ul></dd>
+                        <div class="panel contact-detail">
+                            <span class="contact-detail-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#clock"></use></svg></span>
+                            <div>
+                                <dt class="contact-detail-label">Availability</dt>
+                                <dd class="contact-detail-value">Open to roles</dd>
+                            </div>
                         </div>
                     </dl>
-                </div>
-            </div>
 
-            <div class="sectionHeader legacyAboutContent">
-                <h1 class="sectionTitle">About Me</h1>
-                <p class="sectionSubtitle">Computer Science and Cybersecurity graduate from UWA, working across software development, cybersecurity, and creative design.</p>
-            </div>
-            <hr class="sectionDivider">
-            <div id="aboutGrid" class="legacyAboutContent">
-                <div id="aboutBio">
-                    <h2 class="subHeading">Who I Am</h2>
-                    <p class="bodyText">I graduated in Computer Science and Cybersecurity from UWA with a WAM of 83.0, with hands-on experience across full-stack web, mobile (React Native), and desktop development. I've worked directly with real clients, shipped a hackathon project under tight deadlines, and built software designed for students.</p>
-                    <p class="bodyText">Outside of code, I served as Creative Assistant Director for UWA's Malaysian Cultural Society, designing event posters, merchandise, and promotional materials. I also create digital illustrations under <em style="color:#959595">@floofing_doodles</em> on Instagram.</p>
-                </div>
-                <div id="aboutSkills">
-                    <h2 class="subHeading">Skills &amp; Tools</h2>
-                    <div class="skillsGroup">
-                        <p class="skillsLabel">Tech</p>
-                        <div class="skillsGrid">
-                            <span class="skillTag">Python</span>
-                            <span class="skillTag">Java</span>
-                            <span class="skillTag">TypeScript</span>
-                            <span class="skillTag">JavaScript</span>
-                            <span class="skillTag">Swift</span>
-                            <span class="skillTag">HTML / CSS</span>
-                            <span class="skillTag">React</span>
-                            <span class="skillTag">Next.js</span>
-                            <span class="skillTag">React Native</span>
-                            <span class="skillTag">JavaFX</span>
-                            <span class="skillTag">PHP</span>
-                            <span class="skillTag">Supabase</span>
-                            <span class="skillTag">MySQL</span>
-                            <span class="skillTag">Microsoft Excel</span>
-                            <span class="skillTag">Google Sheets</span>
-                            <span class="skillTag">Git</span>
-                            <span class="skillTag">OOP</span>
-                            <span class="skillTag">Agile</span>
-                            <span class="skillTag">UI/UX Design</span>
+                    <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="c6309a42-ff13-492c-b29e-46029621d49d">
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="contact-name">Name</label>
+                                <input type="text" id="contact-name" name="name" placeholder="Your name" autocomplete="name" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="contact-email">Email</label>
+                                <input type="email" id="contact-email" name="email" placeholder="your@email.com" autocomplete="email" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="skillsGroup">
-                        <p class="skillsLabel">Design</p>
-                        <div class="skillsGrid">
-                            <span class="skillTag">Figma</span>
-                            <span class="skillTag">Photoshop</span>
-                            <span class="skillTag">Canva</span>
-                            <span class="skillTag">Procreate</span>
-                            <span class="skillTag">Affinity</span>
+
+                        <div class="form-field">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" name="subject" placeholder="What&#x27;s this about?">
                         </div>
-                    </div>
+
+                        <div class="form-field">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" rows="7" placeholder="Message here" required></textarea>
+                        </div>
+
+                        <button class="button button-primary contact-submit" type="submit">Send Message</button>
+                    </form>
                 </div>
             </div>
-            <div id="aboutServices" class="legacyAboutContent">
-                <hr class="sectionDivider mergedSectionDivider">
-                <div class="mergedServicesHeader">
-                    <h2 class="subHeading">What I Do</h2>
-                    <p class="bodyText">I work across software development, web development, cybersecurity, and visual design.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Chen Foong Lim. All rights reserved.</p>
+    </footer>
+
+    <!-- Project details: filled in by js/features/project-dialog.js -->
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+        <div class="project-dialog-card">
+            <button class="icon-button project-dialog-close" type="button" data-close-dialog aria-label="Close">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#close"></use></svg>
+            </button>
+            <div class="project-dialog-gallery" id="project-dialog-gallery"></div>
+            <div class="project-dialog-body">
+                <div class="project-dialog-meta">
+                    <ul class="tag-list" id="project-dialog-tags" aria-label="Type and tools"></ul>
+                    <span class="project-dialog-year" id="project-dialog-year"></span>
                 </div>
-            <div id="sBoxes">
-
-                <!-- Web Development -->
-                <a href="#portfolio" class="sIndBoxes">
-                    <div class="iconService">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="71" height="70" viewBox="0 0 71 70" fill="none">
-                            <path d="M9.83333 25.3333H61.1667M9.83333 43.6667H61.1667M33.9722 7C28.8247 15.2488 26.0956 24.7768 26.0956 34.5C26.0956 44.2232 28.8247 53.7512 33.9722 62M37.0278 7C42.1753 15.2488 44.9044 24.7768 44.9044 34.5C44.9044 44.2232 42.1753 53.7512 37.0278 62M8 34.5C8 38.1114 8.71131 41.6873 10.0933 45.0238C11.4753 48.3602 13.501 51.3918 16.0546 53.9454C18.6082 56.499 21.6398 58.5247 24.9762 59.9067C28.3127 61.2887 31.8886 62 35.5 62C39.1114 62 42.6873 61.2887 46.0238 59.9067C49.3602 58.5247 52.3918 56.499 54.9454 53.9454C57.499 51.3918 59.5247 48.3602 60.9067 45.0238C62.2887 41.6873 63 38.1114 63 34.5C63 27.2065 60.1027 20.2118 54.9454 15.0546C49.7882 9.89731 42.7935 7 35.5 7C28.2065 7 21.2118 9.89731 16.0546 15.0546C10.8973 20.2118 8 27.2065 8 34.5Z" stroke="url(#svc_grad_web)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                            <defs>
-                                <linearGradient id="svc_grad_web" x1="35.5" y1="7" x2="35.5" y2="62" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#00FFFF"/><stop offset="1" stop-color="#209BFF"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                    <div class="serviceType">Web Development</div>
-                    <div class="serviceDescription">Full-stack web apps built with React, TypeScript, PHP, and Supabase, from initial concept through to deployment.</div>
-                </a>
-
-                <!-- Software Development -->
-                <a href="#portfolio" class="sIndBoxes">
-                    <div class="iconService">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="71" height="70" viewBox="0 0 71 70" fill="none">
-                            <path d="M27 26L14 35.5L27 45M44 26L57 35.5L44 45M38 14L33 57" stroke="url(#svc_grad_soft)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                            <defs>
-                                <linearGradient id="svc_grad_soft" x1="35.5" y1="7" x2="35.5" y2="62" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#00FFFF"/><stop offset="1" stop-color="#209BFF"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                    <div class="serviceType">Software Development</div>
-                    <div class="serviceDescription">Desktop and mobile apps built with Java, JavaFX, Python, Swift, and React Native.</div>
-                </a>
-
-                <!-- Art & Design -->
-                <a href="#portfolio" class="sIndBoxes">
-                    <div class="iconService">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="71" height="70" viewBox="0 0 24 24" fill="none">
-                            <path d="M4 20h4l10.5-10.5a2.828 2.828 0 1 0-4-4L4 16v4" stroke="url(#svc_grad_art)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            <path d="M13.5 6.5l4 4" stroke="url(#svc_grad_art)" stroke-width="1.5" stroke-linecap="round"></path>
-                            <defs>
-                                <linearGradient id="svc_grad_art" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#00FFFF"></stop><stop offset="1" stop-color="#209BFF"></stop>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                    <div class="serviceType">Art &amp; Design</div>
-                    <div class="serviceDescription">Event posters, merch, and digital illustrations using Figma, Procreate, Affinity and Photoshop.</div>
-                </a>
-
-                <!-- Cybersecurity -->
-                <a href="#portfolio" class="sIndBoxes">
-                    <div class="iconService">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="71" height="70" viewBox="0 0 71 70" fill="none">
-                            <path d="M35.5 8L11 19.5V38.5C11 51.5 22 63.5 35.5 67C49 63.5 60 51.5 60 38.5V19.5L35.5 8Z" stroke="url(#svc_grad_sec)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M26 36L32.5 42.5L46 29" stroke="url(#svc_grad_sec)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                            <defs>
-                                <linearGradient id="svc_grad_sec" x1="35.5" y1="7" x2="35.5" y2="67" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#00FFFF"/><stop offset="1" stop-color="#209BFF"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                    <div class="serviceType">Cybersecurity</div>
-                    <div class="serviceDescription">Security-aware software design, backed by a CS and Cybersecurity degree from UWA, completed in 2026.</div>
-                </a>
-
-            </div>
-
-            </div>
-            <div id="aboutStats" class="legacyAboutContent">
-                <div class="statCard">
-                    <h3 class="statNum">83.0</h3>
-                    <p class="statLabel">WAM at UWA</p>
-                </div>
-                <div class="statCard">
-                    <h3 class="statNum">5+</h3>
-                    <p class="statLabel">Projects Built</p>
-                </div>
-                <div class="statCard">
-                    <h3 class="statNum">2026</h3>
-                    <p class="statLabel">Graduated</p>
-                </div>
+                <h2 class="project-dialog-title" id="project-dialog-title"></h2>
+                <p class="project-dialog-description" id="project-dialog-description"></p>
+                <div class="project-dialog-links" id="project-dialog-links"></div>
             </div>
         </div>
-    </section>
+    </dialog>
 
-    <!-- ======== PORTFOLIO ======== -->
-    <section id="portfolio">
-        <div class="blobSpace blobRight">
-            <svg class="stickyBlobSVG" xmlns="http://www.w3.org/2000/svg" width="818" height="693" viewBox="0 0 818 693" fill="none">
-                <g filter="url(#filterPort)">
-                    <path d="M250.916 149C381.916 191 329.159 99 421.159 99C539.659 99 493.978 208.899 619.159 204.755C744.339 200.611 748.659 305.503 646.659 362.255C544.658 419.008 629.22 492.372 581.416 540.427C526.014 596.121 487.458 540.427 408.902 540.427C330.345 540.427 263.916 643.497 165.916 563.255C67.9157 483.014 253.159 410.255 148.159 341.755C43.1586 273.255 119.916 107 250.916 149Z" fill="url(#paintPort)"/>
-                </g>
-                <defs>
-                    <filter id="filterPort" x="0" y="0" width="817.52" height="692.83" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                        <feGaussianBlur stdDeviation="49.5" result="effectPort"/>
-                    </filter>
-                    <linearGradient id="paintPort" x1="330.793" y1="153.645" x2="694.967" y2="507.355" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#00FFFF" stop-opacity="0.06"/>
-                        <stop offset="1" stop-color="#209BFF" stop-opacity="0.09"/>
-                    </linearGradient>
-                </defs>
-            </svg>
-        </div>
-        <div id="portfolioInner" class="sectionInner">
-            <div class="sectionHeader">
-                <h1 class="sectionTitle">Portfolio</h1>
-                <p class="sectionSubtitle">A selection of my work across software development and creative design, from mobile apps and AI-powered tools to event posters and digital illustrations.</p>
-            </div>
-            <hr class="sectionDivider">
-
-            <!-- Tab buttons -->
-            <div id="portfolioTabs">
-                <button class="portTab active" data-tab="devProjects">Dev Projects</button>
-                <button class="portTab" data-tab="artProjects">Art Portfolio</button>
-            </div>
-
-            <!-- ── DEV PROJECTS ── -->
-            <div id="devProjects" class="portTabContent active">
-                <div id="portfolioGrid">
-
-                    <div class="projectCard" data-project-id="portfolio">
-                        <div class="projectImage"></div>
-                        <div class="projectInfo">
-                            <div class="projectTags">
-                                <span class="projTag">HTML / CSS</span>
-                                <span class="projTag">JavaScript</span>
-                                <span class="projTag">UI/UX Design</span>
-                            </div>
-                            <h3 class="projectTitle">Personal Portfolio Website</h3>
-                            <p class="projectDesc">This site. Built from scratch with vanilla HTML, CSS, and JavaScript with a project lightbox, swipeable gallery, and responsive layout.</p>
-                            <div class="projectLinks">
-                                <span class="projYear">2026</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="projectCard" data-project-id="aipaca">
-                        <div class="projectImage pi2"></div>
-                        <div class="projectInfo">
-                            <div class="projectTags">
-                                <span class="projTag">Next.js</span>
-                                <span class="projTag">React</span>
-                                <span class="projTag">Tailwind CSS</span>
-                                <span class="projTag">Ollama</span>
-                            </div>
-                            <h3 class="projectTitle">AIpaca</h3>
-                            <p class="projectDesc">A local AI chat app powered by Ollama. Runs fully offline with multi-conversation history, streaming, and per-chat settings.</p>
-                            <div class="projectLinks">
-                                <span class="projYear">2026</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="projectCard" data-project-id="stars">
-                        <div class="projectImage"></div>
-                        <div class="projectInfo">
-                            <div class="projectTags">
-                                <span class="projTag">React Native</span>
-                                <span class="projTag">Mobile Dev</span>
-                                <span class="projTag">Supabase</span>
-                            </div>
-                            <h3 class="projectTitle">UWA STARS App</h3>
-                            <p class="projectDesc">A React Native mobile app helping nursing students track internship pre-requisites and deadlines.</p>
-                            <div class="projectLinks">
-                                <span class="projYear">2025</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    
-
-                    <div class="projectCard" data-project-id="ai-matcher">
-                        <div class="projectImage pi2"></div>
-                        <div class="projectInfo">
-                            <div class="projectTags">
-                                <span class="projTag">Web Dev</span>
-                                <span class="projTag">PHP</span>
-                                <span class="projTag">ChatGPT API</span>
-                            </div>
-                            <h3 class="projectTitle">AI Job Matching Web App</h3>
-                            <p class="projectDesc">Full-stack hackathon web app using ChatGPT API to intelligently match employees with employers.</p>
-                            <div class="projectLinks">
-                                <span class="projYear">2024</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="projectCard" data-project-id="survey-mgmt">
-                        <div class="projectImage pi3"></div>
-                        <div class="projectInfo">
-                            <div class="projectTags">
-                                <span class="projTag">JavaFX</span>
-                                <span class="projTag">Java</span>
-                                <span class="projTag">Desktop Dev</span>
-                            </div>
-                            <h3 class="projectTitle">Survey Management Software</h3>
-                            <p class="projectDesc">A desktop survey tool with persistent storage, analytics dashboards, and clean UI design.</p>
-                            <div class="projectLinks">
-                                <span class="projYear">2023</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="projectCard" data-project-id="snake-game">
-                        <div class="projectImage pi4"></div>
-                        <div class="projectInfo">
-                            <div class="projectTags">
-                                <span class="projTag">Python</span>
-                                <span class="projTag">Game Dev</span>
-                            </div>
-                            <h3 class="projectTitle">Multiplayer Retro Snake Game</h3>
-                            <p class="projectDesc">A two-player retro Snake game with real-time state management, collision detection, and score tracking.</p>
-                            <div class="projectLinks">
-                                <span class="projYear">2022</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    
-
-                </div>
-            </div>
-
-            <!-- ── ART PORTFOLIO ── -->
-            <div id="artProjects" class="portTabContent">
-                <div id="artGrid">
-
-
-                    <div class="projectCard" data-project-id="brighttanica">
-                        <div class="projectImage"></div>
-                        <div class="projectInfo">
-                            <div class="projectTags">
-                                <span class="projTag">Branding</span>
-                                <span class="projTag">Canva</span>
-                                <span class="projTag">Affinity</span>
-                            </div>
-                            <h3 class="projectTitle">Brighttanica Perth</h3>
-                            <p class="projectDesc">Designed a business card and promotional banner for Brighttanica Perth.</p>
-                            <div class="projectLinks">
-                                <span class="projYear">2026</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="projectCard" data-project-id="ltw">
-                        <div class="projectImage"></div>
-                        <div class="projectInfo">
-                            <div class="projectTags">
-                                <span class="projTag">Report Design</span>
-                                <span class="projTag">Canva</span>
-                                <span class="projTag">Affinity</span>
-                            </div>
-                            <h3 class="projectTitle">Leading Thriving Workplaces</h3>
-                            <p class="projectDesc">Designed a professional report template as part of a Digital Content internship at UWA's School of Health and Clinical Sciences. Also led photographer selection and documented usage agreements for the final report.</p>
-                            <div class="projectLinks">
-                                <span class="projYear">2025</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="projectCard" data-project-id="mcs">
-                        <div class="projectImage pi5"></div>
-                        <div class="projectInfo">
-                            <div class="projectTags">
-                                <span class="projTag">Poster Design</span>
-                                <span class="projTag">Branding</span>
-                                <span class="projTag">Canva</span>
-                            </div>
-                            <h3 class="projectTitle">Malaysian Cultural Society</h3>
-                            <p class="projectDesc">Served as Creative Assistant Director for UWA's Malaysian Cultural Society. Designed event posters, merchandise, and promotional materials, and helped shape the club's visual identity across social media and physical events.</p>
-                            <div class="projectLinks">
-                                <span class="projYear">2024–2025</span>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="projectCard" data-project-id="digital-illus">
-                        <div class="projectImage pi7"></div>
-                        <div class="projectInfo">
-                            <div class="projectTags">
-                                <span class="projTag">Digital Art</span>
-                                <span class="projTag">Procreate</span>
-                                <span class="projTag">Illustration</span>
-                            </div>
-                            <h3 class="projectTitle">Digital Illustrations</h3>
-                            <p class="projectDesc">Original digital illustrations and character art posted on @floofing_doodles, ranging from fan art to original characters and scenes.</p>
-                            <div class="projectLinks">
-                                <span class="projYear">2021 – Present</span>
-                            </div>
-                        </div>
-                    </div>
-
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ======== CONTACT ======== -->
-    <section id="contact">
-        <div class="blobSpace blobLeft">
-            <svg class="stickyBlobSVG" xmlns="http://www.w3.org/2000/svg" width="818" height="693" viewBox="0 0 818 693" fill="none">
-                <g filter="url(#filterContact)">
-                    <path d="M250.916 149C381.916 191 329.159 99 421.159 99C539.659 99 493.978 208.899 619.159 204.755C744.339 200.611 748.659 305.503 646.659 362.255C544.658 419.008 629.22 492.372 581.416 540.427C526.014 596.121 487.458 540.427 408.902 540.427C330.345 540.427 263.916 643.497 165.916 563.255C67.9157 483.014 253.159 410.255 148.159 341.755C43.1586 273.255 119.916 107 250.916 149Z" fill="url(#paintContact)"/>
-                </g>
-                <defs>
-                    <filter id="filterContact" x="0" y="0" width="817.52" height="692.83" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                        <feGaussianBlur stdDeviation="49.5" result="effectContact"/>
-                    </filter>
-                    <linearGradient id="paintContact" x1="330.793" y1="153.645" x2="694.967" y2="507.355" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#00FFFF" stop-opacity="0.07"/>
-                        <stop offset="1" stop-color="#209BFF" stop-opacity="0.09"/>
-                    </linearGradient>
-                </defs>
-            </svg>
-        </div>
-        <div id="contactInner" class="sectionInner">
-            <div class="sectionHeader">
-                <h1 class="sectionTitle">Contact Me</h1>
-                <p class="sectionSubtitle">Have a project in mind, want to collaborate, or just want to say hi? Feel free to reach out.</p>
-            </div>
-            <hr class="sectionDivider">
-
-            <!-- Shared width wrapper -->
-            <div id="contactBody">
-
-            <!-- Info cards — centred row -->
-            <div id="contactInfoRow">
-                <div class="contactCard">
-                    <div class="contactIcon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none">
-                            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="url(#iconGrad1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M22 6L12 13L2 6" stroke="url(#iconGrad1b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <defs>
-                                <linearGradient id="iconGrad1" x1="2" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFFF"/><stop offset="1" stop-color="#209BFF"/></linearGradient>
-                                <linearGradient id="iconGrad1b" x1="2" y1="6" x2="22" y2="13" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFFF"/><stop offset="1" stop-color="#209BFF"/></linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3>Email</h3>
-                        <p>s.chenfoong.lim@gmail.com</p>
-                    </div>
-                </div>
-                <div class="contactCard">
-                    <div class="contactIcon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none">
-                            <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.3639 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="url(#iconGrad2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="url(#iconGrad2b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <defs>
-                                <linearGradient id="iconGrad2" x1="3" y1="1" x2="21" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFFF"/><stop offset="1" stop-color="#209BFF"/></linearGradient>
-                                <linearGradient id="iconGrad2b" x1="9" y1="7" x2="15" y2="13" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFFF"/><stop offset="1" stop-color="#209BFF"/></linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3>Location</h3>
-                        <p>Perth, WA, Australia</p>
-                    </div>
-                </div>
-                <div class="contactCard">
-                    <div class="contactIcon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="10" stroke="url(#iconGrad3)" stroke-width="2"/>
-                            <path d="M12 6V12L16 14" stroke="url(#iconGrad3b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <defs>
-                                <linearGradient id="iconGrad3" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFFF"/><stop offset="1" stop-color="#209BFF"/></linearGradient>
-                                <linearGradient id="iconGrad3b" x1="12" y1="6" x2="16" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFFF"/><stop offset="1" stop-color="#209BFF"/></linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3>Availability</h3>
-                        <p>Graduating 2026 · Open to roles</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Form — centred -->
-            <form id="contactForm">
-                <input type="hidden" name="access_key" value="c6309a42-ff13-492c-b29e-46029621d49d">
-                <div class="formRow">
-                    <div class="formGroup">
-                        <label for="contactName">Name</label>
-                        <input type="text" id="contactName" name="name" placeholder="Your name" required>
-                    </div>
-                    <div class="formGroup">
-                        <label for="contactEmail">Email</label>
-                        <input type="email" id="contactEmail" name="email" placeholder="your@email.com" required>
-                    </div>
-                </div>
-                <div class="formGroup">
-                    <label for="contactSubject">Subject</label>
-                    <input type="text" id="contactSubject" name="subject" placeholder="What's this about?">
-                </div>
-                <div class="formGroup">
-                    <label for="contactMessage">Message</label>
-                    <textarea id="contactMessage" name="message" rows="7" placeholder="Message here" required></textarea>
-                </div>
-                <button type="submit" id="submitBtn">Send Message</button>
-            </form>
-
-            </div><!-- /#contactBody -->
-        </div>
-    </section>
-
-    <!-- ======== FOOTER ======== -->
-    <section id="footer">
-        <div id="footerBottom">
-            <p>&copy; 2026 Chen Foong Lim. All rights reserved.</p>
-        </div>
-    </section>
-
-    <!-- ======== LIGHTBOX ======== -->
-    <div id="lightbox">
-        <button id="lightboxPrev" class="lightbox-nav" aria-label="Previous">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <polyline points="10,2 4,8 10,14" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+    <!-- Full-screen image viewer: js/features/lightbox.js -->
+    <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+        <button class="icon-button lightbox-close" type="button" data-close-dialog aria-label="Close image viewer">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#close"></use></svg>
         </button>
-        <div id="lightboxTrack"></div>
-        <button id="lightboxNext" class="lightbox-nav" aria-label="Next">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <polyline points="6,2 12,8 6,14" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+        <button class="icon-button lightbox-arrow lightbox-previous" type="button" id="lightbox-previous" aria-label="Previous image">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#chevron-left"></use></svg>
         </button>
-    </div>
+        <div class="lightbox-track" id="lightbox-track"></div>
+        <button class="icon-button lightbox-arrow lightbox-next" type="button" id="lightbox-next" aria-label="Next image">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#chevron-right"></use></svg>
+        </button>
+    </dialog>
 
-    <!-- ======== PROJECT MODAL ======== -->
-    <div id="projectModal" class="modal-overlay">
-        <div class="modal-card">
-            <button class="modal-close" id="modalClose">&times;</button>
-            <div class="modal-gallery-frame">
-                <div class="modal-gallery" id="modalGallery"></div>
-            </div>
-            <div class="modal-body">
-                <div class="modal-meta">
-                    <div class="modal-tags" id="modalTags"></div>
-                    <span class="modal-year" id="modalYear"></span>
-                </div>
-                <h2 class="modal-title" id="modalTitle"></h2>
-                <p class="modal-description" id="modalDesc"></p>
-                <div class="modal-footer" id="modalLinks"></div>
-            </div>
+    <!-- Contact form result: js/features/contact-form.js -->
+    <dialog class="form-result" id="form-result" aria-labelledby="form-result-title">
+        <div class="form-result-card">
+            <svg class="form-result-icon" id="form-result-icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#success"></use></svg>
+            <h2 class="form-result-title" id="form-result-title"></h2>
+            <p class="form-result-message" id="form-result-message"></p>
+            <button class="form-result-button" type="button" data-close-dialog>OK</button>
         </div>
-    </div>
-    <!-- Contact result popup -->
-    <div id="contactPopup" class="modal-overlay">
-        <div class="contact-popup-card">
-            <div id="contactPopupIcon"></div>
-            <h3 id="contactPopupTitle"></h3>
-            <p id="contactPopupMsg"></p>
-            <button id="contactPopupClose">OK</button>
-        </div>
-    </div>
+    </dialog>
 
-    <script src="js/navColorChange.js"></script>
-    <script src="js/portfolio.js"></script>
-    <script src="js/dotField.js?v=20261108-1"></script>
-    <script src="js/liquidGlass.js?v=20261106-2"></script>
-    <script>
-        /* Basic image protection — disables right-click save and drag-to-desktop */
-        document.addEventListener('contextmenu', function(e) {
-            if (e.target.tagName === 'IMG') e.preventDefault();
-        });
-        document.addEventListener('dragstart', function(e) {
-            if (e.target.tagName === 'IMG') e.preventDefault();
-        });
+    <!-- Text the scripts need (roles, project details, form messages), written by build.py -->
+    <script type="application/json" id="page-data">
+        {
+          "roles": [
+            "Software Developer",
+            "CS & Cybersecurity Graduate",
+            "Full-Stack Developer",
+            "Creative Designer"
+          ],
+          "projects": {
+            "portfolio": {
+              "title": "Personal Portfolio Website",
+              "year": "2026",
+              "type": "Website",
+              "tools": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "UI/UX design"
+              ],
+              "description": "This site. Designed and built from scratch with vanilla HTML, CSS, and JavaScript. Features include a project lightbox with swipeable image gallery, animated UI elements, and a fully responsive layout.",
+              "images": [
+                {
+                  "thumbnail": "images/web/portfolio/1-800.webp",
+                  "large": "images/web/portfolio/1-1800.webp",
+                  "alt": "Portfolio website: hero section with name, role and photo"
+                },
+                {
+                  "thumbnail": "images/web/portfolio/2-800.webp",
+                  "large": "images/web/portfolio/2-1800.webp",
+                  "alt": "Portfolio website: screenshot 2"
+                },
+                {
+                  "thumbnail": "images/web/portfolio/3-800.webp",
+                  "large": "images/web/portfolio/3-1800.webp",
+                  "alt": "Portfolio website: screenshot 3"
+                },
+                {
+                  "thumbnail": "images/web/portfolio/4-800.webp",
+                  "large": "images/web/portfolio/4-1800.webp",
+                  "alt": "Portfolio website: screenshot 4"
+                },
+                {
+                  "thumbnail": "images/web/portfolio/5-800.webp",
+                  "large": "images/web/portfolio/5-1800.webp",
+                  "alt": "Portfolio website: screenshot 5"
+                }
+              ],
+              "links": []
+            },
+            "aipaca": {
+              "title": "AIpaca",
+              "year": "2026",
+              "type": "Web app",
+              "tools": [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Tailwind CSS",
+                "Ollama"
+              ],
+              "description": "A local AI chat application built with Next.js 15 (App Router) and React, styled with Tailwind CSS. Uses Ollama as the backend to run large language models entirely locally. Features a multi-conversation sidebar with persistent chat history saved to disk, background streaming so switching chats never interrupts generation, and per-conversation settings including temperature, top-k/p, context window size, and system prompt. The UI renders markdown, syntax-highlighted code blocks, and KaTeX math equations. Optional features include web search via the Brave Search API with cited sources, a reasoning/thinking mode that surfaces the model's internal thought process, and image attachment support.",
+              "images": [
+                {
+                  "thumbnail": "images/web/aipaca/Chat_window-800.webp",
+                  "large": "images/web/aipaca/Chat_window-1800.webp",
+                  "alt": "AIpaca chat window with conversation sidebar and a model reply"
+                },
+                {
+                  "thumbnail": "images/web/aipaca/setttings-800.webp",
+                  "large": "images/web/aipaca/setttings-1800.webp",
+                  "alt": "AIpaca per-chat settings panel"
+                },
+                {
+                  "thumbnail": "images/web/aipaca/light-800.webp",
+                  "large": "images/web/aipaca/light-1800.webp",
+                  "alt": "AIpaca in light mode"
+                }
+              ],
+              "links": []
+            },
+            "stars": {
+              "title": "UWA STARS App",
+              "year": "2025",
+              "type": "Mobile app",
+              "tools": [
+                "React Native",
+                "TypeScript",
+                "Supabase"
+              ],
+              "description": "A cross-platform mobile application built for UWA nursing students to track internship pre-requisites. Developed in close collaboration with clients from the UWA School of Nursing, the app uses Supabase for real-time database sync and authentication, and was designed with a clean, accessible UI to suit students in a healthcare setting.",
+              "images": [
+                {
+                  "thumbnail": "images/web/stars/dashboard-800.webp",
+                  "large": "images/web/stars/dashboard-1800.webp",
+                  "alt": "STARS app dashboard showing requirements that need attention"
+                },
+                {
+                  "thumbnail": "images/web/stars/login-800.webp",
+                  "large": "images/web/stars/login-1800.webp",
+                  "alt": "STARS app login screen"
+                },
+                {
+                  "thumbnail": "images/web/stars/edit-800.webp",
+                  "large": "images/web/stars/edit-1800.webp",
+                  "alt": "STARS app screen for editing a requirement"
+                },
+                {
+                  "thumbnail": "images/web/stars/search-800.webp",
+                  "large": "images/web/stars/search-1800.webp",
+                  "alt": "STARS app requirement search screen"
+                }
+              ],
+              "links": []
+            },
+            "ai-matcher": {
+              "title": "AI Job Matching Web App",
+              "year": "2024",
+              "type": "Web app",
+              "tools": [
+                "PHP",
+                "MySQL",
+                "ChatGPT API"
+              ],
+              "description": "A full-stack hackathon web application that uses the ChatGPT API to intelligently match job seekers with employers based on skills, experience, and preferences. Built under time pressure during a 24-hour hackathon, the app handles both employer and candidate profiles, performs AI-driven compatibility scoring, and presents ranked match results through a clean web interface.",
+              "images": [
+                {
+                  "thumbnail": "images/web/ai-matcher/login-800.webp",
+                  "large": "images/web/ai-matcher/login-1800.webp",
+                  "alt": "AI job matching app login page"
+                },
+                {
+                  "thumbnail": "images/web/ai-matcher/mentor-800.webp",
+                  "large": "images/web/ai-matcher/mentor-1800.webp",
+                  "alt": "AI job matching app mentor matches page"
+                },
+                {
+                  "thumbnail": "images/web/ai-matcher/fund-800.webp",
+                  "large": "images/web/ai-matcher/fund-1800.webp",
+                  "alt": "AI job matching app funding page"
+                }
+              ],
+              "links": []
+            },
+            "survey-mgmt": {
+              "title": "Survey Management Software",
+              "year": "2023",
+              "type": "Desktop app",
+              "tools": [
+                "Java",
+                "JavaFX",
+                "OOP"
+              ],
+              "description": "A desktop survey-management tool built with JavaFX featuring persistent storage, an analytics dashboard, and multi-role access. The system allows administrators to create and distribute surveys, while respondents can submit answers through a polished GUI. Data is stored persistently and results are visualised through charts and summary views. Designed with a clean, professional UI.",
+              "images": [
+                {
+                  "thumbnail": "images/web/survey-mgmt/login-800.webp",
+                  "large": "images/web/survey-mgmt/login-1800.webp",
+                  "alt": "Survey management software login window"
+                },
+                {
+                  "thumbnail": "images/web/survey-mgmt/data-800.webp",
+                  "large": "images/web/survey-mgmt/data-1800.webp",
+                  "alt": "Survey management software results and analytics view"
+                },
+                {
+                  "thumbnail": "images/web/survey-mgmt/form-800.webp",
+                  "large": "images/web/survey-mgmt/form-1800.webp",
+                  "alt": "Survey management software survey form"
+                }
+              ],
+              "links": []
+            },
+            "snake-game": {
+              "title": "Multiplayer Retro Snake Game",
+              "year": "2022",
+              "type": "Game",
+              "tools": [
+                "Python",
+                "OOP"
+              ],
+              "description": "A two-player retro Snake game written in Python featuring real-time state management, collision detection and a live scoreboard. Each player controls a snake on the same keyboard, competing to eat food and outlast the other. The game loop is tightly optimised to maintain consistent frame timing, and the codebase follows OOP principles for clean extensibility.",
+              "images": [
+                {
+                  "thumbnail": "images/web/snake-game/snake-800.webp",
+                  "large": "images/web/snake-game/snake-1800.webp",
+                  "alt": "Two-player snake game with both players' scores at the top"
+                }
+              ],
+              "links": []
+            },
+            "brighttanica": {
+              "title": "Brighttanica Perth",
+              "year": "2026",
+              "type": "Branding",
+              "tools": [
+                "Canva",
+                "Affinity"
+              ],
+              "description": "Designed a business card and promotional banner for Brighttanica Perth.",
+              "images": [
+                {
+                  "thumbnail": "images/web/bright/1-800.webp",
+                  "large": "images/web/bright/1-1800.webp",
+                  "alt": "Brighttanica Perth business card design"
+                },
+                {
+                  "thumbnail": "images/web/bright/2-800.webp",
+                  "large": "images/web/bright/2-1800.webp",
+                  "alt": "Brighttanica Perth design, image 2"
+                },
+                {
+                  "thumbnail": "images/web/bright/3-800.webp",
+                  "large": "images/web/bright/3-1800.webp",
+                  "alt": "Brighttanica Perth promotional banner design"
+                }
+              ],
+              "links": []
+            },
+            "ltw": {
+              "title": "Leading Thriving Workplaces",
+              "year": "2025",
+              "type": "Report design",
+              "tools": [
+                "Canva",
+                "Affinity"
+              ],
+              "description": "Designed and delivered a professional report template for the Leading Thriving Workplaces final report during a Digital Content internship at UWA's School of Health and Clinical Sciences. Identified and evaluated local photographers, led team discussions to select the most suitable candidate, and negotiated and documented usage agreements for the report.",
+              "images": [
+                {
+                  "thumbnail": "images/web/ltw/1-800.webp",
+                  "large": "images/web/ltw/1-1800.webp",
+                  "alt": "Leading Thriving Workplaces report template pages"
+                }
+              ],
+              "links": []
+            },
+            "mcs": {
+              "title": "Malaysian Cultural Society",
+              "year": "2024–2025",
+              "type": "Posters",
+              "tools": [
+                "Canva",
+                "Procreate"
+              ],
+              "description": "Served as Creative Assistant Director for UWA's Malaysian Cultural Society. Designed event posters, merchandise, and promotional materials across cultural nights, fundraisers, and society events. Coordinated team decoration for major cultural events and worked closely with the executive committee to strengthen the club's visual identity across social media and physical events.",
+              "images": [
+                {
+                  "thumbnail": "images/web/event-posters/0-800.webp",
+                  "large": "images/web/event-posters/0-1800.webp",
+                  "alt": "MCS Events collage poster with photos from society events"
+                },
+                {
+                  "thumbnail": "images/web/event-posters/1-800.webp",
+                  "large": "images/web/event-posters/1-1800.webp",
+                  "alt": "Malaysian Cultural Society event poster"
+                },
+                {
+                  "thumbnail": "images/web/event-posters/1.1-800.webp",
+                  "large": "images/web/event-posters/1.1-1800.webp",
+                  "alt": "Malaysian Cultural Society event poster"
+                },
+                {
+                  "thumbnail": "images/web/event-posters/2-800.webp",
+                  "large": "images/web/event-posters/2-1800.webp",
+                  "alt": "Malaysian Cultural Society event poster"
+                },
+                {
+                  "thumbnail": "images/web/event-posters/3-800.webp",
+                  "large": "images/web/event-posters/3-1800.webp",
+                  "alt": "Malaysian Cultural Society event poster"
+                },
+                {
+                  "thumbnail": "images/web/event-posters/4-800.webp",
+                  "large": "images/web/event-posters/4-1800.webp",
+                  "alt": "Malaysian Cultural Society event poster"
+                },
+                {
+                  "thumbnail": "images/web/event-posters/5-800.webp",
+                  "large": "images/web/event-posters/5-1800.webp",
+                  "alt": "Malaysian Cultural Society event poster"
+                }
+              ],
+              "links": []
+            },
+            "digital-illus": {
+              "title": "Digital Illustrations",
+              "year": "2021 – Present",
+              "type": "Illustration",
+              "tools": [
+                "Procreate",
+                "Affinity",
+                "Photoshop"
+              ],
+              "description": "Original digital illustrations and character art published under the @floofing_doodles brand on Instagram and YouTube. The body of work spans fan art, original characters, environment pieces, and stylised portraits, produced primarily in Procreate with occasional post-processing in Affinity/Lightroom/Photoshop. The YouTube channel features speedpaint videos showcasing the creative process.",
+              "images": [
+                {
+                  "thumbnail": "images/web/digital-illus/1-800.webp",
+                  "large": "images/web/digital-illus/1-1800.webp",
+                  "alt": "Digital illustration of a wolf under an aurora and full moon"
+                },
+                {
+                  "thumbnail": "images/web/digital-illus/2-800.webp",
+                  "large": "images/web/digital-illus/2-1800.webp",
+                  "alt": "Digital illustration of a wolf among red roses and thorns"
+                },
+                {
+                  "thumbnail": "images/web/digital-illus/3-800.webp",
+                  "large": "images/web/digital-illus/3-1800.webp",
+                  "alt": "Digital illustration of a fox in a glowing cave"
+                },
+                {
+                  "thumbnail": "images/web/digital-illus/4-800.webp",
+                  "large": "images/web/digital-illus/4-1800.webp",
+                  "alt": "Digital illustration of a winged fox in a sunlit forest"
+                }
+              ],
+              "links": []
+            }
+          },
+          "contactForm": {
+            "endpoint": "https://api.web3forms.com/submit",
+            "submitLabel": "Send Message",
+            "sendingLabel": "Sending…",
+            "success": {
+              "title": "Message Sent!",
+              "message": "Thanks for reaching out. I'll get back to you as soon as possible."
+            },
+            "error": {
+              "title": "Something went wrong",
+              "message": "Your message could not be sent. Please try again or contact me directly by email."
+            }
+          }
+        }
     </script>
-
-    <!-- <script src="js/smoothScroll.js"></script> -->
-
-    <!-- <button onclick="rotateDuck()">
-        hello
-    </button>
-    <img src="https://scriptchaser1337.github.io/htmlheadache/coolduck.jpg" alt="Placeholder image" id="quack"> -->
-
+    <script type="module" src="js/main.js?v=9bcf7fc5"></script>
 </body>
 </html>

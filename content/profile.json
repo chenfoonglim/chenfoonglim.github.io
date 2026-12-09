@@ -1,0 +1,123 @@
+{
+  "site": {
+    "title": "Portfolio - Chen Foong",
+    "description": "Chen Foong (Sam) Lim: Computer Science and Cybersecurity graduate from UWA who builds and designs websites and apps.",
+    "copyright": "© 2026 Chen Foong Lim. All rights reserved."
+  },
+
+  "nav": [
+    { "label": "Home", "target": "home" },
+    { "label": "About Me", "target": "aboutMe" },
+    { "label": "Portfolio", "target": "portfolio" },
+    { "label": "Contact Me", "target": "contact" }
+  ],
+
+  "hero": {
+    "greeting": "Hey, I'm",
+    "name": "Chen Foong Lim (Sam)",
+    "roles": [
+      "Software Developer",
+      "CS & Cybersecurity Graduate",
+      "Full-Stack Developer",
+      "Creative Designer"
+    ],
+    "photo": {
+      "file": "images/selfPhoto.png",
+      "alt": "Portrait of Chen Foong (Sam) Lim"
+    },
+    "messageButtonLabel": "Message Me",
+    "cv": {
+      "label": "Download CV",
+      "file": "content/CV-LimChenFoong.pdf"
+    }
+  },
+
+  "socialLinks": [
+    { "label": "GitHub", "url": "https://github.com/chenfoonglim", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/chenfoong", "icon": "linkedin" },
+    { "label": "Instagram", "url": "https://www.instagram.com/floofing_doodles/", "icon": "instagram" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@floofingdoodles", "icon": "youtube" }
+  ],
+
+  "about": {
+    "title": "About me",
+    "background": {
+      "title": "Background",
+      "paragraphs": [
+        "I finished my Bachelor of Science at UWA in 2026, majoring in Computer Science and Cybersecurity. I build websites and apps, and I usually design them too.",
+        "For the UWA School of Nursing, I built STARS, a React Native app that helps nursing students keep track of their internship requirements. I worked with staff from the school to figure out what it needed to do.",
+        "Away from code, I was Creative Assistant Director for UWA's Malaysian Cultural Society, making posters and merch for our events. I also post digital illustrations as [@floofing_doodles](https://www.instagram.com/floofing_doodles/)."
+      ]
+    },
+    "education": {
+      "title": "Education",
+      "degree": "Bachelor of Science",
+      "major": "Computer Science & Cybersecurity",
+      "school": "University of Western Australia",
+      "year": "2026",
+      "wam": "83.0",
+      "wamLabel": "WAM"
+    },
+    "workAreas": {
+      "title": "What I work on",
+      "items": [
+        {
+          "title": "Web development",
+          "text": "Full-stack sites and web apps with React, Next.js, TypeScript, PHP and Supabase."
+        },
+        {
+          "title": "Mobile & desktop",
+          "text": "Mobile apps in React Native and Swift. Desktop software in Java (JavaFX) and Python."
+        },
+        {
+          "title": "Cybersecurity",
+          "text": "Half of my degree. I plan logins, permissions and how user data is stored before I start building."
+        },
+        {
+          "title": "Art & design",
+          "text": "Posters, merch, report layouts and digital illustration in Figma, Affinity, Procreate and Canva."
+        }
+      ]
+    },
+    "skillsTitle": "Skills & tools"
+  },
+
+  "portfolio": {
+    "title": "Portfolio",
+    "subtitle": "A selection of my work across software development and creative design, from mobile apps and AI-powered tools to event posters and digital illustrations.",
+    "tracks": [
+      { "id": "software", "label": "Dev Projects" },
+      { "id": "design", "label": "Art Portfolio" }
+    ]
+  },
+
+  "contact": {
+    "title": "Contact Me",
+    "subtitle": "Have a project in mind, want to collaborate, or just want to say hi? Feel free to reach out.",
+    "details": [
+      { "label": "Email", "value": "s.chenfoong.lim@gmail.com", "icon": "mail" },
+      { "label": "Location", "value": "Perth, WA, Australia", "icon": "location" },
+      { "label": "Availability", "value": "Open to roles", "icon": "clock" }
+    ],
+    "form": {
+      "endpoint": "https://api.web3forms.com/submit",
+      "accessKey": "c6309a42-ff13-492c-b29e-46029621d49d",
+      "fields": {
+        "name": { "label": "Name", "placeholder": "Your name" },
+        "email": { "label": "Email", "placeholder": "your@email.com" },
+        "subject": { "label": "Subject", "placeholder": "What's this about?" },
+        "message": { "label": "Message", "placeholder": "Message here" }
+      },
+      "submitLabel": "Send Message",
+      "sendingLabel": "Sending…",
+      "success": {
+        "title": "Message Sent!",
+        "message": "Thanks for reaching out. I'll get back to you as soon as possible."
+      },
+      "error": {
+        "title": "Something went wrong",
+        "message": "Your message could not be sent. Please try again or contact me directly by email."
+      }
+    }
+  }
+}

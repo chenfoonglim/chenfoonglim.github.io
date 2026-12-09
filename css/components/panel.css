@@ -1,0 +1,21 @@
+/* ============================================================
+   panel.css: the frosted glass card used for the About cards,
+   project cards and contact details.
+   ============================================================ */
+
+.panel {
+    border-radius: var(--radius-large);
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-edge);
+}
+
+/* Some visitors ask their system for less see-through UI: give them solid panels. */
+@media (prefers-reduced-transparency: reduce) {
+    .panel {
+        background: var(--color-surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}

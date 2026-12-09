@@ -1,0 +1,60 @@
+{
+  "groups": [
+    {
+      "label": "Languages",
+      "tools": [
+        { "id": "python", "label": "Python" },
+        { "id": "java", "label": "Java" },
+        { "id": "typescript", "label": "TypeScript" },
+        { "id": "javascript", "label": "JavaScript" },
+        { "id": "swift", "label": "Swift" },
+        { "id": "php", "label": "PHP" },
+        { "id": "html", "label": "HTML" },
+        { "id": "css", "label": "CSS" }
+      ]
+    },
+    {
+      "label": "Frameworks",
+      "tools": [
+        { "id": "react", "label": "React" },
+        { "id": "nextjs", "label": "Next.js" },
+        { "id": "react-native", "label": "React Native" },
+        { "id": "javafx", "label": "JavaFX" },
+        { "id": "flask", "label": "Flask" },
+        { "id": "sqlalchemy", "label": "SQLAlchemy" },
+        { "id": "tailwind-css", "label": "Tailwind CSS" }
+      ]
+    },
+    {
+      "label": "Data & APIs",
+      "tools": [
+        { "id": "supabase", "label": "Supabase" },
+        { "id": "mysql", "label": "MySQL" },
+        { "id": "sqlite", "label": "SQLite" },
+        { "id": "chatgpt-api", "label": "ChatGPT API" },
+        { "id": "ollama", "label": "Ollama" }
+      ]
+    },
+    {
+      "label": "Design",
+      "tools": [
+        { "id": "ui-ux-design", "label": "UI/UX design" },
+        { "id": "figma", "label": "Figma" },
+        { "id": "photoshop", "label": "Photoshop" },
+        { "id": "affinity", "label": "Affinity" },
+        { "id": "procreate", "label": "Procreate" },
+        { "id": "canva", "label": "Canva" }
+      ]
+    },
+    {
+      "label": "Workflow",
+      "tools": [
+        { "id": "git", "label": "Git" },
+        { "id": "agile", "label": "Agile" },
+        { "id": "oop", "label": "OOP" },
+        { "id": "excel", "label": "Excel" },
+        { "id": "google-sheets", "label": "Google Sheets" }
+      ]
+    }
+  ]
+}

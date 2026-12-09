@@ -1,0 +1,250 @@
+/* ============================================================
+   hero.css: the first screen (greeting, name, photo, rotating
+   role, social links, buttons).
+
+   One set of markup for every screen size, arranged with a grid:
+     phone:              greeting + name, then photo, then the rest
+     tablet and desktop: text on the left, photo on the right
+   ============================================================ */
+
+.hero {
+    min-height: 50rem;
+    padding: 6rem 1rem 4rem;
+}
+
+.hero-layout {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+}
+
+/* ── Greeting and name ── */
+
+.hero-greeting {
+    margin: 0 0 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-light);
+}
+
+.hero-name {
+    margin: 0 0 0.25rem;
+    font-size: 1.75rem;
+    font-weight: var(--font-weight-medium);
+}
+
+/* ── Photo: a cut-out portrait standing in front of a disc ──
+   The image is positioned with three variables so each screen size
+   can frame it differently without repeating the rules. */
+
+.hero-photo {
+    --photo-width: 130%;
+    --photo-left: -35px;
+    --photo-top: -60px;
+
+    position: relative;
+    width: 15rem;
+    height: 20rem;
+    overflow: hidden;
+    border-radius: 0 0 25rem 25rem;
+}
+
+.hero-photo-circle {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 0.5px rgb(var(--ink-rgb) / 0.1);
+}
+
+.hero-photo-image {
+    position: absolute;
+    top: var(--photo-top);
+    left: var(--photo-left);
+    width: var(--photo-width);
+    max-width: none;
+    height: auto;
+}
+
+/* ── Rotating role, social links, buttons ── */
+
+.hero-details {
+    margin-top: 2rem;
+}
+
+.hero-role {
+    margin-bottom: 1rem;
+    font-size: clamp(2.4rem, 3.6vw, 3.3rem);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+}
+
+.hero-role-text {
+    display: inline-block;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Swapping roles: the old one slides up and out, the new one slides in (js/features/role-cycler.js) */
+.hero-role-text.is-leaving {
+    animation: role-leave 0.35s ease forwards;
+}
+
+.hero-role-text.is-entering {
+    animation: role-enter 0.35s ease forwards;
+}
+
+@keyframes role-leave {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-18px); }
+}
+
+@keyframes role-enter {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-text-faint);
+    border-radius: 50%;
+    color: var(--color-text-secondary);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.social-link:hover {
+    border-color: var(--color-accent);
+    transform: scale(1.1);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Both buttons share a minimum width so they look like a pair */
+.hero-actions .button {
+    min-width: 10rem;
+}
+
+/* ── Tablet and desktop: text left, photo right ──
+   Rows 1 and 4 are flexible spacers, so the text block sits
+   vertically centred beside the photo. */
+
+@media (min-width: 801px) {
+    .hero {
+        min-height: 45rem;
+        padding: 14rem 2rem 4rem;
+    }
+
+    .hero-layout {
+        grid-template-columns: minmax(0, 25.5rem) 15rem;
+        grid-template-rows: 1fr auto auto 1fr;
+        justify-content: center;
+        justify-items: stretch;
+        column-gap: 4rem;
+        text-align: left;
+    }
+
+    .hero-intro {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .hero-details {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: 0;
+    }
+
+    .hero-photo {
+        --photo-width: 120%;
+        --photo-left: -20px;
+        --photo-top: -100px;
+
+        grid-column: 2;
+        grid-row: 1 / -1;
+        align-self: center;
+        height: 17rem;
+    }
+
+    .hero-greeting {
+        margin-left: 0.6rem;
+        font-size: 1.2rem;
+    }
+
+    .hero-name {
+        margin: 0 0 1.5rem 0.5rem;
+        font-size: 1.5rem;
+    }
+
+    .social-links {
+        justify-content: flex-start;
+        padding-left: 0.1rem;
+    }
+
+    .hero-actions {
+        justify-content: flex-start;
+        margin-top: 2.5rem;
+    }
+
+    .hero-actions .button {
+        min-width: 12rem;
+    }
+}
+
+@media (min-width: 1201px) {
+    .hero {
+        min-height: 55rem;
+        padding-top: 9rem;
+    }
+
+    .hero-layout {
+        grid-template-columns: minmax(0, 44rem) 25rem;
+    }
+
+    .hero-photo {
+        --photo-width: 100%;
+        --photo-left: 0px;
+        --photo-top: -120px;
+
+        width: 25rem;
+        height: 30rem;
+    }
+
+    .hero-greeting {
+        font-size: 1.5rem;
+    }
+
+    .hero-name {
+        font-size: 1.75rem;
+    }
+
+    .hero-actions {
+        margin-top: 3rem;
+    }
+
+    .hero-actions .button {
+        min-width: 13rem;
+        font-size: 1.25rem;
+    }
+}

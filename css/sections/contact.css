@@ -1,0 +1,102 @@
+/* ============================================================
+   contact.css: the three contact detail cards and the form.
+   ============================================================ */
+
+.contact-body {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ── Email / Location / Availability ── */
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+}
+
+.contact-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid rgb(var(--accent-rgb) / 0.15);
+    border-radius: var(--radius-medium);
+    background: rgb(var(--accent-rgb) / 0.08);
+    color: var(--color-accent);
+}
+
+.contact-detail-icon .icon {
+    width: 18px;
+    height: 18px;
+}
+
+.contact-detail-label {
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+    font-weight: var(--font-weight-light);
+}
+
+.contact-detail-value {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    font-weight: var(--font-weight-light);
+}
+
+/* ── Form ── */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.contact-submit {
+    margin-top: 1rem;
+    padding: 0.8rem 2.5rem;
+}
+
+@media (min-width: 601px) {
+    .contact-details {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Side by side: each card grows from a 240px starting width */
+    .contact-detail {
+        flex: 1 1 240px;
+    }
+
+    .form-row {
+        flex-direction: row;
+        gap: 0.75rem;
+    }
+
+    .contact-submit {
+        align-self: center;
+        min-width: 200px;
+    }
+}
+
+@media (min-width: 1201px) {
+    .form-row {
+        gap: 1rem;
+    }
+}

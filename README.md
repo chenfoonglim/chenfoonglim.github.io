@@ -1,16 +1,100 @@
-# chenfoong.com — Personal Portfolio
+# chenfoong.com: Personal Portfolio
 
-My personal portfolio website, built with vanilla HTML, CSS, and JavaScript.
+My personal portfolio website, built with plain HTML, CSS and JavaScript.
 
-## Features
-- Project showcase with modal lightbox and swipeable image gallery
-- Animated UI 
-- Contact form
-- Fully responsive across desktop and mobile
+Live at [chenfoong.com](https://chenfoong.com), hosted on GitHub Pages. Pushing to `main` deploys it.
 
-## Stack
-- HTML / CSS / JavaScript (no frameworks)
-- Hosted on GitHub Pages with a custom domain
+## How the site is put together
 
-## Live
-[chenfoong.com](https://chenfoong.com)
+All the text lives in JSON files. A small Python script (`build.py`) puts that
+text into an HTML template and writes `index.html`. The browser only ever sees
+plain HTML, CSS and JavaScript; there is no framework, server or npm.
+
+```
+content/
+  profile.json        hero, about me, contact details, social links, page title
+  projects.json       every project card and its pop-up (text, tags, images, links)
+  tools.json          the one list of tools/skills, used for project tags and the skills list
+  CV-LimChenFoong.pdf
+  icon.png
+templates/
+  index.template.html the page layout, with {{placeholders}} for the content
+build.py              builds index.html from the two folders above
+index.html            GENERATED: never edit it by hand
+
+css/
+  tokens.css          colours, fonts, sizes: change the look here
+  base.css            resets and small shared rules
+  layout.css          sections, containers, section titles, the dot background
+  components/         pieces used in several places (nav, buttons, tags, forms, pop-ups, glass panel)
+  sections/           one file per page section (hero, about, portfolio, contact, footer)
+
+js/
+  main.js             starts every feature, in one readable list
+  page-data.js        reads the data build.py puts into the page
+  features/           one file per feature (dot background, role cycler, tabs, pop-ups, form...)
+  extras/
+    glass-refraction.js   edge-bending glass effect, kept but NOT loaded (see the file to switch it on)
+
+images/
+  <project-id>/       original images for each project
+  web/                smaller WebP copies made by scripts/make_web_images.py
+  icons.svg           every icon on the site (GitHub, mail, arrows...)
+scripts/
+  make_web_images.py  makes the WebP copies
+```
+
+## Everyday changes
+
+**Change some text:** edit the right file in `content/`, then run:
+
+```bash
+python3 build.py
+```
+
+**Add a project:**
+1. Put its images in `images/<project-id>/`.
+2. Add an entry to `content/projects.json` (copy an existing one). `track` is
+   `software` (Dev Projects tab) or `design` (Art Portfolio tab). `tools` uses
+   ids from `content/tools.json`. The first image becomes the card thumbnail.
+3. Make the web-sized images, then build:
+
+```bash
+python3 scripts/make_web_images.py
+```
+
+```bash
+python3 build.py
+```
+
+**Add a new tool or skill:** add it to a group in `content/tools.json`. It then
+shows up in the About skills list and can be used as a project tag.
+
+**Change colours or fonts:** edit `css/tokens.css`.
+
+`build.py` checks the content before writing anything. If a project uses a tool
+that isn't in `tools.json`, an image file is missing, or alt text is empty, it
+stops and says what to fix.
+
+## Previewing locally
+
+```bash
+python3 -m http.server 5502
+```
+
+Then open http://localhost:5502. The JavaScript uses modules, which don't load
+from a `file://` address, so it has to be served like this (or with VS Code
+Live Server).
+
+## Caching
+
+`build.py` adds a short fingerprint to every CSS and JavaScript link
+(`css/tokens.css?v=3e8d998d`), so visitors get a new file as soon as it
+changes. The files that `main.js` imports don't get a fingerprint. GitHub Pages
+caches them for about 10 minutes, so a JavaScript change can take that long to
+reach everyone.
+
+## Requirements
+
+- `build.py`: Python 3, nothing to install.
+- `scripts/make_web_images.py`: Python 3 and Pillow (`pip install pillow`).

@@ -1,0 +1,309 @@
+{
+  "projects": [
+    {
+      "id": "portfolio",
+      "track": "software",
+      "title": "Personal Portfolio Website",
+      "year": "2026",
+      "type": "Website",
+      "tools": [
+        "html",
+        "css",
+        "javascript",
+        "ui-ux-design"
+      ],
+      "summary": "This site. Built from scratch with vanilla HTML, CSS, and JavaScript with a project lightbox, swipeable gallery, and responsive layout.",
+      "description": "This site. Designed and built from scratch with vanilla HTML, CSS, and JavaScript. Features include a project lightbox with swipeable image gallery, animated UI elements, and a fully responsive layout.",
+      "images": [
+        {
+          "file": "images/portfolio/1.png",
+          "alt": "Portfolio website: hero section with name, role and photo"
+        },
+        {
+          "file": "images/portfolio/2.png",
+          "alt": "Portfolio website: screenshot 2"
+        },
+        {
+          "file": "images/portfolio/3.png",
+          "alt": "Portfolio website: screenshot 3"
+        },
+        {
+          "file": "images/portfolio/4.png",
+          "alt": "Portfolio website: screenshot 4"
+        },
+        {
+          "file": "images/portfolio/5.png",
+          "alt": "Portfolio website: screenshot 5"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "aipaca",
+      "track": "software",
+      "title": "AIpaca",
+      "year": "2026",
+      "type": "Web app",
+      "tools": [
+        "nextjs",
+        "react",
+        "typescript",
+        "tailwind-css",
+        "ollama"
+      ],
+      "summary": "A local AI chat app powered by Ollama. Runs fully offline with multi-conversation history, streaming, and per-chat settings.",
+      "description": "A local AI chat application built with Next.js 15 (App Router) and React, styled with Tailwind CSS. Uses Ollama as the backend to run large language models entirely locally. Features a multi-conversation sidebar with persistent chat history saved to disk, background streaming so switching chats never interrupts generation, and per-conversation settings including temperature, top-k/p, context window size, and system prompt. The UI renders markdown, syntax-highlighted code blocks, and KaTeX math equations. Optional features include web search via the Brave Search API with cited sources, a reasoning/thinking mode that surfaces the model's internal thought process, and image attachment support.",
+      "images": [
+        {
+          "file": "images/aipaca/Chat_window.png",
+          "alt": "AIpaca chat window with conversation sidebar and a model reply"
+        },
+        {
+          "file": "images/aipaca/setttings.png",
+          "alt": "AIpaca per-chat settings panel"
+        },
+        {
+          "file": "images/aipaca/light.png",
+          "alt": "AIpaca in light mode"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "stars",
+      "track": "software",
+      "title": "UWA STARS App",
+      "year": "2025",
+      "type": "Mobile app",
+      "tools": [
+        "react-native",
+        "typescript",
+        "supabase"
+      ],
+      "summary": "A React Native mobile app helping nursing students track internship pre-requisites and deadlines.",
+      "description": "A cross-platform mobile application built for UWA nursing students to track internship pre-requisites. Developed in close collaboration with clients from the UWA School of Nursing, the app uses Supabase for real-time database sync and authentication, and was designed with a clean, accessible UI to suit students in a healthcare setting.",
+      "images": [
+        {
+          "file": "images/stars/dashboard.png",
+          "alt": "STARS app dashboard showing requirements that need attention"
+        },
+        {
+          "file": "images/stars/login.png",
+          "alt": "STARS app login screen"
+        },
+        {
+          "file": "images/stars/edit.png",
+          "alt": "STARS app screen for editing a requirement"
+        },
+        {
+          "file": "images/stars/search.png",
+          "alt": "STARS app requirement search screen"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "ai-matcher",
+      "track": "software",
+      "title": "AI Job Matching Web App",
+      "year": "2024",
+      "type": "Web app",
+      "tools": [
+        "php",
+        "mysql",
+        "chatgpt-api"
+      ],
+      "summary": "Full-stack hackathon web app using ChatGPT API to intelligently match employees with employers.",
+      "description": "A full-stack hackathon web application that uses the ChatGPT API to intelligently match job seekers with employers based on skills, experience, and preferences. Built under time pressure during a 24-hour hackathon, the app handles both employer and candidate profiles, performs AI-driven compatibility scoring, and presents ranked match results through a clean web interface.",
+      "images": [
+        {
+          "file": "images/ai-matcher/login.png",
+          "alt": "AI job matching app login page"
+        },
+        {
+          "file": "images/ai-matcher/mentor.png",
+          "alt": "AI job matching app mentor matches page"
+        },
+        {
+          "file": "images/ai-matcher/fund.png",
+          "alt": "AI job matching app funding page"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "survey-mgmt",
+      "track": "software",
+      "title": "Survey Management Software",
+      "year": "2023",
+      "type": "Desktop app",
+      "tools": [
+        "java",
+        "javafx",
+        "oop"
+      ],
+      "summary": "A desktop survey tool with persistent storage, analytics dashboards, and clean UI design.",
+      "description": "A desktop survey-management tool built with JavaFX featuring persistent storage, an analytics dashboard, and multi-role access. The system allows administrators to create and distribute surveys, while respondents can submit answers through a polished GUI. Data is stored persistently and results are visualised through charts and summary views. Designed with a clean, professional UI.",
+      "images": [
+        {
+          "file": "images/survey-mgmt/login.png",
+          "alt": "Survey management software login window"
+        },
+        {
+          "file": "images/survey-mgmt/data.png",
+          "alt": "Survey management software results and analytics view"
+        },
+        {
+          "file": "images/survey-mgmt/form.png",
+          "alt": "Survey management software survey form"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "snake-game",
+      "track": "software",
+      "title": "Multiplayer Retro Snake Game",
+      "year": "2022",
+      "type": "Game",
+      "tools": [
+        "python",
+        "oop"
+      ],
+      "summary": "A two-player retro Snake game with real-time state management, collision detection, and score tracking.",
+      "description": "A two-player retro Snake game written in Python featuring real-time state management, collision detection and a live scoreboard. Each player controls a snake on the same keyboard, competing to eat food and outlast the other. The game loop is tightly optimised to maintain consistent frame timing, and the codebase follows OOP principles for clean extensibility.",
+      "images": [
+        {
+          "file": "images/snake-game/snake.png",
+          "alt": "Two-player snake game with both players' scores at the top"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "brighttanica",
+      "track": "design",
+      "title": "Brighttanica Perth",
+      "year": "2026",
+      "type": "Branding",
+      "tools": [
+        "canva",
+        "affinity"
+      ],
+      "summary": "Designed a business card and promotional banner for Brighttanica Perth.",
+      "description": "Designed a business card and promotional banner for Brighttanica Perth.",
+      "images": [
+        {
+          "file": "images/bright/1.png",
+          "alt": "Brighttanica Perth business card design"
+        },
+        {
+          "file": "images/bright/2.png",
+          "alt": "Brighttanica Perth design, image 2"
+        },
+        {
+          "file": "images/bright/3.png",
+          "alt": "Brighttanica Perth promotional banner design"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "ltw",
+      "track": "design",
+      "title": "Leading Thriving Workplaces",
+      "year": "2025",
+      "type": "Report design",
+      "tools": [
+        "canva",
+        "affinity"
+      ],
+      "summary": "Designed a professional report template as part of a Digital Content internship at UWA's School of Health and Clinical Sciences. Also led photographer selection and documented usage agreements for the final report.",
+      "description": "Designed and delivered a professional report template for the Leading Thriving Workplaces final report during a Digital Content internship at UWA's School of Health and Clinical Sciences. Identified and evaluated local photographers, led team discussions to select the most suitable candidate, and negotiated and documented usage agreements for the report.",
+      "images": [
+        {
+          "file": "images/ltw/1.png",
+          "alt": "Leading Thriving Workplaces report template pages"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "mcs",
+      "track": "design",
+      "title": "Malaysian Cultural Society",
+      "year": "2024–2025",
+      "type": "Posters",
+      "tools": [
+        "canva",
+        "procreate"
+      ],
+      "summary": "Served as Creative Assistant Director for UWA's Malaysian Cultural Society. Designed event posters, merchandise, and promotional materials, and helped shape the club's visual identity across social media and physical events.",
+      "description": "Served as Creative Assistant Director for UWA's Malaysian Cultural Society. Designed event posters, merchandise, and promotional materials across cultural nights, fundraisers, and society events. Coordinated team decoration for major cultural events and worked closely with the executive committee to strengthen the club's visual identity across social media and physical events.",
+      "images": [
+        {
+          "file": "images/event-posters/0.png",
+          "alt": "MCS Events collage poster with photos from society events"
+        },
+        {
+          "file": "images/event-posters/1.png",
+          "alt": "Malaysian Cultural Society event poster"
+        },
+        {
+          "file": "images/event-posters/1.1.png",
+          "alt": "Malaysian Cultural Society event poster"
+        },
+        {
+          "file": "images/event-posters/2.png",
+          "alt": "Malaysian Cultural Society event poster"
+        },
+        {
+          "file": "images/event-posters/3.png",
+          "alt": "Malaysian Cultural Society event poster"
+        },
+        {
+          "file": "images/event-posters/4.png",
+          "alt": "Malaysian Cultural Society event poster"
+        },
+        {
+          "file": "images/event-posters/5.png",
+          "alt": "Malaysian Cultural Society event poster"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "digital-illus",
+      "track": "design",
+      "title": "Digital Illustrations",
+      "year": "2021 – Present",
+      "type": "Illustration",
+      "tools": [
+        "procreate",
+        "affinity",
+        "photoshop"
+      ],
+      "summary": "Original digital illustrations and character art posted on @floofing_doodles, ranging from fan art to original characters and scenes.",
+      "description": "Original digital illustrations and character art published under the @floofing_doodles brand on Instagram and YouTube. The body of work spans fan art, original characters, environment pieces, and stylised portraits, produced primarily in Procreate with occasional post-processing in Affinity/Lightroom/Photoshop. The YouTube channel features speedpaint videos showcasing the creative process.",
+      "images": [
+        {
+          "file": "images/digital-illus/1.png",
+          "alt": "Digital illustration of a wolf under an aurora and full moon"
+        },
+        {
+          "file": "images/digital-illus/2.png",
+          "alt": "Digital illustration of a wolf among red roses and thorns"
+        },
+        {
+          "file": "images/digital-illus/3.png",
+          "alt": "Digital illustration of a fox in a glowing cave"
+        },
+        {
+          "file": "images/digital-illus/4.png",
+          "alt": "Digital illustration of a winged fox in a sunlit forest"
+        }
+      ],
+      "links": []
+    }
+  ]
+}
