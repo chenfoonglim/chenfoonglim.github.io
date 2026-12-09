@@ -14,7 +14,7 @@ img {
 
 #roleCycler {
     display: inline-block;
-    background: linear-gradient(90deg, #0FF 0.34%, #209BFF 90.34%);
+    background: linear-gradient(90deg, var(--accent-1, #0FF) 0.34%, var(--accent-2, #209BFF) 90.34%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -46,7 +46,7 @@ img {
 #aboutMe, #portfolio, #contact {
     overflow-x: clip;
     overflow-y: clip;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgb(var(--fg-rgb, 255 255 255) / 0.14);
 }
 
 .blobSpace {
@@ -269,7 +269,7 @@ img {
 
 .sectionSubtitle {
     font-weight: 100;
-    color: #959595;
+    color: var(--text-2, #959595);
     font-size: 1.1rem;
     max-width: 680px;
     line-height: 1.7;
@@ -277,7 +277,7 @@ img {
 
 .sectionDivider {
     border: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    border-top: 1px solid rgb(var(--fg-rgb, 255 255 255) / 0.22);
     width: 100%;
     max-width: 900px;
     margin: 0 auto 2.5rem;
@@ -286,7 +286,7 @@ img {
 .subHeading {
     font-size: 1.4rem;
     font-weight: lighter;
-    background: linear-gradient(90deg, #0FF 0.34%, #209BFF 90.34%);
+    background: linear-gradient(90deg, var(--accent-1, #0FF) 0.34%, var(--accent-2, #209BFF) 90.34%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -294,7 +294,7 @@ img {
 }
 
 .bodyText {
-    color: #959595;
+    color: var(--text-2, #959595);
     font-weight: lighter;
     line-height: 1.8;
     margin-bottom: 1rem;
@@ -306,7 +306,7 @@ img {
    ABOUT ME
    ============================================================ */
 
-#aboutMe { background-color: #0d0d0d; }
+#aboutMe { background-color: var(--bg, #0d0d0d); }
 
 #aboutGrid {
     display: flex;
@@ -337,7 +337,7 @@ img {
 .statNum {
     font-size: 2rem;
     font-weight: lighter;
-    background: linear-gradient(90deg, #0FF 0.34%, #209BFF 90.34%);
+    background: linear-gradient(90deg, var(--accent-1, #0FF) 0.34%, var(--accent-2, #209BFF) 90.34%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -345,7 +345,7 @@ img {
 }
 
 .statLabel {
-    color: #707070;
+    color: var(--text-3, #707070);
     font-size: 0.82rem;
     font-weight: lighter;
 }
@@ -356,7 +356,7 @@ img {
 
 .skillsLabel {
     font-size: 0.7rem;
-    color: #555;
+    color: var(--text-4, #555);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     margin: 0 0 0.6rem 0;
@@ -371,19 +371,19 @@ img {
 .skillTag {
     padding: 0.45rem 1.1rem;
     border-radius: 2rem;
-    border: 1px solid #2a2a2a;
-    color: #959595;
+    border: 1px solid var(--line, #2a2a2a);
+    color: var(--text-2, #959595);
     font-size: 0.88rem;
     font-weight: lighter;
-    background: rgba(255, 255, 255, 0.02);
+    background: rgb(var(--fg-rgb, 255 255 255) / 0.02);
     transition: all 0.3s ease;
     cursor: default;
 }
 
 .skillTag:hover {
-    border-color: rgba(24, 182, 255, 0.35);
-    color: #18B6FF;
-    background: rgba(24, 182, 255, 0.05);
+    border-color: rgb(var(--accent-rgb, 24 182 255) / 0.35);
+    color: var(--accent, #18B6FF);
+    background: rgb(var(--accent-rgb, 24 182 255) / 0.05);
 }
 
 /* Approved About layout */
@@ -416,12 +416,12 @@ img {
 .aboutHeader {
     align-items: end;
     padding-bottom: 2.125rem;
-    border-bottom: 1px solid #484a4e;
+    border-bottom: 1px solid var(--line, #484a4e);
 }
 
 .aboutHeader h1 {
     margin: 0;
-    color: #efefee;
+    color: var(--text-1, #efefee);
     font-size: clamp(2.625rem, 6vw, 4.375rem);
     font-weight: 300;
     letter-spacing: -0.045em;
@@ -431,7 +431,7 @@ img {
 .aboutIntro {
     width: 100%;
     margin: 0;
-    color: #c5c7c8;
+    color: var(--text-1, #c5c7c8);
     font-size: clamp(1rem, 1.8vw, 1.25rem);
     font-weight: 300;
     line-height: 1.55;
@@ -450,14 +450,14 @@ img {
 .aboutDisciplines h2,
 .skillsSection > h2 {
     margin: 0 0 0.625rem;
-    color: #e1e2e2;
+    color: var(--text-1, #e1e2e2);
     font-size: 0.9375rem;
     font-weight: 500;
 }
 
 .aboutBioNew > p {
     margin: 0 0 1.375rem;
-    color: #969a9d;
+    color: var(--text-2, #969a9d);
     font-size: 0.8125rem;
     font-weight: 300;
     line-height: 1.7;
@@ -470,13 +470,13 @@ img {
     align-items: end;
     margin-top: 1.5625rem;
     padding: 1.125rem 0;
-    border-top: 1px solid #4c4e51;
-    border-bottom: 1px solid #3d3f42;
+    border-top: 1px solid var(--line, #4c4e51);
+    border-bottom: 1px solid var(--line, #3d3f42);
 }
 
 .degreeDetails {
     margin: 0;
-    color: #898d90;
+    color: var(--text-3, #898d90);
     font-size: 0.6875rem;
     font-weight: 300;
     line-height: 1.55;
@@ -488,7 +488,7 @@ img {
 
 .wamResult strong {
     display: block;
-    color: #48cbe9;
+    color: var(--accent, #48cbe9);
     font-size: clamp(2.125rem, 4.5vw, 3.375rem);
     font-weight: 300;
     letter-spacing: -0.045em;
@@ -496,7 +496,7 @@ img {
 }
 
 .wamResult span {
-    color: #85898c;
+    color: var(--text-3, #85898c);
     font-size: 0.625rem;
 }
 
@@ -510,20 +510,20 @@ img {
 
 .disciplineHeading h2 {
     margin: 0;
-    color: #eeeeed;
+    color: var(--text-1, #eeeeed);
     font-size: clamp(1.6875rem, 3.4vw, 2.375rem);
     font-weight: 300;
     letter-spacing: -0.03em;
 }
 
 .disciplineHeading span {
-    color: #73777a;
+    color: var(--text-3, #73777a);
     font-size: 0.6875rem;
 }
 
 .disciplineList {
     width: 100%;
-    border-top: 1px solid #55585b;
+    border-top: 1px solid var(--line, #55585b);
 }
 
 .disciplineRow {
@@ -532,24 +532,24 @@ img {
     gap: 1rem;
     align-items: baseline;
     padding: 1.0625rem 0;
-    border-bottom: 1px solid #3d3f42;
+    border-bottom: 1px solid var(--line, #3d3f42);
 }
 
 .disciplineNumber {
-    color: #42c8e9;
+    color: var(--accent, #42c8e9);
     font-size: 0.6875rem;
 }
 
 .disciplineRow h3 {
     margin: 0;
-    color: #e1e2e2;
+    color: var(--text-1, #e1e2e2);
     font-size: 0.9375rem;
     font-weight: 500;
 }
 
 .disciplineRow p {
     margin: 0;
-    color: #969a9d;
+    color: var(--text-2, #969a9d);
     font-size: 0.6875rem;
     font-weight: 300;
     line-height: 1.65;
@@ -557,7 +557,7 @@ img {
 
 .skillsSection {
     padding-top: 1.375rem;
-    border-top: 1px solid #55585b;
+    border-top: 1px solid var(--line, #55585b);
 }
 
 .skillsSection > h2 {
@@ -565,7 +565,7 @@ img {
 }
 
 .skillsGroupsNew {
-    border-top: 1px solid #3d3f42;
+    border-top: 1px solid var(--line, #3d3f42);
 }
 
 .skillGroupNew {
@@ -573,18 +573,18 @@ img {
     grid-template-columns: minmax(7.5rem, 0.42fr) minmax(0, 1.58fr);
     gap: 1.375rem;
     padding: 0.6875rem 0;
-    border-bottom: 1px solid #34363a;
+    border-bottom: 1px solid var(--line, #34363a);
 }
 
 .skillGroupNew strong {
-    color: #777c7f;
+    color: var(--text-3, #777c7f);
     font-size: 0.6875rem;
     font-weight: 500;
 }
 
 .skillGroupNew p {
     margin: 0;
-    color: #a7aaac;
+    color: var(--text-2, #a7aaac);
     font-size: 0.75rem;
     font-weight: 300;
     line-height: 1.65;
@@ -595,7 +595,7 @@ img {
    PORTFOLIO — TABS
    ============================================================ */
 
-#portfolio { background-color: #111111; }
+#portfolio { background-color: var(--bg, #111111); }
 
 #portfolioTabs {
     display: flex;
@@ -607,9 +607,9 @@ img {
 .portTab {
     padding: 0.55rem 1.75rem;
     border-radius: 2rem;
-    border: 1px solid #2a2a2a;
+    border: 1px solid var(--line, #2a2a2a);
     background: transparent;
-    color: #959595;
+    color: var(--text-2, #959595);
     font-family: inherit;
     font-size: 0.95rem;
     font-weight: lighter;
@@ -618,16 +618,16 @@ img {
 }
 
 .portTab:hover {
-    border-color: rgba(24, 182, 255, 0.35);
-    color: #18B6FF;
-    box-shadow: 0 0 6px rgba(0, 200, 255, 0.85), 0 0 12px rgba(24, 182, 255, 0.5);
+    border-color: rgb(var(--accent-rgb, 24 182 255) / 0.35);
+    color: var(--accent, #18B6FF);
+    box-shadow: 0 0 6px rgb(var(--glow-rgb, 0 200 255) / 0.85), 0 0 12px rgb(var(--accent-rgb, 24 182 255) / 0.5);
 }
 
 .portTab.active {
-    background: rgba(24, 182, 255, 0.1);
-    border-color: rgba(24, 182, 255, 0.5);
-    color: #18B6FF;
-    box-shadow: 0 0 6px rgba(0, 200, 255, 0.85), 0 0 12px rgba(24, 182, 255, 0.5);
+    background: rgb(var(--accent-rgb, 24 182 255) / 0.1);
+    border-color: rgb(var(--accent-rgb, 24 182 255) / 0.5);
+    color: var(--accent, #18B6FF);
+    box-shadow: 0 0 6px rgb(var(--glow-rgb, 0 200 255) / 0.85), 0 0 12px rgb(var(--accent-rgb, 24 182 255) / 0.5);
 }
 
 .portTabContent { display: none; }
@@ -680,7 +680,7 @@ img {
 
 .projectCard:hover {
     transform: translateY(-5px);
-    box-shadow: 0 0 6px rgba(0, 200, 255, 0.85), 0 0 12px rgba(24, 182, 255, 0.5);
+    box-shadow: 0 0 6px rgb(var(--glow-rgb, 0 200 255) / 0.85), 0 0 12px rgb(var(--accent-rgb, 24 182 255) / 0.5);
 }
 
 /* Placeholder image areas — dot-grid with coloured glow */
@@ -689,57 +689,57 @@ img {
     height: 11rem;
     background-image:
         radial-gradient(ellipse at 50% 60%, rgba(32, 155, 255, 0.2) 0%, transparent 70%),
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        linear-gradient(rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px);
     background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 .projectImage.pi2 {
     background-image:
         radial-gradient(ellipse at 50% 60%, rgba(0, 255, 255, 0.15) 0%, transparent 70%),
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        linear-gradient(rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px);
     background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 .projectImage.pi3 {
     background-image:
         radial-gradient(ellipse at 50% 60%, rgba(110, 0, 255, 0.18) 0%, transparent 70%),
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        linear-gradient(rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px);
     background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 .projectImage.pi4 {
     background-image:
         radial-gradient(ellipse at 50% 60%, rgba(0, 210, 110, 0.16) 0%, transparent 70%),
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        linear-gradient(rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px);
     background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 .projectImage.pi5 {
     background-image:
         radial-gradient(ellipse at 50% 60%, rgba(255, 60, 180, 0.16) 0%, transparent 70%),
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        linear-gradient(rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px);
     background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 .projectImage.pi6 {
     background-image:
         radial-gradient(ellipse at 50% 60%, rgba(255, 180, 0, 0.16) 0%, transparent 70%),
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        linear-gradient(rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px);
     background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 .projectImage.pi7 {
     background-image:
         radial-gradient(ellipse at 50% 60%, rgba(180, 0, 255, 0.16) 0%, transparent 70%),
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        linear-gradient(rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px);
     background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 .projectImage.pi8 {
     background-image:
         radial-gradient(ellipse at 50% 60%, rgba(255, 120, 30, 0.16) 0%, transparent 70%),
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        linear-gradient(rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--fg-rgb, 255 255 255) / 0.025) 1px, transparent 1px);
     background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 
@@ -762,21 +762,21 @@ img {
     border-radius: 2rem;
     font-size: 0.72rem;
     font-weight: lighter;
-    border: 1px solid rgba(24, 182, 255, 0.35);
-    color: #18B6FF;
-    background: rgba(24, 182, 255, 0.05);
+    border: 1px solid rgb(var(--accent-rgb, 24 182 255) / 0.35);
+    color: var(--accent, #18B6FF);
+    background: rgb(var(--accent-rgb, 24 182 255) / 0.05);
 }
 
 .projectTitle {
     font-size: 1.05rem;
     font-weight: lighter;
-    color: white;
+    color: var(--text-1, white);
     margin-bottom: 0.5rem;
 }
 
 .projectDesc {
     font-size: 0.88rem;
-    color: #707070;
+    color: var(--text-3, #707070);
     font-weight: lighter;
     line-height: 1.6;
     margin-bottom: 1.1rem;
@@ -791,25 +791,25 @@ img {
 
 .projLinkOutline {
     padding: 0.45rem 1.2rem;
-    border: 1px solid #575757;
-    color: #959595;
+    border: 1px solid var(--text-4, #575757);
+    color: var(--text-2, #959595);
     border-radius: 0.4rem;
     text-decoration: none;
     font-size: 0.82rem;
     font-weight: lighter;
     transition: all 0.2s ease;
-    background: rgba(255, 255, 255, 0.02);
+    background: rgb(var(--fg-rgb, 255 255 255) / 0.02);
 }
 
 .projLinkOutline:hover {
-    border-color: rgba(24, 182, 255, 0.35);
-    color: #18B6FF;
+    border-color: rgb(var(--accent-rgb, 24 182 255) / 0.35);
+    color: var(--accent, #18B6FF);
 }
 
 .projLinkBtn {
     padding: 0.45rem 1.2rem;
-    background: #18B6FF;
-    color: white;
+    background: var(--accent, #18B6FF);
+    color: var(--on-accent, white);
     border-radius: 0.4rem;
     text-decoration: none;
     font-size: 0.82rem;
@@ -820,7 +820,7 @@ img {
 .projLinkBtn:hover { opacity: 0.85; }
 
 .projYear {
-    color: #575757;
+    color: var(--text-4, #575757);
     font-size: 0.82rem;
     font-weight: lighter;
 }
@@ -853,7 +853,7 @@ img {
 
 .modal-card {
     background: linear-gradient(160deg, #1c1c1c, #0e0e0e);
-    border: 1px solid #252525;
+    border: 1px solid var(--line, #252525);
     border-radius: 1.5rem;
     width: 100%;
     max-width: 780px;
@@ -876,8 +876,8 @@ img {
     background: rgba(30, 30, 30, 0.55);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #959595;
+    border: 1px solid rgb(var(--fg-rgb, 255 255 255) / 0.1);
+    color: var(--text-2, #959595);
     width: 2.2rem;
     height: 2.2rem;
     border-radius: 50%;
@@ -893,8 +893,8 @@ img {
 }
 
 .modal-close:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: white;
+    background: rgb(var(--fg-rgb, 255 255 255) / 0.12);
+    color: var(--text-1, white);
 }
 
 .modal-gallery-frame {
@@ -954,13 +954,13 @@ img {
     border-radius: 2rem;
     font-size: 0.72rem;
     font-weight: lighter;
-    border: 1px solid rgba(24, 182, 255, 0.35);
-    color: #18B6FF;
-    background: rgba(24, 182, 255, 0.05);
+    border: 1px solid rgb(var(--accent-rgb, 24 182 255) / 0.35);
+    color: var(--accent, #18B6FF);
+    background: rgb(var(--accent-rgb, 24 182 255) / 0.05);
 }
 
 .modal-year {
-    color: #3a3a3a;
+    color: var(--text-4, #3a3a3a);
     font-size: 0.85rem;
     font-weight: lighter;
 }
@@ -968,7 +968,7 @@ img {
 .modal-title {
     font-size: 1.6rem;
     font-weight: lighter;
-    background: linear-gradient(90deg, #0FF 0.34%, #209BFF 90.34%);
+    background: linear-gradient(90deg, var(--accent-1, #0FF) 0.34%, var(--accent-2, #209BFF) 90.34%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -976,7 +976,7 @@ img {
 }
 
 .modal-description {
-    color: #959595;
+    color: var(--text-2, #959595);
     font-weight: lighter;
     line-height: 1.8;
     font-size: 0.95rem;
@@ -987,13 +987,13 @@ img {
     display: flex;
     gap: 0.75rem;
     flex-wrap: wrap;
-    border-top: 1px solid #1e1e1e;
+    border-top: 1px solid var(--line, #1e1e1e);
     padding-top: 1.25rem;
 }
 
 .modal-card::-webkit-scrollbar { width: 4px; }
 .modal-card::-webkit-scrollbar-track { background: transparent; }
-.modal-card::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+.modal-card::-webkit-scrollbar-thumb { background: var(--line, #2a2a2a); border-radius: 2px; }
 
 
 /* ============================================================
@@ -1031,8 +1031,8 @@ img {
 #lightboxTrack::-webkit-scrollbar { display: none; }
 
 @keyframes lightboxGlow {
-    0%, 100% { box-shadow: 0 0 0 1px rgba(90,185,215,0.4), 0 0 18px rgba(0,200,255,0.28), 0 0 40px rgba(24,182,255,0.12); }
-    50%       { box-shadow: 0 0 0 1px rgba(90,185,215,0.55), 0 0 24px rgba(0,200,255,0.38), 0 0 52px rgba(24,182,255,0.2); }
+    0%, 100% { box-shadow: 0 0 0 1px rgb(var(--glow-rgb, 90 185 215) / 0.4), 0 0 18px rgb(var(--glow-rgb, 0 200 255) / 0.28), 0 0 40px rgb(var(--accent-rgb, 24 182 255) / 0.12); }
+    50%       { box-shadow: 0 0 0 1px rgb(var(--glow-rgb, 90 185 215) / 0.55), 0 0 24px rgb(var(--glow-rgb, 0 200 255) / 0.38), 0 0 52px rgb(var(--accent-rgb, 24 182 255) / 0.2); }
 }
 
 /* Each snap slot */
@@ -1079,7 +1079,7 @@ img {
     background: rgba(10, 10, 20, 0.45);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(24, 182, 255, 0.3);
+    border: 1px solid rgb(var(--accent-rgb, 24 182 255) / 0.3);
     width: 2.8rem;
     height: 2.8rem;
     border-radius: 50%;
@@ -1094,9 +1094,9 @@ img {
 }
 
 .lightbox-nav:hover {
-    background: rgba(24, 182, 255, 0.15);
-    border-color: rgba(24, 182, 255, 0.6);
-    box-shadow: 0 0 6px rgba(0, 200, 255, 0.85), 0 0 12px rgba(24, 182, 255, 0.5);
+    background: rgb(var(--accent-rgb, 24 182 255) / 0.15);
+    border-color: rgb(var(--accent-rgb, 24 182 255) / 0.6);
+    box-shadow: 0 0 6px rgb(var(--glow-rgb, 0 200 255) / 0.85), 0 0 12px rgb(var(--accent-rgb, 24 182 255) / 0.5);
 }
 
 .lightbox-nav.disabled {
@@ -1113,7 +1113,7 @@ img {
    CONTACT — CENTERED LAYOUT
    ============================================================ */
 
-#contact { background-color: #0d0d0d; }
+#contact { background-color: var(--bg, #0d0d0d); }
 
 /* Contact info cards in a centred row */
 #contactInfoRow {
@@ -1142,8 +1142,8 @@ img {
     width: 2.4rem;
     height: 2.4rem;
     border-radius: 0.65rem;
-    background: rgba(24, 182, 255, 0.08);
-    border: 1px solid rgba(24, 182, 255, 0.15);
+    background: rgb(var(--accent-rgb, 24 182 255) / 0.08);
+    border: 1px solid rgb(var(--accent-rgb, 24 182 255) / 0.15);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1152,13 +1152,13 @@ img {
 .contactCard h3 {
     font-size: 0.9rem;
     font-weight: lighter;
-    color: white;
+    color: var(--text-1, white);
     margin-bottom: 0.2rem;
 }
 
 .contactCard p {
     font-size: 0.82rem;
-    color: #707070;
+    color: var(--text-3, #707070);
     font-weight: lighter;
 }
 
@@ -1190,16 +1190,16 @@ img {
 
 .formGroup label {
     font-size: 0.88rem;
-    color: #c0c0c0;
+    color: var(--text-2, #c0c0c0);
     font-weight: lighter;
 }
 
 .formGroup input,
 .formGroup textarea {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgb(var(--fg-rgb, 255 255 255) / 0.07);
     border: none;
     border-radius: 0.5rem;
-    color: white;
+    color: var(--text-1, white);
     padding: 0.75rem 1rem;
     font-family: inherit;
     font-weight: lighter;
@@ -1211,17 +1211,17 @@ img {
 .formGroup input:focus,
 .formGroup textarea:focus {
     outline: none;
-    box-shadow: 0 0 6px rgba(0, 200, 255, 0.85), 0 0 12px rgba(24, 182, 255, 0.5);
+    box-shadow: 0 0 6px rgb(var(--glow-rgb, 0 200 255) / 0.85), 0 0 12px rgb(var(--accent-rgb, 24 182 255) / 0.5);
 }
 
 .formGroup input::placeholder,
-.formGroup textarea::placeholder { color: #666666; }
+.formGroup textarea::placeholder { color: var(--text-3, #666666); }
 
 #submitBtn {
     margin-top: 1rem;
     padding: 0.8rem 2.5rem;
-    background: #18B6FF;
-    color: white;
+    background: var(--accent, #18B6FF);
+    color: var(--on-accent, white);
     border: none;
     border-radius: 0.5rem;
     font-size: 1rem;
@@ -1246,8 +1246,8 @@ img {
 section#footer {
     min-height: auto !important;
     padding: 1.5rem 2rem !important;
-    border-top: 1px solid #1e1e1e;
-    background-color: #080808;
+    border-top: 1px solid var(--line, #1e1e1e);
+    background-color: var(--bg-footer, #080808);
 }
 
 #footerTop {
@@ -1256,7 +1256,7 @@ section#footer {
     max-width: 1100px;
     margin: 0 auto 2rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid #1a1a1a;
+    border-bottom: 1px solid var(--surface, #1a1a1a);
 }
 
 #footerBrand { flex: 2; }
@@ -1264,7 +1264,7 @@ section#footer {
 #footerBrand h2 {
     font-size: 1.5rem;
     font-weight: lighter;
-    background: linear-gradient(90deg, #0FF 0.34%, #209BFF 90.34%);
+    background: linear-gradient(90deg, var(--accent-1, #0FF) 0.34%, var(--accent-2, #209BFF) 90.34%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -1272,7 +1272,7 @@ section#footer {
 }
 
 #footerBrand > p {
-    color: #707070;
+    color: var(--text-3, #707070);
     font-size: 0.88rem;
     font-weight: lighter;
     margin-bottom: 1.25rem;
@@ -1288,7 +1288,7 @@ section#footer {
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    border: 1px solid #2a2a2a;
+    border: 1px solid var(--line, #2a2a2a);
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
@@ -1296,8 +1296,8 @@ section#footer {
 }
 
 #footerSocial a:hover {
-    border-color: rgba(24, 182, 255, 0.35);
-    background: rgba(24, 182, 255, 0.05);
+    border-color: rgb(var(--accent-rgb, 24 182 255) / 0.35);
+    background: rgb(var(--accent-rgb, 24 182 255) / 0.05);
     transform: scale(1.1);
 }
 
@@ -1307,7 +1307,7 @@ section#footer {
 #footerContactInfo h3 {
     font-size: 0.95rem;
     font-weight: lighter;
-    color: white;
+    color: var(--text-1, white);
     margin-bottom: 1rem;
 }
 
@@ -1319,17 +1319,17 @@ section#footer {
 }
 
 #footerNav ul li a {
-    color: #707070;
+    color: var(--text-3, #707070);
     text-decoration: none;
     font-size: 0.88rem;
     font-weight: lighter;
     transition: color 0.3s ease;
 }
 
-#footerNav ul li a:hover { color: #18B6FF; }
+#footerNav ul li a:hover { color: var(--accent, #18B6FF); }
 
 #footerContactInfo p {
-    color: #707070;
+    color: var(--text-3, #707070);
     font-size: 0.88rem;
     font-weight: lighter;
     margin-bottom: 1.25rem;
@@ -1338,8 +1338,8 @@ section#footer {
 
 .footerCTA {
     padding: 0.55rem 1.4rem;
-    background: #18B6FF;
-    color: white;
+    background: var(--accent, #18B6FF);
+    color: var(--on-accent, white);
     border-radius: 0.4rem;
     text-decoration: none;
     font-size: 0.88rem;
@@ -1357,7 +1357,7 @@ section#footer {
 }
 
 #footerBottom p {
-    color: #2e2e2e;
+    color: var(--text-4, #2e2e2e);
     font-size: 0.82rem;
     font-weight: lighter;
 }
@@ -1393,7 +1393,7 @@ section#footer {
 
 .contact-popup-card {
     background: linear-gradient(160deg, #1c1c1c, #0e0e0e);
-    border: 1px solid #252525;
+    border: 1px solid var(--line, #252525);
     border-radius: 1.5rem;
     padding: 2.5rem 2rem;
     width: 100%;
@@ -1416,7 +1416,7 @@ section#footer {
 #contactPopupTitle {
     font-size: 1.3rem;
     font-weight: lighter;
-    background: linear-gradient(90deg, #0FF 0.34%, #209BFF 90.34%);
+    background: linear-gradient(90deg, var(--accent-1, #0FF) 0.34%, var(--accent-2, #209BFF) 90.34%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -1429,7 +1429,7 @@ section#footer {
 }
 
 #contactPopupMsg {
-    color: #959595;
+    color: var(--text-2, #959595);
     font-size: 0.9rem;
     font-weight: lighter;
     line-height: 1.7;
@@ -1439,17 +1439,17 @@ section#footer {
 #contactPopupClose {
     padding: 0.6rem 2rem;
     border-radius: 2rem;
-    border: 1px solid #18B6FF;
+    border: 1px solid var(--accent, #18B6FF);
     background: transparent;
-    color: #18B6FF;
+    color: var(--accent, #18B6FF);
     font-size: 0.9rem;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
 }
 
 #contactPopupClose:hover {
-    background: #18B6FF;
-    color: #000;
+    background: var(--accent, #18B6FF);
+    color: var(--on-accent, #000);
 }
 
 #contactPopup.popup-error #contactPopupClose {
@@ -1459,7 +1459,7 @@ section#footer {
 
 #contactPopup.popup-error #contactPopupClose:hover {
     background: #FF4D4D;
-    color: #000;
+    color: var(--on-accent, #000);
 }
 
 
@@ -1648,7 +1648,7 @@ section#footer {
 .aboutDisciplines,
 .skillsSection {
     padding: 2.5rem 0;
-    border-bottom: 1px solid #484a4e;
+    border-bottom: 1px solid var(--line, #484a4e);
 }
 
 .aboutBioNew h2,
@@ -1659,7 +1659,7 @@ section#footer {
 .aboutBioNew > p {
     grid-column: 2;
     margin: 0;
-    color: #a5a8aa;
+    color: var(--text-2, #a5a8aa);
     font-size: 0.9375rem;
     line-height: 1.75;
 }
@@ -1792,7 +1792,7 @@ section#footer {
 
 .aboutIntro {
     max-width: 47rem;
-    color: #d0d2d3;
+    color: var(--text-1, #d0d2d3);
     font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
     line-height: 1.55;
 }
@@ -1810,8 +1810,8 @@ section#footer {
     display: block;
     min-width: 0;
     padding: clamp(1.75rem, 3vw, 2.25rem);
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: rgb(var(--fg-rgb, 255 255 255) / 0.035);
+    border: 1px solid rgb(var(--fg-rgb, 255 255 255) / 0.13);
     border-radius: 1.25rem;
     box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.12);
 }
@@ -1820,7 +1820,7 @@ section#footer {
 .aboutDisciplines h2,
 .skillsSection > h2 {
     margin: 0;
-    color: #f0f1f1;
+    color: var(--text-1, #f0f1f1);
     font-size: 1.5rem;
     font-weight: 400;
     letter-spacing: -0.025em;
@@ -1830,7 +1830,7 @@ section#footer {
 .aboutBioNew > p {
     grid-column: auto;
     margin: 1.25rem 0 2rem;
-    color: #b8bbbd;
+    color: var(--text-1, #b8bbbd);
     font-size: 1rem;
     font-weight: 300;
     line-height: 1.7;
@@ -1843,12 +1843,12 @@ section#footer {
     align-items: end;
     margin: 0;
     padding: 1.5rem 0 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    border-top: 1px solid rgb(var(--fg-rgb, 255 255 255) / 0.13);
     border-bottom: 0;
 }
 
 .degreeDetails {
-    color: #aeb1b3;
+    color: var(--text-2, #aeb1b3);
     font-size: 0.875rem;
     line-height: 1.6;
 }
@@ -1879,7 +1879,7 @@ section#footer {
 .disciplineHeading span {
     display: block;
     margin: 0;
-    color: #929699;
+    color: var(--text-3, #929699);
     font-size: 0.875rem;
 }
 
@@ -1901,12 +1901,12 @@ section#footer {
 }
 
 .disciplineNumber {
-    color: #4bcbed;
+    color: var(--accent, #4bcbed);
     font-size: 0.875rem;
 }
 
 .disciplineRow h3 {
-    color: #e8e9e9;
+    color: var(--text-1, #e8e9e9);
     font-size: 1.0625rem;
     font-weight: 500;
     line-height: 1.35;
@@ -1914,7 +1914,7 @@ section#footer {
 
 .disciplineRow p {
     grid-column: 2;
-    color: #aeb1b3;
+    color: var(--text-2, #aeb1b3);
     font-size: 0.9375rem;
     line-height: 1.6;
 }
@@ -1943,14 +1943,14 @@ section#footer {
 .skillGroupNew strong {
     display: block;
     margin-bottom: 0.45rem;
-    color: #eef0f0;
+    color: var(--text-1, #eef0f0);
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.4;
 }
 
 .skillGroupNew p {
-    color: #b2b5b7;
+    color: var(--text-2, #b2b5b7);
     font-size: 0.9375rem;
     line-height: 1.65;
 }
@@ -2052,7 +2052,7 @@ section#footer {
 
 .aboutBioNew > .aboutLead {
     margin-top: 1.25rem;
-    color: #d2d4d5;
+    color: var(--text-1, #d2d4d5);
 }
 
 .aboutBioNew > p:last-of-type {

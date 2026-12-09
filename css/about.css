@@ -1,0 +1,307 @@
+/* ============================================================
+   about.css  –  About section layout (loaded last)
+   Four glass cards on a 12-column grid:
+     Background (8) | Education (4)
+     What I work on (12)
+     Skills & tools (12)
+   ============================================================ */
+
+#aboutInner {
+    max-width: 1100px;
+}
+
+.aboutTitle {
+    margin: 2rem 0 2.5rem;
+    text-align: center;
+    color: var(--text-1, #f0f0f0);
+    font-size: 2.5rem;
+    font-weight: lighter;
+}
+
+.aboutLayout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-content: start;   /* the section has a min-height; don't stretch rows to fill it */
+    gap: 1.25rem;
+}
+
+/* ── Cards: same glass as the rest of the site ── */
+.aboutCard {
+    position: relative;
+    min-width: 0;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 1.25rem;
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: var(--glass-rim), var(--glass-drop);
+}
+
+.aboutCard::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 0.5px;
+    pointer-events: none;
+    background: linear-gradient(var(--glass-light), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.06) 32%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.22));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.aboutCard h2 {
+    margin: 0 0 1.25rem;
+    color: var(--text-1, #f0f0f0);
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+/* ── Background ── */
+.aboutIntro {
+    grid-column: span 8;
+}
+
+.aboutIntro p {
+    margin: 0 0 1rem;
+    color: var(--text-2, #a9acaf);
+    font-size: 1rem;
+    font-weight: lighter;
+    line-height: 1.75;
+    max-width: 62ch;
+}
+
+.aboutIntro p:first-of-type {
+    color: var(--text-1, #e6e7e8);
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.aboutIntro p:last-child {
+    margin-bottom: 0;
+}
+
+.aboutIntro a {
+    color: var(--accent, #18B6FF);
+    text-decoration: none;
+    border-bottom: 0.5px solid rgb(var(--accent-rgb, 24 182 255) / 0.5);
+}
+
+.aboutIntro a:hover {
+    border-bottom-color: var(--accent, #18B6FF);
+}
+
+/* ── Education ── */
+.aboutEdu {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+}
+
+.eduDegree {
+    margin: 0 0 0.5rem;
+    color: var(--text-1, #e6e7e8);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.eduSchool {
+    margin: 0;
+    color: var(--text-3, #8d9195);
+    font-size: 0.9rem;
+    font-weight: lighter;
+}
+
+.eduWam {
+    margin: auto 0 0;
+    padding-top: 1.75rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+}
+
+.eduWam strong {
+    font-size: clamp(3rem, 5vw, 3.75rem);
+    font-weight: lighter;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    background: linear-gradient(90deg, var(--accent-1, #0FF) 0.34%, var(--accent-2, #209BFF) 90.34%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.eduWam span {
+    color: var(--text-3, #8d9195);
+    font-size: 0.85rem;
+}
+
+/* ── What I work on: four columns split by hairlines ── */
+.aboutAreas {
+    grid-column: span 12;
+}
+
+.areaList {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.area {
+    padding: 0 1.5rem;
+    border-left: 0.5px solid rgb(var(--fg-rgb, 255 255 255) / 0.12);
+}
+
+.area:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.area:last-child {
+    padding-right: 0;
+}
+
+.area h3 {
+    margin: 0 0 0.5rem;
+    color: var(--text-1, #e6e7e8);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.area p {
+    margin: 0;
+    color: var(--text-2, #a9acaf);
+    font-size: 0.9rem;
+    font-weight: lighter;
+    line-height: 1.6;
+}
+
+/* ── Skills & tools: one row per group, tools as small tags ── */
+.aboutSkills {
+    grid-column: span 12;
+}
+
+.skillRows {
+    margin: 0;
+}
+
+.skillRow {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-top: 0.5px solid rgb(var(--fg-rgb, 255 255 255) / 0.1);
+}
+
+.skillRow:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.skillRow:last-child {
+    padding-bottom: 0;
+}
+
+.skillRow dt {
+    color: var(--text-3, #8d9195);
+    font-size: 0.875rem;
+}
+
+.skillRow dd {
+    margin: 0;
+}
+
+.skillChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skillChips li {
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.5rem;
+    background: rgb(var(--fg-rgb, 255 255 255) / 0.04);
+    box-shadow: inset 0 0 0 0.5px rgb(var(--fg-rgb, 255 255 255) / 0.14);
+    color: var(--text-1, #d4d6d8);
+    font-size: 0.85rem;
+    font-weight: lighter;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* ── Tablet ── */
+@media (max-width: 900px) {
+    .aboutIntro,
+    .aboutEdu {
+        grid-column: span 12;
+    }
+
+    .eduWam {
+        padding-top: 1.25rem;
+    }
+
+    .areaList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 1.5rem;
+    }
+
+    .area:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .area:nth-child(2) {
+        padding-right: 0;
+    }
+}
+
+/* ── Phone ── */
+@media (max-width: 600px) {
+    .aboutTitle {
+        font-size: 2.25rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .aboutLayout {
+        gap: 1rem;
+    }
+
+    .areaList {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0;
+    }
+
+    .area,
+    .area:nth-child(3) {
+        padding: 1rem 0;
+        border-left: 0;
+        border-top: 0.5px solid rgb(var(--fg-rgb, 255 255 255) / 0.12);
+    }
+
+    .area:first-child {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .area:last-child {
+        padding-bottom: 0;
+    }
+
+    .skillRow {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.6rem;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .aboutCard {
+        background: var(--surface, #1a1a1a);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}

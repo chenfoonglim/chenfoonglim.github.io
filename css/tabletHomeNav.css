@@ -4,7 +4,7 @@
     }
     
     body{
-        background-color: #111111;
+        background-color: var(--bg, #111111);
     }
 
     * {
@@ -16,8 +16,8 @@
     body {
         font-family: sans-serif;
         scroll-behavior: smooth;
-        background-color: #121212;
-        color: white;
+        background-color: var(--bg, #121212);
+        color: var(--text-1, white);
     }
 
      #navbar {
@@ -51,7 +51,7 @@
     }
 
     nav#navbar a {
-        color: white;
+        color: var(--text-1, white);
         text-decoration: none;
     }
 
@@ -63,7 +63,7 @@
         /* border-bottom: 1px solid #333; */
     }
     .navLink {
-        color: white;
+        color: var(--text-1, white);
         text-decoration: none;
         /* font-weight: normal; */
         transition: all 0.3s ease;
@@ -80,7 +80,7 @@
     .navLink.active {
         font-weight: light;
         font-size:clamp(1rem, 2vw, 1.2rem);
-        background: linear-gradient(180deg, #00ffff, #0077ff);
+        background: linear-gradient(180deg, var(--accent-1, #00ffff), var(--accent-2, #0077ff));
         background-clip: text;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -126,7 +126,7 @@
         width: 15rem;
         height: 15rem;
         border-radius: 20rem;
-        background: rgba(255, 255, 255, 0.05); /* your glow */
+        background: rgb(var(--fg-rgb, 255 255 255) / 0.05); /* your glow */
         z-index: 0;
     }
     #movableSVG{
@@ -154,14 +154,14 @@
 
     #textDiv p{
         font-size: 1.2rem;
-        color: #707070;
+        color: var(--text-3, #707070);
         font-weight: lighter;
         margin-bottom: 0.5rem;
         margin-left: 0.6rem;
     }
     #textDiv h2{
         font-size: 1.5rem;
-        color: #959595;
+        color: var(--text-2, #959595);
         font-weight: lighter;
         margin-bottom: 1.5rem;
         margin-left: 0.5rem;
@@ -178,7 +178,7 @@
         width: 2.5rem;
         height: 2.5rem;
         border-radius: 90rem;
-        border-color: #575757; 
+        border-color: var(--text-4, #575757); 
         border-style: solid;
         border-width: thin;
         background-color: #00000000;
@@ -237,14 +237,14 @@
 
     #messageMe{
         border: none;
-        background: #18B6FF;
-        color: #FFFFFF;
+        background: var(--accent, #18B6FF);
+        color: var(--on-accent, #FFFFFF);
     }
 
     #downloadCV{
-        background-color: #FFFFFF05;
-        color: #959595;
-        border: 1px solid #959595;
+        background-color: rgb(var(--fg-rgb, 255 255 255) / 0.02);
+        color: var(--text-2, #959595);
+        border: 1px solid var(--text-2, #959595);
     }
 
     .phone{

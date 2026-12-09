@@ -5,14 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio - Chen Foong</title>
     <link rel="icon" href="content/icon.png">
-    <link href="css/mainHomeNav.css?v=20260918-2" rel="stylesheet">
-    <link href="css/phoneHomeNav.css?v=20260918-2" rel="stylesheet">
-    <link href="css/tabletHomeNav.css?v=20260918-2" rel="stylesheet">
+    <link href="css/mainHomeNav.css?v=20261108-1" rel="stylesheet">
+    <link href="css/phoneHomeNav.css?v=20261108-1" rel="stylesheet">
+    <link href="css/tabletHomeNav.css?v=20261108-1" rel="stylesheet">
     <link href="css/mainServices.css" rel="stylesheet">
-    <link href="css/mainContent.css?v=20260918-19" rel="stylesheet">
+    <link href="css/mainContent.css?v=20261108-1" rel="stylesheet">
+    <link href="css/liquidGlass.css?v=20261108-1" rel="stylesheet">
+    <link href="css/about.css?v=20261108-1" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&display=swap" rel="stylesheet">
+    <link href="css/theme.css?v=20261209-1" rel="stylesheet">
 
 </head>
 <body>
+
+    <canvas id="dotField" aria-hidden="true"></canvas>
 
     <svg class="interactiveFilterDefs" aria-hidden="true" focusable="false">
         <defs>
@@ -130,43 +138,69 @@
             </svg>
         </div>
         <div id="aboutInner" class="sectionInner">
-            <header class="aboutHeader">
-                <h1>About me</h1>
-            </header>
+            <h1 class="aboutTitle">About me</h1>
 
-            <div class="aboutGridRow aboutContent">
-                <div class="aboutBioNew">
-                    <h2>A little background</h2>
-                    <p class="aboutLead">I'm Sam, a Computer Science and Cybersecurity graduate from UWA. My work sits between software development and visual design.</p>
-                    <p>I've built full-stack websites, mobile apps and desktop software; worked directly with clients; and made tools for students. Outside of code, I was Creative Assistant Director for UWA's Malaysian Cultural Society, where I designed posters, merchandise and promotional material.</p>
-                    <div class="academicResult">
-                        <p class="degreeDetails">Bachelor of Science<br>Computer Science &amp; Cybersecurity<br>University of Western Australia · 2026</p>
-                        <div class="wamResult"><strong>83.0</strong><span>WAM</span></div>
+            <div class="aboutLayout">
+                <article class="aboutCard aboutIntro">
+                    <h2>Background</h2>
+                    <p>I finished my Bachelor of Science at UWA in 2026, majoring in Computer Science and Cybersecurity. I build websites and apps, and I usually design them too.</p>
+                    <p>For the UWA School of Nursing, I built STARS, a React Native app that helps nursing students keep track of their internship requirements. I worked with staff from the school to figure out what it needed to do.</p>
+                    <p>Away from code, I was Creative Assistant Director for UWA's Malaysian Cultural Society, making posters and merch for our events. I also post digital illustrations as <a href="https://www.instagram.com/floofing_doodles/" target="_blank" rel="noopener noreferrer">@floofing_doodles</a>.</p>
+                </article>
+
+                <aside class="aboutCard aboutEdu" aria-label="Education">
+                    <h2>Education</h2>
+                    <p class="eduDegree">Bachelor of Science<br>Computer Science &amp; Cybersecurity</p>
+                    <p class="eduSchool">University of Western Australia, 2026</p>
+                    <p class="eduWam"><strong>83.0</strong> <span>WAM</span></p>
+                </aside>
+
+                <div role="region" class="aboutCard aboutAreas" aria-labelledby="areasTitle">
+                    <h2 id="areasTitle">What I work on</h2>
+                    <div class="areaList">
+                        <div class="area">
+                            <h3>Web development</h3>
+                            <p>Full-stack sites and web apps with React, Next.js, TypeScript, PHP and Supabase.</p>
+                        </div>
+                        <div class="area">
+                            <h3>Mobile &amp; desktop</h3>
+                            <p>Mobile apps in React Native and Swift. Desktop software in Java (JavaFX) and Python.</p>
+                        </div>
+                        <div class="area">
+                            <h3>Cybersecurity</h3>
+                            <p>Half of my degree. I plan logins, permissions and how user data is stored before I start building.</p>
+                        </div>
+                        <div class="area">
+                            <h3>Art &amp; design</h3>
+                            <p>Posters, merch, report layouts and digital illustration in Figma, Affinity, Procreate and Canva.</p>
+                        </div>
                     </div>
                 </div>
 
-                <div class="aboutDisciplines">
-                    <div class="disciplineHeading">
-                        <h2>Four disciplines</h2>
-                        <span>What I work across</span>
-                    </div>
-                    <div class="disciplineList">
-                        <div class="disciplineRow"><span class="disciplineNumber">01</span><h3>Web development</h3><p>Full-stack websites and interfaces using React, TypeScript, PHP and Supabase.</p></div>
-                        <div class="disciplineRow"><span class="disciplineNumber">02</span><h3>Software development</h3><p>Mobile and desktop applications using React Native, Java, Python and Swift.</p></div>
-                        <div class="disciplineRow"><span class="disciplineNumber">03</span><h3>Cybersecurity</h3><p>Security-aware thinking informed by my degree and applied throughout development.</p></div>
-                        <div class="disciplineRow"><span class="disciplineNumber">04</span><h3>Art &amp; design</h3><p>Posters, merchandise, interfaces and illustration using Figma, Affinity and Procreate.</p></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="aboutGridRow skillsSection">
-                <h2>Skills &amp; tools</h2>
-                <div class="skillsGroupsNew">
-                    <div class="skillGroupNew"><strong>Languages</strong><p>Python · Java · TypeScript · JavaScript · Swift · HTML · CSS · PHP</p></div>
-                    <div class="skillGroupNew"><strong>Frameworks &amp; app development</strong><p>React · Next.js · React Native · JavaFX · Flask · SQLAlchemy · ChatGPT API integration</p></div>
-                    <div class="skillGroupNew"><strong>Backend &amp; data</strong><p>Supabase · MySQL · SQLite</p></div>
-                    <div class="skillGroupNew"><strong>Workflow</strong><p>Git · OOP · Agile · Microsoft Excel · Google Sheets</p></div>
-                    <div class="skillGroupNew"><strong>Design</strong><p>UI/UX Design · Figma · Photoshop · Canva · Procreate · Affinity</p></div>
+                <div role="region" class="aboutCard aboutSkills" aria-labelledby="skillsTitle">
+                    <h2 id="skillsTitle">Skills &amp; tools</h2>
+                    <dl class="skillRows">
+                        <div class="skillRow">
+                            <dt>Languages</dt>
+                            <dd><ul class="skillChips"><li>Python</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>Swift</li><li>PHP</li><li>HTML</li><li>CSS</li></ul></dd>
+                        </div>
+                        <div class="skillRow">
+                            <dt>Frameworks</dt>
+                            <dd><ul class="skillChips"><li>React</li><li>Next.js</li><li>React Native</li><li>JavaFX</li><li>Flask</li><li>SQLAlchemy</li></ul></dd>
+                        </div>
+                        <div class="skillRow">
+                            <dt>Data &amp; APIs</dt>
+                            <dd><ul class="skillChips"><li>Supabase</li><li>MySQL</li><li>SQLite</li><li>ChatGPT API</li></ul></dd>
+                        </div>
+                        <div class="skillRow">
+                            <dt>Design</dt>
+                            <dd><ul class="skillChips"><li>UI/UX design</li><li>Figma</li><li>Photoshop</li><li>Affinity</li><li>Procreate</li><li>Canva</li></ul></dd>
+                        </div>
+                        <div class="skillRow">
+                            <dt>Workflow</dt>
+                            <dd><ul class="skillChips"><li>Git</li><li>Agile</li><li>OOP</li><li>Excel</li><li>Google Sheets</li></ul></dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
 
@@ -690,7 +724,8 @@
 
     <script src="js/navColorChange.js"></script>
     <script src="js/portfolio.js"></script>
-    <script src="js/interactiveBackground.js?v=20260918-29"></script>
+    <script src="js/dotField.js?v=20261108-1"></script>
+    <script src="js/liquidGlass.js?v=20261106-2"></script>
     <script>
         /* Basic image protection — disables right-click save and drag-to-desktop */
         document.addEventListener('contextmenu', function(e) {
