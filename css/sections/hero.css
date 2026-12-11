@@ -153,13 +153,20 @@
     transform: scale(1.08);
 }
 
-/* Hovered: the rim glows, like the project cards */
-.social-link:hover::before,
+/* In use: the rim glows, like the project cards. The bright patch
+   follows the mouse; with keyboard focus it drifts slowly instead. */
 .social-link:focus-visible::before {
     background:
         radial-gradient(40px circle at var(--drift) 0%, var(--glow-patch), transparent 100%),
         linear-gradient(var(--glow-rim), var(--glow-rim));
     animation: drifting-light var(--glow-drift-time) ease-in-out infinite alternate;
+}
+
+.social-link:hover::before {
+    background:
+        radial-gradient(50px circle at var(--light-x, 50%) var(--light-y, 0%), var(--glow-patch), transparent 100%),
+        linear-gradient(var(--glow-rim), var(--glow-rim));
+    animation: none;
 }
 
 /* Phones: the two buttons split the row evenly and shrink together on

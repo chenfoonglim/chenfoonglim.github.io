@@ -23,7 +23,7 @@ const pageData = readPageData();
 
 initSwarm();
 initGlassRefraction('.panel, .nav-lens');
-initGlassLight('.panel');
+initGlassLight('.panel, .project-tab');
 initNavHighlight();
 initNavLens();
 initProjectTabs();

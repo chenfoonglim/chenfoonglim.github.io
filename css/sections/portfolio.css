@@ -39,7 +39,8 @@
 }
 
 /* The selected tab's rim glows, with a brighter patch drifting slowly
-   along the top (fainter on hover). Same idea as the cards, panel.css. */
+   along the top. Under the mouse, the patch follows the pointer instead
+   (js/features/glass-light.js sets --light-x/y). Same idea as the cards. */
 .project-tab::before {
     content: "";
     position: absolute;
@@ -65,6 +66,15 @@
 .project-tab[aria-pressed="true"]::before {
     opacity: 1;
     animation: drifting-light var(--glow-drift-time) ease-in-out infinite alternate;
+}
+
+@media (hover: hover) {
+    .project-tab:hover::before {
+        background:
+            radial-gradient(90px circle at var(--light-x, 50%) var(--light-y, 0%), var(--glow-patch), transparent 100%),
+            linear-gradient(var(--glow-rim), var(--glow-rim));
+        animation: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -118,14 +128,21 @@
     transform: translateY(-3px);
 }
 
-/* The hovered card's rim glows, with a brighter patch drifting slowly
-   along the top (panel.css). */
-.project-card:hover::before,
+/* A card in use glows: the whole rim softly lit, plus a brighter patch.
+   Under the mouse the patch follows the pointer; with keyboard focus
+   (no pointer) it drifts slowly along the top instead (panel.css). */
 .project-card:focus-within::before {
     background:
         radial-gradient(220px circle at var(--drift) 0%, var(--glow-patch), transparent 100%),
         linear-gradient(var(--glow-rim), var(--glow-rim));
     animation: drifting-light var(--glow-drift-time) ease-in-out infinite alternate;
+}
+
+.project-card:hover::before {
+    background:
+        radial-gradient(220px circle at var(--light-x, 50%) var(--light-y, 0%), var(--glow-patch), transparent 100%),
+        linear-gradient(var(--glow-rim), var(--glow-rim));
+    animation: none;
 }
 
 .project-card-image {
