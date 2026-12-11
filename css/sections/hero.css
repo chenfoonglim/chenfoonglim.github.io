@@ -49,15 +49,33 @@
     border-radius: 0 0 25rem 25rem;
 }
 
+/* The disc is a glass card (.panel, css/components/panel.css) in a circle:
+   one flat tint, the same blur, edges and shadow as the cards, and the
+   same rim that lights up nearest the mouse. The mouse also casts a faint
+   glow across the face of the disc (::after). */
 .hero-photo-circle {
+    --light-size: 480px;      /* a wider light than the cards' */
+
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--color-surface);
-    box-shadow: inset 0 0 0 0.5px rgb(var(--ink-rgb) / 0.1), var(--shadow-card);
+    background: rgb(var(--glass-tint-rgb) / var(--glass-tint-top));
+}
+
+.hero-photo-circle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        var(--light-size) circle at var(--light-x, 18%) var(--light-y, 0%),
+        rgb(255 255 255 / 0.08),
+        transparent 70%
+    );
+    pointer-events: none;
 }
 
 .hero-photo-image {

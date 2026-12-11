@@ -22,6 +22,7 @@
     /* Hover states change these two instead of repeating the whole shadow list */
     --panel-ring: 0 0 0 0 transparent;
     --panel-shadow: var(--shadow-card);
+    --light-size: 260px;      /* how far the pointer's light reaches */
 
     position: relative;
     border-radius: var(--radius-large);
@@ -49,7 +50,7 @@
     padding: 1px;
     border-radius: inherit;
     background: radial-gradient(
-        260px circle at var(--light-x, 18%) var(--light-y, 0%),
+        var(--light-size) circle at var(--light-x, 18%) var(--light-y, 0%),
         rgb(255 255 255 / var(--glass-rim)),
         rgb(255 255 255 / calc(var(--glass-rim) * 0.12)) 60%,
         transparent 100%
