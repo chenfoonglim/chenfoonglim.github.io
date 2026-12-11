@@ -15,6 +15,10 @@
       edges. The shading says "sample the background from a bit
       further inside" for each pixel.
    2. Put that map in an SVG filter (feImage + feDisplacementMap).
+      Like a prism, the bend splits the light: red, green and blue
+      are each shifted by a slightly different amount (blue most),
+      then added back together, so colour fringes show only where
+      the edges bend.
    3. Add the filter to the element's backdrop-filter, in front of
       its existing blur.
    A ResizeObserver redraws the map whenever an element's size
@@ -24,6 +28,13 @@
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const MAP_RESOLUTION = 0.5;       // draw the map at half size; it's stretched to fit
 const MAX_EDGE_WIDTH = 36;        // how far in from the edge the bending reaches (px)
+const SPECTRUM_SPREAD = 0.06;     // how much more blue bends than green, and red less (share of the bend).
+                                  // An element can set its own with data-glass-spectrum="0.3"; 0 turns it off.
+
+// Keeps one colour channel (and the alpha) of an image.
+const ONLY_RED = '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0';
+const ONLY_GREEN = '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0';
+const ONLY_BLUE = '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0';
 
 export function initGlassRefraction(selector) {
     const supportsSvgBackdrop = Boolean(window.chrome) && CSS.supports('backdrop-filter', 'blur(1px)');
@@ -85,9 +96,19 @@ export function initGlassRefraction(selector) {
         filter.setAttribute('height', String(height));
         filter.setAttribute('filterUnits', 'userSpaceOnUse');
         filter.setAttribute('color-interpolation-filters', 'sRGB');
-        filter.innerHTML =
-            '<feImage href="' + mapImage + '" x="0" y="0" width="' + width + '" height="' + height + '" preserveAspectRatio="none" result="map"/>' +
-            '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + bendStrength + '" xChannelSelector="R" yChannelSelector="G"/>';
+        const spread = element.dataset.glassSpectrum !== undefined ? parseFloat(element.dataset.glassSpectrum) : SPECTRUM_SPREAD;
+        const mapStep = '<feImage href="' + mapImage + '" x="0" y="0" width="' + width + '" height="' + height + '" preserveAspectRatio="none" result="map"/>';
+        if (spread > 0) {
+            filter.innerHTML = mapStep +
+                bendOneColour(bendStrength * (1 - spread), ONLY_RED, 'red') +
+                bendOneColour(bendStrength, ONLY_GREEN, 'green') +
+                bendOneColour(bendStrength * (1 + spread), ONLY_BLUE, 'blue') +
+                '<feComposite in="red" in2="green" operator="arithmetic" k2="1" k3="1" result="redGreen"/>' +
+                '<feComposite in="redGreen" in2="blue" operator="arithmetic" k2="1" k3="1"/>';
+        } else {
+            filter.innerHTML = mapStep +
+                '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + bendStrength + '" xChannelSelector="R" yChannelSelector="G"/>';
+        }
 
         // Keep the element's own blur from the CSS and add the bend in front of it.
         element.style.backdropFilter = '';
@@ -105,6 +126,12 @@ export function initGlassRefraction(selector) {
     for (const element of document.querySelectorAll(selector)) {
         resizeObserver.observe(element);
     }
+}
+
+/* Filter steps that bend the background by `scale` and keep one colour of it. */
+function bendOneColour(scale, colourMatrix, name) {
+    return '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + scale.toFixed(2) + '" xChannelSelector="R" yChannelSelector="G" result="' + name + 'Bent"/>' +
+        '<feColorMatrix in="' + name + 'Bent" type="matrix" values="' + colourMatrix + '" result="' + name + '"/>';
 }
 
 function readCornerRadius(element, width, height) {
