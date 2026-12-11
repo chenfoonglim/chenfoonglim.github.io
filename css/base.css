@@ -21,6 +21,28 @@ body {
     font-weight: var(--font-weight-regular);
 }
 
+/* Nothing on the page can be selected by dragging the mouse (it's mostly
+   buttons, cards and draggable things, where a stray selection just looks
+   broken), except text people may want to copy: the About paragraphs,
+   contact details, a project's write-up in its dialog, and form fields. */
+body {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+input,
+textarea,
+.about-background p,
+.education-degree,
+.education-school,
+.work-area-text,
+.contact-detail-value,
+.project-dialog-title,
+.project-dialog-description {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 img {
     display: block;
     max-width: 100%;
