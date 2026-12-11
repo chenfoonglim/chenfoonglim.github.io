@@ -85,8 +85,25 @@
 
 /* ── Card strip ── */
 
+/* Both panels (Dev and Art) sit in the same spot, so the area is always as
+   tall as the taller one and switching tabs doesn't make the page jump.
+   The hidden one keeps its space but isn't drawn, clickable or read out
+   (visibility: hidden). Cards stretch to fill the height. */
+.project-panels {
+    display: grid;
+}
+
 .project-panel {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+.project-panel[hidden] {
+    display: flex;
+    visibility: hidden;
 }
 
 .project-strip {
@@ -94,6 +111,7 @@
     gap: 1.5rem;
     margin: 0 -2rem;
     padding: 8px 2rem 2.5rem;     /* room above for the hover lift, below for the card shadows */
+    flex: 1;
     overflow-x: auto;
     scroll-behavior: smooth;
     scrollbar-width: none;
@@ -200,7 +218,7 @@
     height: calc(11rem + var(--sheet-overlap));   /* runs on under the sheet */
     object-fit: cover;
     object-position: top center;
-    transform-origin: 50% 30%;
+    transform-origin: 50% 100%;   /* zooms from its bottom edge, which stays hidden under the sheet */
     transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);    /* slow and smooth */
 }
 
@@ -217,10 +235,16 @@
     margin-bottom: -12px;                         /* runs on past the card's bottom, so rising never shows a gap */
     padding: 1.5rem 1.5rem calc(1.5rem + 12px);
     border-radius: var(--radius-large) var(--radius-large) 0 0;
+    /* Solid past where the photo ends underneath (even when the card is
+       hovered), then easing out smoothly: a sudden change in how fast it
+       fades showed as a line. */
     background: linear-gradient(180deg,
         rgb(var(--surface-rgb)) 0,
-        rgb(var(--surface-rgb)) 1.5rem,
-        rgb(var(--surface-rgb) / 0.2) 5rem,
+        rgb(var(--surface-rgb)) 2rem,
+        rgb(var(--surface-rgb) / 0.82) 2.75rem,
+        rgb(var(--surface-rgb) / 0.55) 3.75rem,
+        rgb(var(--surface-rgb) / 0.33) 4.75rem,
+        rgb(var(--surface-rgb) / 0.2) 5.75rem,
         rgb(var(--glass-tint-rgb) / 0.02));
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
@@ -251,8 +275,7 @@
 
 /* In use, the card comes apart into layers, each moving in its own way:
    the card lifts, the sheet rises a little further a beat later with a
-   small springy overshoot, and the photo slowly zooms and drifts the other
-   way. Pressing settles the sheet back down. */
+   small springy overshoot, and the photo slowly zooms in. Pressing settles the sheet back down. */
 .project-card:hover .project-card-body,
 .project-card:focus-within .project-card-body {
     transform: translateY(-6px);
@@ -269,7 +292,7 @@
 
 .project-card:hover .project-card-image,
 .project-card:focus-within .project-card-image {
-    transform: translateY(3px) scale(1.05);
+    transform: scale(1.05);
 }
 
 .project-card:hover .project-card-reflection {

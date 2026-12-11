@@ -412,7 +412,9 @@ def build_portfolio(profile, projects, tool_labels):
 {indent(chr(10).join(tab_buttons), 4)}
 </div>
 
-{chr(10).join(panels)}"""
+<div class="project-panels">
+{indent(chr(10).join(panels), 4)}
+</div>"""
 
 
 def build_contact(profile):
