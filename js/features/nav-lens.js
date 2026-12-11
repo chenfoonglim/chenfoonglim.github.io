@@ -19,10 +19,14 @@
      mouse) moves it along; letting go snaps it to the nearest link
      and scrolls to that section. A plain tap or click works as a link.
    - The link under the lens gets .is-under (blue).
+   - Looking through it, the links bend near its rim with a thin
+     rainbow fringe, in every browser (js/features/lens-view.js).
 
    The motion is four springs; each frame they are stepped forward in
    time until everything has settled, then the animation sleeps.
    ============================================================ */
+
+import { createLensView } from './lens-view.js';
 
 // Springs: stiffness pulls toward the target, damping slows it down.
 // Less damping = more bounce.
@@ -48,6 +52,9 @@ export function initNavLens() {
     }
     const links = Array.from(nav.querySelectorAll('.nav-link'));
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lensView = createLensView(nav, lens, links);
+    let lensTop = 0;
+    let lensHeight = 0;
 
     // Spring state. x is the lens centre, in pixels from the bar's left edge.
     let x = 0;
@@ -99,8 +106,10 @@ export function initNavLens() {
             targetWidth = link.offsetWidth;
         }
         // All links in a bar share a height and top, so these just follow.
-        lens.style.top = link.offsetTop + 'px';
-        lens.style.height = link.offsetHeight + 'px';
+        lensTop = link.offsetTop;
+        lensHeight = link.offsetHeight;
+        lens.style.top = lensTop + 'px';
+        lens.style.height = lensHeight + 'px';
         if (!hasPosition) {
             x = targetX;                 // first time (or new layout): start in place, no slide
             width = targetWidth;
@@ -168,6 +177,7 @@ export function initNavLens() {
 
         const left = centre - roundedWidth / 2;
         lens.style.transform = 'translate3d(' + left.toFixed(2) + 'px, 0, 0) scale(' + scaleX.toFixed(4) + ', ' + scaleY.toFixed(4) + ')';
+        lensView.update({ left: left, top: lensTop, width: roundedWidth, height: lensHeight, scaleX: scaleX, scaleY: scaleY });
 
         const under = nearestLink(x);
         for (const link of links) {

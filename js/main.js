@@ -23,7 +23,7 @@ import { initImageProtection } from './features/image-protection.js';
 const pageData = readPageData();
 
 initSwarm();
-initGlassRefraction('.panel, .nav-lens');
+initGlassRefraction('.panel');
 initGlassLight('.panel, .project-tab, button.skill-tag');
 initNavHighlight();
 initNavLens();

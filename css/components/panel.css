@@ -44,7 +44,9 @@
 }
 
 /* Rim light: a 1px ring (the mask cuts out the middle) lit by a soft spot of
-   light. The spot sits at the top-left until the pointer moves it. */
+   light. The spot sits at the top-left until the pointer moves it. Like light
+   through a prism, the lit patch splits a little: warm just up-left of the
+   pointer, cool just down-right. */
 .panel::before {
     content: "";
     position: absolute;
@@ -52,12 +54,23 @@
     z-index: 1;
     padding: 1px;
     border-radius: inherit;
-    background: radial-gradient(
-        var(--light-size) circle at var(--light-x, 18%) var(--light-y, 0%),
-        rgb(255 255 255 / var(--glass-rim)),
-        rgb(255 255 255 / calc(var(--glass-rim) * 0.12)) 60%,
-        transparent 100%
-    );
+    background:
+        radial-gradient(
+            calc(var(--light-size) * 0.45) circle at calc(var(--light-x, 18%) - 14px) calc(var(--light-y, 0%) - 14px),
+            var(--spectrum-light-warm),
+            transparent 100%
+        ),
+        radial-gradient(
+            calc(var(--light-size) * 0.45) circle at calc(var(--light-x, 18%) + 14px) calc(var(--light-y, 0%) + 14px),
+            var(--spectrum-light-cool),
+            transparent 100%
+        ),
+        radial-gradient(
+            var(--light-size) circle at var(--light-x, 18%) var(--light-y, 0%),
+            rgb(255 255 255 / var(--glass-rim)),
+            rgb(255 255 255 / calc(var(--glass-rim) * 0.12)) 60%,
+            transparent 100%
+        );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);

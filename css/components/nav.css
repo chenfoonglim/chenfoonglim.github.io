@@ -54,24 +54,24 @@
 }
 
 /* The liquid glass lens. JavaScript sets its size, position and stretch
-   every frame while it moves. In Chrome and Edge,
-   js/features/glass-refraction.js also bends what's under its rim. */
+   every frame while it moves. It holds a bent copy of the links
+   (.nav-lens-view, js/features/lens-view.js), so the bend and the colour
+   fringe at its rim work in every browser. No backdrop-filter: Safari drew
+   that as a dark, solid pill. */
 .nav-lens {
     position: absolute;
     top: 0;
     left: 0;
     z-index: 2;
     border-radius: var(--radius-pill);
-    /* Mostly clear: a faint sheen, bright edges and the bend do the work */
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015));
+    /* Translucent: a light milky tint, brighter at the top, that the bar shows through */
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05));
     box-shadow:
         var(--glass-spectrum),                          /* colour split at the edges (tokens.css) */
         inset 0 1px 0 rgb(255 255 255 / 0.3),          /* bright top edge */
         inset 0 -1px 0 rgb(255 255 255 / 0.1),         /* faint light along the bottom */
         inset 0 0 0 0.5px rgb(255 255 255 / 0.18),     /* rim */
         0 3px 10px rgb(0 0 0 / 0.16);                  /* lifts it off the bar */
-    -webkit-backdrop-filter: saturate(160%) brightness(1.05);
-    backdrop-filter: saturate(160%) brightness(1.05);
     opacity: 0;
     pointer-events: none;
     will-change: transform;
@@ -79,6 +79,22 @@
 
 .site-nav.has-lens .nav-lens {
     opacity: 1;
+}
+
+/* The bent copy of the links inside the lens (lens-view.js lines it up
+   and sets its filter). Clipped to the lens's pill shape. */
+.nav-lens-view {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.nav-lens-copy {
+    position: absolute;
+    top: 0;
+    left: 0;
 }
 
 /* ── Phones: icon bar at the bottom ── */
