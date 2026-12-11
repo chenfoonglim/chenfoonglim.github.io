@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{{title}}</title>
     <meta name="description" content="{{description}}">
     <link rel="icon" href="content/icon.png">
@@ -77,7 +77,7 @@
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
         <div class="panel panel-dense project-dialog-card">
             <button class="icon-button project-dialog-close" type="button" data-close-dialog aria-label="Close">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#close"></use></svg>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="{{asset images/icons.svg}}#close"></use></svg>
             </button>
             <div class="project-dialog-gallery" id="project-dialog-gallery"></div>
             <div class="project-dialog-body">
@@ -95,21 +95,21 @@
     <!-- Full-screen image viewer: js/features/lightbox.js -->
     <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
         <button class="icon-button lightbox-close" type="button" data-close-dialog aria-label="Close image viewer">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#close"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="{{asset images/icons.svg}}#close"></use></svg>
         </button>
         <button class="icon-button lightbox-arrow lightbox-previous" type="button" id="lightbox-previous" aria-label="Previous image">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#chevron-left"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="{{asset images/icons.svg}}#chevron-left"></use></svg>
         </button>
         <div class="lightbox-track" id="lightbox-track"></div>
         <button class="icon-button lightbox-arrow lightbox-next" type="button" id="lightbox-next" aria-label="Next image">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#chevron-right"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="{{asset images/icons.svg}}#chevron-right"></use></svg>
         </button>
     </dialog>
 
     <!-- Contact form result: js/features/contact-form.js -->
     <dialog class="form-result" id="form-result" aria-labelledby="form-result-title">
         <div class="panel panel-dense form-result-card">
-            <svg class="form-result-icon" id="form-result-icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#success"></use></svg>
+            <svg class="form-result-icon" id="form-result-icon" aria-hidden="true" focusable="false"><use href="{{asset images/icons.svg}}#success"></use></svg>
             <h2 class="form-result-title" id="form-result-title"></h2>
             <p class="form-result-message" id="form-result-message"></p>
             <button class="form-result-button" type="button" data-close-dialog>OK</button>

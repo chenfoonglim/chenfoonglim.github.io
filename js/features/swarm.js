@@ -16,6 +16,8 @@
      behind and swing past: that's the "swish".
    - The pointer pushes particles away and drags them along. A click on
      empty space sends out a burst. Scrolling gives a little push too.
+   - Fingers work the same way: a tap sends out a burst, dragging pulls
+     particles along, and a quick swipe flings them a little further.
    - Fast particles light up in the accent colour; resting ones are
      faint grey. Each particle has its own size (mostly fine dust, a few
      larger ones); nearer particles are bigger and brighter. In the dot
@@ -63,6 +65,7 @@ const POINTER_RADIUS = 150;          // pixels around the pointer that it affect
 const POINTER_PUSH = 0.6;            // how hard particles are pushed away from the pointer
 const POINTER_DRAG = 0.05;           // how much of the pointer's own movement particles pick up
 const MAX_POINTER_SPEED = 12;        // a fast flick counts as no faster than this (pixels per frame)
+const FLING_TIME = 350;              // milliseconds a lifted finger keeps sweeping particles (a swipe "throws" them)
 const CLICK_RADIUS = 260;
 const CLICK_PUSH = 4;
 const SCROLL_PUSH = 0.12;
@@ -595,20 +598,54 @@ export function initSwarm() {
 
     // ── Events ──
 
-    window.addEventListener('pointermove', function (event) {
-        if (event.pointerType === 'touch') {
-            return;
-        }
+    function movePointer(clientX, clientY) {
         if (pointer.isActive) {
-            pointer.movementX += (event.clientX - pointer.x) * 0.3;
-            pointer.movementY += (event.clientY - pointer.y) * 0.3;
+            pointer.movementX += (clientX - pointer.x) * 0.3;
+            pointer.movementY += (clientY - pointer.y) * 0.3;
             pointer.movementX = Math.max(-MAX_POINTER_SPEED, Math.min(MAX_POINTER_SPEED, pointer.movementX));
             pointer.movementY = Math.max(-MAX_POINTER_SPEED, Math.min(MAX_POINTER_SPEED, pointer.movementY));
         }
-        pointer.x = event.clientX;
-        pointer.y = event.clientY;
+        pointer.x = clientX;
+        pointer.y = clientY;
         pointer.isActive = true;
+    }
+
+    // Mouse and pen.
+    window.addEventListener('pointermove', function (event) {
+        if (event.pointerType !== 'touch') {
+            movePointer(event.clientX, event.clientY);
+        }
     }, { passive: true });
+
+    // Fingers. Touch events keep coming while the page scrolls under the
+    // finger (pointer events stop), so dragging and swiping always work.
+    let flingTimer = 0;
+    window.addEventListener('touchstart', function (event) {
+        const touch = event.touches[0];
+        clearTimeout(flingTimer);
+        pointer.isActive = false;           // a new touch starts fresh, with no speed
+        pointer.movementX = 0;
+        pointer.movementY = 0;
+        movePointer(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function (event) {
+        const touch = event.touches[0];
+        movePointer(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+    function liftFinger(event) {
+        if (event.touches.length > 0) {
+            return;
+        }
+        // Keep sweeping for a moment, so a quick swipe throws the particles.
+        clearTimeout(flingTimer);
+        flingTimer = setTimeout(function () {
+            pointer.isActive = false;
+        }, FLING_TIME);
+    }
+    window.addEventListener('touchend', liftFinger, { passive: true });
+    window.addEventListener('touchcancel', liftFinger, { passive: true });
 
     document.documentElement.addEventListener('pointerleave', function () {
         pointer.isActive = false;

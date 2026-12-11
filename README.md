@@ -70,6 +70,10 @@ shows up in the About skills list and can be used as a project tag.
 
 **Change colours or fonts:** edit `css/tokens.css`.
 
+**Change the nav:** edit `nav` in `content/profile.json`. Each link has a
+`label`, the section it goes to (`target`) and an `icon` from `images/icons.svg`
+(phones show only the icon, in a bar at the bottom of the screen).
+
 `build.py` checks the content before writing anything. If a project uses a tool
 that isn't in `tools.json`, an image file is missing, or alt text is empty, it
 stops and says what to fix.
@@ -86,9 +90,9 @@ Live Server).
 
 ## Caching
 
-`build.py` adds a short fingerprint to every CSS and JavaScript link
-(`css/tokens.css?v=3e8d998d`), so visitors get a new file as soon as it
-changes. The files that `main.js` imports don't get a fingerprint. GitHub Pages
+`build.py` adds a short fingerprint to every CSS and JavaScript link and to
+the icon sprite (`css/tokens.css?v=3e8d998d`), so visitors get a new file as
+soon as it changes. The files that `main.js` imports don't get a fingerprint. GitHub Pages
 caches them for about 10 minutes, so a JavaScript change can take that long to
 reach everyone.
 

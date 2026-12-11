@@ -6,10 +6,10 @@
   },
 
   "nav": [
-    { "label": "Home", "target": "home" },
-    { "label": "About Me", "target": "aboutMe" },
-    { "label": "Portfolio", "target": "portfolio" },
-    { "label": "Contact Me", "target": "contact" }
+    { "label": "Home", "target": "home", "icon": "nav-home" },
+    { "label": "About Me", "target": "aboutMe", "icon": "nav-about" },
+    { "label": "Portfolio", "target": "portfolio", "icon": "nav-portfolio" },
+    { "label": "Contact Me", "target": "contact", "icon": "nav-contact" }
   ],
 
   "hero": {

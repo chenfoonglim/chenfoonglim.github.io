@@ -11,3 +11,10 @@
     font-weight: var(--font-weight-light);
     text-align: center;
 }
+
+/* Phones: room below the text, so the bottom nav bar doesn't cover it */
+@media (max-width: 600px) {
+    .site-footer {
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+}

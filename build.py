@@ -89,6 +89,15 @@ def find_content_problems(profile, projects, tools_file):
     if not profile["hero"].get("role"):
         problems.append('profile.json: hero > role (the title under your name) is empty.')
 
+    # Nav: each link needs an icon (phones show only the icon) that exists in the sprite.
+    sprite = (REPO_ROOT / ICON_SPRITE).read_text(encoding="utf-8")
+    for link in profile["nav"]:
+        icon_name = link.get("icon")
+        if not icon_name:
+            problems.append(f'profile.json: the nav link "{link.get("label")}" has no "icon".')
+        elif f'id="{icon_name}"' not in sprite:
+            problems.append(f'profile.json: the nav icon "{icon_name}" is not in {ICON_SPRITE}.')
+
     # Projects.
     track_ids =[track["id"] for track in profile["portfolio"]["tracks"]]
     seen_project_ids = set()
@@ -157,8 +166,13 @@ def text_with_links(text):
 
 
 def icon(name, css_class="icon"):
-    """An icon from the sprite in images/icons.svg."""
-    return f'<svg class="{css_class}" aria-hidden="true" focusable="false"><use href="{ICON_SPRITE}#{name}"></use></svg>'
+    """An icon from the sprite in images/icons.svg.
+
+    The sprite link carries a fingerprint (?v=...) like the CSS and JS, so
+    browsers fetch it again when an icon is added or changed.
+    """
+    return (f'<svg class="{css_class}" aria-hidden="true" focusable="false">'
+            f'<use href="{ICON_SPRITE}?v={file_version(ICON_SPRITE)}#{name}"></use></svg>')
 
 
 def web_image(original_file, width):
@@ -203,7 +217,12 @@ def indent(text, spaces):
 def build_nav(profile):
     items = []
     for link in profile["nav"]:
-        items.append(f'<li><a class="nav-link" href="#{link["target"]}">{escape(link["label"])}</a></li>')
+        # Phones show only the icon; the label stays for screen readers.
+        items.append(
+            f'<li><a class="nav-link" href="#{link["target"]}">'
+            f'{icon(link["icon"], "icon nav-icon")}'
+            f'<span class="nav-label">{escape(link["label"])}</span></a></li>'
+        )
     return "\n".join(items)
 
 
@@ -490,7 +509,7 @@ def fill_template(template, inline_values, blocks):
         leading_spaces = len(match.group(1))
         page = page[:match.start()] + indent(block, leading_spaces) + page[match.end():]
 
-    # {{asset path}} -> path?v=fingerprint (cache busting for CSS/JS).
+    # {{asset path}} -> path?v=fingerprint (cache busting for CSS, JS and the icon sprite).
     def versioned_asset(match):
         path = match.group(1)
         return f"{path}?v={file_version(path)}"

@@ -60,7 +60,9 @@ export function initContactForm(settings) {
         const text = wasSent ? settings.success : settings.error;
         const iconName = wasSent ? 'success' : 'error';
 
-        resultIcon.querySelector('use').setAttribute('href', 'images/icons.svg#' + iconName);
+        // Keep the sprite address (with its ?v= fingerprint), change only the icon name.
+        const use = resultIcon.querySelector('use');
+        use.setAttribute('href', use.getAttribute('href').split('#')[0] + '#' + iconName);
         resultTitle.textContent = text.title;
         resultMessage.textContent = text.message;
         resultDialog.classList.toggle('is-error', !wasSent);

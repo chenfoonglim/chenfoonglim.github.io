@@ -9,7 +9,13 @@
 
 .hero {
     min-height: 50rem;
-    padding: 6rem 1rem 4rem;
+    padding: 3.5rem 1rem 4rem;     /* phones: the nav is at the bottom, so less room is needed at the top */
+}
+
+@media (min-width: 601px) {
+    .hero {
+        padding-top: 6rem;         /* room for the nav pill at the top */
+    }
 }
 
 .hero-layout {
