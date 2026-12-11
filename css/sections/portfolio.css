@@ -148,20 +148,29 @@
     margin-bottom: 0.75rem;
 }
 
-/* The tools, in one row under the summary. If they don't fit, the row
-   scrolls sideways and fades out at the card's edges. It reaches the
-   card's edges (negative margins), with padding so the tags line up
-   with the text when it isn't scrolled. */
+/* The tools, in one row under the summary, inside the same margins as
+   the text. If they don't fit, the row scrolls sideways, and the side
+   with hidden tags fades out (js/features/card-tools.js sets
+   .is-cut-left / .is-cut-right). */
 .project-card-tools {
+    --fade-left: 0px;
+    --fade-right: 0px;
     position: relative;
     z-index: 2;                   /* above the card's click area, so it can scroll */
     flex-wrap: nowrap;
-    margin: auto -1.5rem 1rem;    /* auto top: sits just above the year, lined up across cards */
-    padding: 0 1.5rem;
+    margin: auto 0 1rem;          /* auto top: sits just above the year, lined up across cards */
     overflow-x: auto;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+}
+
+.project-card-tools.is-cut-left {
+    --fade-left: 2rem;
+}
+
+.project-card-tools.is-cut-right {
+    --fade-right: 2rem;
 }
 
 .project-card-tools::-webkit-scrollbar {
