@@ -19,6 +19,7 @@ import { initCopyCv } from './features/copy-cv.js';
 import { initSkills } from './features/skills.js';
 import { initImageProtection } from './features/image-protection.js';
 import { initPressSprings } from './features/press-springs.js';
+import { initCentredCard } from './features/centred-card.js';
 
 // Text the scripts need (project details, form messages), written into the page by build.py from content/*.json.
 const pageData = readPageData();
@@ -38,3 +39,4 @@ initCopyCv(pageData.cv);
 initSkills(pageData.skills, pageData.projects);
 initImageProtection();
 initPressSprings();
+initCentredCard();
