@@ -3,6 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Very small screens (under 360px wide): lay the page out at 360px and
+         let the browser shrink it to fit, instead of squeezing and rewrapping
+         everything. Runs before anything is drawn, and again on rotation. -->
+    <script>
+        (function () {
+            var SMALLEST_LAYOUT = 360;
+            var viewport = document.querySelector('meta[name="viewport"]');
+            var normal = viewport.getAttribute('content');
+            function fitSmallScreens() {
+                var isLandscape = window.matchMedia('(orientation: landscape)').matches;
+                var deviceWidth = isLandscape ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+                viewport.setAttribute('content', deviceWidth < SMALLEST_LAYOUT
+                    ? 'width=' + SMALLEST_LAYOUT + ', viewport-fit=cover'
+                    : normal);
+            }
+            fitSmallScreens();
+            window.matchMedia('(orientation: landscape)').addEventListener('change', fitSmallScreens);
+        })();
+    </script>
     <title>{{title}}</title>
     <meta name="description" content="{{description}}">
     <link rel="icon" href="content/icon.png">

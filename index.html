@@ -8,6 +8,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Very small screens (under 360px wide): lay the page out at 360px and
+         let the browser shrink it to fit, instead of squeezing and rewrapping
+         everything. Runs before anything is drawn, and again on rotation. -->
+    <script>
+        (function () {
+            var SMALLEST_LAYOUT = 360;
+            var viewport = document.querySelector('meta[name="viewport"]');
+            var normal = viewport.getAttribute('content');
+            function fitSmallScreens() {
+                var isLandscape = window.matchMedia('(orientation: landscape)').matches;
+                var deviceWidth = isLandscape ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+                viewport.setAttribute('content', deviceWidth < SMALLEST_LAYOUT
+                    ? 'width=' + SMALLEST_LAYOUT + ', viewport-fit=cover'
+                    : normal);
+            }
+            fitSmallScreens();
+            window.matchMedia('(orientation: landscape)').addEventListener('change', fitSmallScreens);
+        })();
+    </script>
     <title>Portfolio - Chen Foong</title>
     <meta name="description" content="Chen Foong (Sam) Lim: Computer Science and Cybersecurity graduate from UWA who builds and designs websites and apps.">
     <link rel="icon" href="content/icon.png">
@@ -25,7 +44,7 @@
     <link rel="stylesheet" href="css/base.css?v=c50fe94f">
     <link rel="stylesheet" href="css/layout.css?v=e81ec856">
     <link rel="stylesheet" href="css/components/panel.css?v=a9d00efe">
-    <link rel="stylesheet" href="css/components/nav.css?v=3c17cdf8">
+    <link rel="stylesheet" href="css/components/nav.css?v=81b6cc31">
     <link rel="stylesheet" href="css/components/buttons.css?v=9e808ac6">
     <link rel="stylesheet" href="css/components/tags.css?v=d536c376">
     <link rel="stylesheet" href="css/components/forms.css?v=aea9ee83">

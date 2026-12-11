@@ -1,26 +1,29 @@
 /* ============================================================
-   nav-lens.js: the "liquid glass" lens in the phone nav bar.
+   nav-lens.js: the "liquid glass" lens in the nav bar (the icon
+   bar at the bottom on phones, the text pill at the top on bigger
+   screens).
 
-   A single glass lens sits over the current section's icon:
+   A single glass lens sits over the current section's link:
    - When the current section changes (scrolling), the lens slides
-     to the new icon on a spring, so it overshoots a little and
-     settles.
+     to the new link on a spring, so it overshoots a little and
+     settles. On the text pill it also grows or shrinks to fit each
+     word.
    - Moving fast stretches it sideways and squashes it a little
      (like a drop of liquid); when it stops, the stretch wobbles
      back to round.
-   - Pressing the bar lifts the lens slightly. Dragging moves it
-     under your finger; letting go snaps it to the nearest icon and
-     scrolls to that section. A plain tap on an icon works as a link.
-   - The icon under the lens gets .is-under (blue, a little bigger).
+   - Pressing the bar lifts the lens slightly. Dragging (finger or
+     mouse) moves it along; letting go snaps it to the nearest link
+     and scrolls to that section. A plain tap or click works as a link.
+   - The link under the lens gets .is-under (blue).
 
-   Phones only (the bar is at the bottom up to 600px wide). The
-   motion is three springs; each frame they are stepped forward in
+   The motion is four springs; each frame they are stepped forward in
    time until everything has settled, then the animation sleeps.
    ============================================================ */
 
 // Springs: stiffness pulls toward the target, damping slows it down.
 // Less damping = more bounce.
 const SLIDE = { stiffness: 170, damping: 15 };      // position: overshoots a little
+const RESIZE = { stiffness: 220, damping: 20 };     // width, when moving between words of different length
 const STRETCH = { stiffness: 260, damping: 11 };    // shape: wobbles when it stops
 const PRESS = { stiffness: 420, damping: 18 };      // lift when touched
 
@@ -37,13 +40,15 @@ export function initNavLens() {
         return;
     }
     const links = Array.from(nav.querySelectorAll('.nav-link'));
-    const phoneBar = window.matchMedia('(max-width: 600px)');
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Spring state. x is the lens centre, in pixels from the bar's left edge.
     let x = 0;
     let speed = 0;
     let targetX = 0;
+    let width = 0;
+    let widthSpeed = 0;
+    let targetWidth = 0;
     let stretch = 0;
     let stretchSpeed = 0;
     let press = 1;
@@ -81,11 +86,17 @@ export function initNavLens() {
     }
 
     function aimAtCurrentLink() {
+        const link = currentLink();
         if (!drag || !drag.isDragging) {
-            targetX = centreOf(currentLink());
+            targetX = centreOf(link);
+            targetWidth = link.offsetWidth;
         }
+        // All links in a bar share a height and top, so these just follow.
+        lens.style.top = link.offsetTop + 'px';
+        lens.style.height = link.offsetHeight + 'px';
         if (!hasPosition) {
-            x = targetX;                 // first time: start in place, no slide
+            x = targetX;                 // first time (or new layout): start in place, no slide
+            width = targetWidth;
             hasPosition = true;
         }
         wake();
@@ -94,7 +105,7 @@ export function initNavLens() {
     // ── Animation ──
 
     function wake() {
-        if (!frameRequest && phoneBar.matches) {
+        if (!frameRequest && nav.offsetWidth > 0) {
             lastTime = performance.now();
             frameRequest = requestAnimationFrame(step);
         }
@@ -118,6 +129,7 @@ export function initNavLens() {
             remaining -= seconds;
 
             [x, speed] = spring(x, speed, targetX, SLIDE, seconds);
+            [width, widthSpeed] = spring(width, widthSpeed, targetWidth, RESIZE, seconds);
             const stretchTarget = calm ? 0 : Math.min(MAX_STRETCH, Math.abs(speed) * STRETCH_PER_SPEED);
             [stretch, stretchSpeed] = spring(stretch, stretchSpeed, stretchTarget, STRETCH, seconds);
             [press, pressSpeed] = spring(press, pressSpeed, pressTarget, PRESS, seconds);
@@ -126,7 +138,11 @@ export function initNavLens() {
         // Wider when stretched, a little flatter so it looks like the same amount of glass.
         const scaleX = press * (1 + stretch);
         const scaleY = press * (1 - stretch * 0.4);
-        const left = x - lens.offsetWidth / 2;
+        const roundedWidth = Math.round(width);
+        if (lens.style.width !== roundedWidth + 'px') {
+            lens.style.width = roundedWidth + 'px';
+        }
+        const left = x - roundedWidth / 2;
         lens.style.transform = 'translate3d(' + left.toFixed(2) + 'px, 0, 0) scale(' + scaleX.toFixed(4) + ', ' + scaleY.toFixed(4) + ')';
 
         const under = nearestLink(x);
@@ -135,6 +151,7 @@ export function initNavLens() {
         }
 
         const settled = Math.abs(targetX - x) < 0.3 && Math.abs(speed) < 2 &&
+            Math.abs(targetWidth - width) < 0.3 && Math.abs(widthSpeed) < 2 &&
             Math.abs(stretch) < 0.002 && Math.abs(stretchSpeed) < 0.02 &&
             Math.abs(press - pressTarget) < 0.002 && Math.abs(pressSpeed) < 0.02;
         if (!settled || drag) {
@@ -168,7 +185,7 @@ export function initNavLens() {
     // ── Touch and mouse ──
 
     nav.addEventListener('pointerdown', function (event) {
-        if (!phoneBar.matches || drag) {
+        if (drag || event.button > 0) {
             return;
         }
         drag = { pointerId: event.pointerId, startX: event.clientX, isDragging: false };
@@ -182,13 +199,18 @@ export function initNavLens() {
         }
         if (!drag.isDragging && Math.abs(event.clientX - drag.startX) > DRAG_THRESHOLD) {
             drag.isDragging = true;
-            nav.setPointerCapture(event.pointerId);
+            try {
+                nav.setPointerCapture(event.pointerId);    // keep getting moves even off the bar
+            } catch (error) {
+                // The pointer already ended (very quick flick): nothing to capture.
+            }
         }
         if (drag.isDragging) {
             const box = nav.getBoundingClientRect();
             const first = centreOf(links[0]);
             const last = centreOf(links[links.length - 1]);
             targetX = Math.max(first - 10, Math.min(last + 10, event.clientX - box.left));
+            targetWidth = nearestLink(targetX).offsetWidth;     // takes the size of the word it's over
             wake();
         }
     });
@@ -215,7 +237,7 @@ export function initNavLens() {
     // Taps: move the lens straight away, before the page finishes scrolling.
     nav.addEventListener('click', function (event) {
         const link = event.target.closest('.nav-link');
-        if (!link || !phoneBar.matches) {
+        if (!link) {
             return;
         }
         if (ignoreNextClick) {
@@ -240,13 +262,19 @@ export function initNavLens() {
         classWatcher.observe(link, { attributes: true, attributeFilter: ['class'] });
     }
 
-    window.addEventListener('resize', function () {
+    // Links change size when the layout switches (phone bar <-> text pill)
+    // or the font finishes loading: jump the lens into place.
+    const sizeWatcher = new ResizeObserver(function () {
         hasPosition = false;
         aimAtCurrentLink();
     });
-    phoneBar.addEventListener('change', function () {
-        hasPosition = false;
-        aimAtCurrentLink();
+    for (const link of links) {
+        sizeWatcher.observe(link);
+    }
+
+    // Stop the browser from dragging the link itself (a ghost image) with the mouse.
+    nav.addEventListener('dragstart', function (event) {
+        event.preventDefault();
     });
 
     aimAtCurrentLink();
