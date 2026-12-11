@@ -620,8 +620,13 @@ export function initSwarm() {
     // Fingers. Touch events keep coming while the page scrolls under the
     // finger (pointer events stop), so dragging and swiping always work.
     let flingTimer = 0;
+    let touchIsOnNav = false;            // dragging the nav lens shouldn't stir the particles
     window.addEventListener('touchstart', function (event) {
         const touch = event.touches[0];
+        touchIsOnNav = Boolean(event.target.closest && event.target.closest('.site-nav'));
+        if (touchIsOnNav) {
+            return;
+        }
         clearTimeout(flingTimer);
         pointer.isActive = false;           // a new touch starts fresh, with no speed
         pointer.movementX = 0;
@@ -630,6 +635,9 @@ export function initSwarm() {
     }, { passive: true });
 
     window.addEventListener('touchmove', function (event) {
+        if (touchIsOnNav) {
+            return;
+        }
         const touch = event.touches[0];
         movePointer(touch.clientX, touch.clientY);
     }, { passive: true });
@@ -741,10 +749,10 @@ function onWindowResize(callback) {
 }
 
 /* True if a click landed on something that does its own thing
-   (a link, button, card or pop-up), so the swarm should ignore it. */
+   (a link, button, card, pop-up or the nav bar), so the swarm should ignore it. */
 function clickedSomethingInteractive(event) {
     const target = event.target;
-    return Boolean(target.closest && target.closest('a, button, input, textarea, label, .panel, dialog'));
+    return Boolean(target.closest && target.closest('a, button, input, textarea, label, .panel, dialog, .site-nav'));
 }
 
 function prefersReducedMotion() {

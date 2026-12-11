@@ -63,8 +63,13 @@ export function initGlassRefraction(selector) {
         const filterId = element.dataset.glassFilterId;
 
         const cornerRadius = readCornerRadius(element, width, height);
-        const edgeWidth = Math.min(cornerRadius * 0.9 + 6, Math.min(width, height) / 2.2, MAX_EDGE_WIDTH);
-        const bendStrength = Math.min(60, Math.max(18, edgeWidth * 1.5));
+        let edgeWidth = Math.min(cornerRadius * 0.9 + 6, Math.min(width, height) / 2.2, MAX_EDGE_WIDTH);
+        let bendStrength = Math.min(60, Math.max(18, edgeWidth * 1.5));
+        // Small elements can ask for a thinner, gentler bend: data-glass-edge="9" (pixels).
+        if (element.dataset.glassEdge) {
+            edgeWidth = Math.min(edgeWidth, parseFloat(element.dataset.glassEdge));
+            bendStrength = edgeWidth * 1.2;
+        }
         const mapImage = drawDisplacementMap(width, height, cornerRadius, edgeWidth);
 
         let filter = document.getElementById(filterId);
