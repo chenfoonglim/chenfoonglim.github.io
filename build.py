@@ -365,6 +365,7 @@ def build_project_card(project, tool_labels):
     <article class="panel project-card">
         <img class="project-card-image" src="{thumbnail}" alt="" loading="lazy">
         <div class="project-card-body">
+            <img class="project-card-reflection" src="{thumbnail}" alt="" aria-hidden="true" loading="lazy">
             <p class="tag tag-type project-card-type">{escape(project["type"])}</p>
             <h3 class="project-card-title">
                 <button class="project-card-button" type="button" data-project-id="{project["id"]}">{escape(project["title"])}</button>
