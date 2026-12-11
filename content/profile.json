@@ -15,12 +15,8 @@
   "hero": {
     "greeting": "Hey, I'm",
     "name": "Chen Foong Lim (Sam)",
-    "roles": [
-      "Software Developer",
-      "CS & Cybersecurity Graduate",
-      "Full-Stack Developer",
-      "Creative Designer"
-    ],
+    "role": "Developer & Designer",
+    "tagline": "Building software and websites, doodling on the side.",
     "photo": {
       "file": "images/selfPhoto.png",
       "alt": "Portrait of Chen Foong (Sam) Lim"

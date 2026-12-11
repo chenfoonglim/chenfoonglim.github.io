@@ -51,7 +51,7 @@
     display: flex;
     gap: 1.5rem;
     margin: 0 -2rem;
-    padding: 8px 2rem 0.5rem;     /* top padding leaves room for the hover lift */
+    padding: 8px 2rem 2.5rem;     /* room above for the hover lift, below for the card shadows */
     overflow-x: auto;
     scroll-behavior: smooth;
     scrollbar-width: none;
@@ -102,7 +102,8 @@
 
 .project-card:hover,
 .project-card:focus-within {
-    box-shadow: var(--glass-edge), var(--highlight-ring);
+    --panel-ring: var(--highlight-ring);
+    --panel-shadow: var(--shadow-card-raised);
     transform: translateY(-3px);
 }
 
@@ -177,7 +178,7 @@
 
     .project-strip {
         margin: 0;
-        padding: 8px 5rem 0.5rem;
+        padding: 8px 5rem 2.5rem;
     }
 
     .project-strip > li {

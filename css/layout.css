@@ -1,9 +1,9 @@
 /* ============================================================
    layout.css: page sections, content widths, section headings,
-   and the dot-field canvas behind everything.
+   and the animated background canvas behind everything.
    ============================================================ */
 
-.dot-field {
+.page-background {
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -16,6 +16,14 @@
     min-height: 55rem;
     padding: 4rem 2rem;
     border-top: 0.5px solid rgb(var(--ink-rgb) / 0.14);
+}
+
+/* Home and Portfolio get a slightly darker band, so the four sections
+   alternate and are easier to tell apart. It is see-through, so the
+   particles show through it (a little dimmer). */
+.hero,
+.section-portfolio {
+    background-color: var(--section-shade);
 }
 
 .section-about {

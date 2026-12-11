@@ -1,6 +1,8 @@
 /* ============================================================
-   tokens.css: every colour, font and corner size the site uses.
-   Change the look here; the other CSS files only use these names.
+   tokens.css: every colour, font, shadow and corner size the site
+   uses. Change the look here; the other CSS files only use these names.
+
+   Theme: graphite + denim, dark only.
 
    Breakpoints (CSS variables can't be used inside @media, so they
    are written as numbers in each file):
@@ -9,14 +11,17 @@
      desktop  1201px and up    @media (min-width: 1201px)
    A few components also use 601px and 901px for in-between widths.
 
-   Contrast (WCAG): body text 16.7:1, muted text ≥ 4.8:1,
-   accent 8.8:1, button text 8.4:1. Keep body text at 4.5:1 or more.
+   Contrast (WCAG AA needs 4.5:1 for body text):
+     body text 16.7:1, muted text ≥ 4.8:1, accent 8.8:1
    ============================================================ */
 
 :root {
+    color-scheme: dark;
+
     /* Backgrounds */
     --color-background: #0f1114;          /* graphite page background */
     --color-background-footer: #0c0e10;
+    --section-shade: rgb(0 0 0 / 0.26);   /* Home and Portfolio sit on a slightly darker band */
     --color-surface: #1a1d22;             /* solid panels, the photo disc */
 
     /* Text, from strongest to faintest */
@@ -38,16 +43,45 @@
     --ink-rgb: 236 241 247;
     --accent-rgb: 143 179 232;
     --surface-rgb: 26 29 34;
+    --shadow-rgb: 0 0 0;
 
     --gradient-accent: linear-gradient(90deg, var(--color-accent-light) 0.34%, var(--color-accent) 90.34%);
 
-    /* Glass panels: a faint fill, a blur of what's behind, and a hairline edge */
-    --glass-fill: linear-gradient(180deg, rgb(var(--ink-rgb) / 0.045), rgb(var(--ink-rgb) / 0.015));
-    --glass-blur: blur(14px) saturate(160%);
-    --glass-edge: inset 0 0 0 0.5px rgb(var(--ink-rgb) / 0.09);
+    /* ── Glass (css/components/panel.css) ──
+       A glass card is built from: a faint tinted fill with a soft sheen,
+       a blur of what's behind, a bright top edge where light catches it,
+       a hairline rim, and a shadow underneath. */
+    --glass-tint-rgb: 255 255 255;
+    --glass-tint-top: 0.075;              /* fill strength at the top-left */
+    --glass-tint-bottom: 0.025;           /* ...and the bottom-right */
+    --glass-sheen: 0.06;                  /* the diagonal reflection */
+    --glass-rim: 0.34;                    /* brightest part of the edge */
+    --glass-hairline: rgb(255 255 255 / 0.09);
+    --glass-outline: rgb(0 0 0 / 0.35);   /* thin dark line just outside the edge */
+    --glass-blur: blur(6px) saturate(160%);  /* light blur, so the edge bending shows */
+
+    /* The simple fill used by small glass pieces (tabs, outlined button, icon buttons) */
+    --glass-fill: linear-gradient(180deg, rgb(var(--ink-rgb) / 0.05), rgb(var(--ink-rgb) / 0.018));
+    --glass-edge: inset 0 0 0 0.5px rgb(var(--ink-rgb) / 0.1);
+
+    /* Shadows under cards and pop-ups */
+    --shadow-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.3), 0 14px 34px -10px rgb(var(--shadow-rgb) / 0.6);
+    --shadow-card-raised: 0 2px 4px rgb(var(--shadow-rgb) / 0.3), 0 24px 48px -12px rgb(var(--shadow-rgb) / 0.7);
+    --shadow-dialog: 0 30px 60px rgb(var(--shadow-rgb) / 0.6);
+    --shadow-input: inset 0 1px 3px rgb(var(--shadow-rgb) / 0.35);
+    --input-fill: rgb(var(--ink-rgb) / 0.05);    /* text fields: slightly lighter than the page */
+    --dialog-backdrop: rgb(0 0 0 / 0.55);
+
+    /* The floating nav pill */
+    --nav-fill: linear-gradient(180deg, #0d0d0d99, #1a1a1a99);
+    --nav-shadow: 0 10px 10px rgb(0 0 0 / 0.3);
 
     /* Hover / active / focus highlight: a 1px accent line, no glow */
     --highlight-ring: 0 0 0 1px rgb(var(--accent-rgb) / 0.7);
+
+    /* Particle swarm behind the page (js/features/swarm.js): colour of resting particles */
+    --particle-color: #8e98a4;
+    --particle-opacity: 0.16;
 
     /* Type */
     --font-family: 'Jost', system-ui, sans-serif;
@@ -59,10 +93,6 @@
     /* Corners */
     --radius-small: 5px;      /* tags */
     --radius-medium: 8px;     /* buttons, inputs, tabs */
-    --radius-large: 12px;     /* panels and cards */
+    --radius-large: 14px;     /* panels and cards */
     --radius-pill: 90px;      /* the nav bar */
-
-    /* Dot field canvas (read by js/features/dot-field.js) */
-    --dot-color: #8e98a4;
-    --dot-opacity: 0.16;
 }

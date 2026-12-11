@@ -1,15 +1,13 @@
 /* ============================================================
-   glass-refraction.js: OPTIONAL, NOT LOADED BY DEFAULT.
+   glass-refraction.js: makes glass panels bend what's behind them
+   at their rounded edges, like light through thick glass.
 
-   Makes glass panels bend what's behind them at their edges, like
-   light through thick glass. Works in Chromium browsers (Chrome,
-   Edge, Arc, Opera); other browsers ignore it and keep the
-   normal frosted look.
+   Works in Chromium browsers (Chrome, Edge, Arc, Opera); other
+   browsers keep the normal frosted look. Visitors who ask their
+   system for less transparency don't get it either.
 
-   To switch it on, add these two lines to js/main.js:
-       import { initGlassRefraction } from './extras/glass-refraction.js';
-       initGlassRefraction('.panel');
-   (Any CSS selector works, e.g. '.panel, .site-nav'.)
+   Started from js/main.js:  initGlassRefraction('.panel')
+   To switch it off, delete that line.
 
    How it works:
    1. For each element, draw a "displacement map": a small image

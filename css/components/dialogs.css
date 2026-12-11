@@ -35,7 +35,7 @@ dialog {
 }
 
 .project-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.55);
+    background: var(--dialog-backdrop);
     -webkit-backdrop-filter: blur(10px) saturate(140%);
     backdrop-filter: blur(10px) saturate(140%);
 }
@@ -44,13 +44,7 @@ dialog {
     position: relative;
     max-height: 88vh;
     overflow-y: auto;
-    border: 1px solid rgb(var(--ink-rgb) / 0.08);
-    border-radius: var(--radius-large);
-    background: linear-gradient(160deg, rgb(var(--surface-rgb) / 0.62), rgb(var(--surface-rgb) / 0.72));
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    backdrop-filter: blur(24px) saturate(160%);
-    box-shadow: var(--glass-edge), 0 30px 60px rgba(0, 0, 0, 0.6);
-    scrollbar-width: thin;
+    scrollbar-width: thin;      /* glass look: css/components/panel.css (.panel-dense) */
 }
 
 .project-dialog[open] .project-dialog-card {
@@ -273,20 +267,14 @@ dialog {
 }
 
 .form-result::backdrop {
-    background: rgba(0, 0, 0, 0.55);
+    background: var(--dialog-backdrop);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
 }
 
 .form-result-card {
     padding: 2.5rem 2rem;
-    border: 1px solid rgb(var(--ink-rgb) / 0.08);
-    border-radius: var(--radius-large);
-    background: linear-gradient(160deg, rgb(var(--surface-rgb) / 0.62), rgb(var(--surface-rgb) / 0.72));
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    backdrop-filter: blur(24px) saturate(160%);
-    box-shadow: var(--glass-edge), 0 30px 60px rgba(0, 0, 0, 0.6);
-    text-align: center;
+    text-align: center;         /* glass look: css/components/panel.css (.panel-dense) */
 }
 
 .form-result[open] .form-result-card {

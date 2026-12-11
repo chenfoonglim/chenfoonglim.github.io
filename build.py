@@ -4,7 +4,7 @@
 
 What it does, in order:
   1. Reads the three content files:
-       content/profile.json   about you: name, roles, about text, contact details, links
+       content/profile.json   about you: name, title, about text, contact details, links
        content/projects.json  every project: title, year, type, tools, text, images
        content/tools.json     the one list of tools/skills (tags), in display groups
   2. Checks the content and stops with a readable message if something is wrong
@@ -85,8 +85,12 @@ def find_content_problems(profile, projects, tools_file):
                 problems.append(f'tools.json: the tool id "{tool["id"]}" is listed twice.')
             seen_tool_ids.add(tool["id"])
 
+    # Site settings.
+    if not profile["hero"].get("role"):
+        problems.append('profile.json: hero > role (the title under your name) is empty.')
+
     # Projects.
-    track_ids = [track["id"] for track in profile["portfolio"]["tracks"]]
+    track_ids =[track["id"] for track in profile["portfolio"]["tracks"]]
     seen_project_ids = set()
     for project in projects:
         name = project.get("id", "(project without an id)")
@@ -215,8 +219,11 @@ def build_social_links(profile):
 
 def build_hero(profile):
     hero = profile["hero"]
-    first_role = hero["roles"][0]
     photo_src = web_image(hero["photo"]["file"], 800)
+    # The smaller line under the title is optional: leave "tagline" out to hide it.
+    tagline_html = ""
+    if hero.get("tagline"):
+        tagline_html = f'    <p class="hero-tagline">{escape(hero["tagline"])}</p>'
     return f"""<div class="hero-intro">
     <p class="hero-greeting">{escape(hero["greeting"])}</p>
     <h1 class="hero-name">{escape(hero["name"])}</h1>
@@ -228,7 +235,8 @@ def build_hero(profile):
 </div>
 
 <div class="hero-details">
-    <p class="hero-role"><span class="hero-role-text" id="hero-role-text">{escape(first_role)}</span></p>
+    <p class="hero-role"><span class="hero-role-text">{escape(hero["role"])}</span></p>
+{tagline_html}
     <ul class="social-links">
 {indent(build_social_links(profile), 8)}
     </ul>
@@ -419,7 +427,7 @@ def build_contact(profile):
 
 
 def build_page_data(profile, projects, tool_labels):
-    """The data the JavaScript needs (rotating roles, project dialog, form messages).
+    """The data the JavaScript needs (project dialog, form messages).
 
     It goes into the page as JSON inside <script type="application/json">, so
     the scripts never need a second copy of the text.
@@ -445,7 +453,6 @@ def build_page_data(profile, projects, tool_labels):
 
     form = profile["contact"]["form"]
     data = {
-        "roles": profile["hero"]["roles"],
         "projects": projects_for_dialog,
         "contactForm": {
             "endpoint": form["endpoint"],

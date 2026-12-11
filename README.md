@@ -25,16 +25,14 @@ index.html            GENERATED: never edit it by hand
 css/
   tokens.css          colours, fonts, sizes: change the look here
   base.css            resets and small shared rules
-  layout.css          sections, containers, section titles, the dot background
+  layout.css          sections, containers, section titles, the background canvas
   components/         pieces used in several places (nav, buttons, tags, forms, pop-ups, glass panel)
   sections/           one file per page section (hero, about, portfolio, contact, footer)
 
 js/
   main.js             starts every feature, in one readable list
   page-data.js        reads the data build.py puts into the page
-  features/           one file per feature (dot background, role cycler, tabs, pop-ups, form...)
-  extras/
-    glass-refraction.js   edge-bending glass effect, kept but NOT loaded (see the file to switch it on)
+  features/           one file per feature (particle swarm, glass, tabs, pop-ups, form...)
 
 images/
   <project-id>/       original images for each project

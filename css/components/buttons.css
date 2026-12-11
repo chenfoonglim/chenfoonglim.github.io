@@ -11,6 +11,7 @@
     font-size: 1rem;
     font-weight: var(--font-weight-semibold);
     text-align: center;
+    white-space: nowrap;      /* a button label never breaks onto two lines */
     cursor: pointer;
     transition: transform 0.3s ease, filter 0.3s ease;
 }

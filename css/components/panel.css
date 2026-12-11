@@ -1,19 +1,77 @@
 /* ============================================================
-   panel.css: the frosted glass card used for the About cards,
-   project cards and contact details.
+   panel.css: the glass card. Used for the About cards, project
+   cards, contact details and the two pop-up cards.
+
+   A real pane of glass, built up in layers (colours in tokens.css):
+     1. fill      a faint tint, a little stronger at the top-left
+     2. sheen     a soft diagonal reflection across the top-left
+     3. blur      whatever is behind is blurred (backdrop-filter)
+     4. edges     a bright top edge where light catches the glass,
+                  and a hairline rim all the way round
+     5. rim light the rim brightens nearest the pointer (::before,
+                  moved by js/features/glass-light.js)
+     6. shadow    a soft shadow underneath, so the card floats
+   In Chrome and Edge, js/features/glass-refraction.js also bends the
+   background at the rounded edges, like light through thick glass.
    ============================================================ */
 
 .panel {
+    /* Hover states change these two instead of repeating the whole shadow list */
+    --panel-ring: 0 0 0 0 transparent;
+    --panel-shadow: var(--shadow-card);
+
+    position: relative;
     border-radius: var(--radius-large);
-    background: var(--glass-fill);
+    background:
+        linear-gradient(125deg, rgb(255 255 255 / var(--glass-sheen)) 0%, transparent 34%),
+        linear-gradient(160deg, rgb(var(--glass-tint-rgb) / var(--glass-tint-top)), rgb(var(--glass-tint-rgb) / var(--glass-tint-bottom)));
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
-    box-shadow: var(--glass-edge);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / calc(var(--glass-rim) * 0.55)),   /* top edge catching the light */
+        inset 0 -1px 0 rgb(255 255 255 / calc(var(--glass-rim) * 0.12)),  /* faint bottom edge */
+        inset 0 0 0 0.5px var(--glass-hairline),                         /* rim */
+        0 0 0 0.5px var(--glass-outline),                                /* thin line just outside */
+        var(--panel-ring),
+        var(--panel-shadow);
+}
+
+/* Rim light: a 1px ring (the mask cuts out the middle) lit by a soft spot of
+   light. The spot sits at the top-left until the pointer moves it. */
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+        260px circle at var(--light-x, 18%) var(--light-y, 0%),
+        rgb(255 255 255 / var(--glass-rim)),
+        rgb(255 255 255 / calc(var(--glass-rim) * 0.12)) 60%,
+        transparent 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+}
+
+/* A denser pane for the pop-ups, so long text stays easy to read */
+.panel-dense {
+    --panel-shadow: var(--shadow-dialog);
+
+    background:
+        linear-gradient(125deg, rgb(255 255 255 / var(--glass-sheen)) 0%, transparent 34%),
+        linear-gradient(160deg, rgb(var(--surface-rgb) / 0.6), rgb(var(--surface-rgb) / 0.74));
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
 }
 
 /* Some visitors ask their system for less see-through UI: give them solid panels. */
 @media (prefers-reduced-transparency: reduce) {
-    .panel {
+    .panel,
+    .panel-dense {
         background: var(--color-surface);
         -webkit-backdrop-filter: none;
         backdrop-filter: none;

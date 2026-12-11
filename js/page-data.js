@@ -7,7 +7,7 @@ export function readPageData() {
     const dataElement = document.getElementById('page-data');
     if (!dataElement) {
         console.error('page-data.js: no #page-data element found. Was index.html built with build.py?');
-        return { roles: [], projects: {}, contactForm: null };
+        return { projects: {}, contactForm: null };
     }
     return JSON.parse(dataElement.textContent);
 }

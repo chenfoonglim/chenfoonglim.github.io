@@ -13,8 +13,8 @@
     max-width: 500px;
     padding: 0.8rem 1.25rem;
     border-radius: var(--radius-pill);
-    background: linear-gradient(180deg, #0d0d0d99, #1a1a1a99);
-    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.3);
+    background: var(--nav-fill);
+    box-shadow: var(--nav-shadow);
     -webkit-backdrop-filter: blur(7px);
     backdrop-filter: blur(5px);
     transform: translateX(-50%);

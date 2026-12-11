@@ -1,6 +1,6 @@
 /* ============================================================
-   hero.css: the first screen (greeting, name, photo, rotating
-   role, social links, buttons).
+   hero.css: the first screen (greeting, name, photo, title,
+   social links, buttons).
 
    One set of markup for every screen size, arranged with a grid:
      phone:              greeting + name, then photo, then the rest
@@ -57,7 +57,7 @@
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--color-surface);
-    box-shadow: inset 0 0 0 0.5px rgb(var(--ink-rgb) / 0.1);
+    box-shadow: inset 0 0 0 0.5px rgb(var(--ink-rgb) / 0.1), var(--shadow-card);
 }
 
 .hero-photo-image {
@@ -69,15 +69,16 @@
     height: auto;
 }
 
-/* ── Rotating role, social links, buttons ── */
+/* ── Title, social links, buttons ── */
 
 .hero-details {
+    width: 100%;
     margin-top: 2rem;
 }
 
 .hero-role {
     margin-bottom: 1rem;
-    font-size: clamp(2.4rem, 3.6vw, 3.3rem);
+    font-size: clamp(1.75rem, 8.4vw, 2.6rem);    /* phones: sized to fit the title on one line */
     font-weight: var(--font-weight-medium);
     letter-spacing: -0.035em;
     line-height: 1.05;
@@ -91,23 +92,15 @@
     -webkit-text-fill-color: transparent;
 }
 
-/* Swapping roles: the old one slides up and out, the new one slides in (js/features/role-cycler.js) */
-.hero-role-text.is-leaving {
-    animation: role-leave 0.35s ease forwards;
-}
-
-.hero-role-text.is-entering {
-    animation: role-enter 0.35s ease forwards;
-}
-
-@keyframes role-leave {
-    from { opacity: 1; transform: translateY(0); }
-    to   { opacity: 0; transform: translateY(-18px); }
-}
-
-@keyframes role-enter {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
+/* The smaller line under the title */
+.hero-tagline {
+    max-width: 26rem;
+    margin: -0.25rem auto 0;
+    color: var(--color-text-secondary);
+    font-size: 1.05rem;
+    font-weight: var(--font-weight-light);
+    line-height: 1.5;
+    text-wrap: balance;     /* no single word left alone on the last line */
 }
 
 .social-links {
@@ -134,16 +127,21 @@
     transform: scale(1.1);
 }
 
+/* Phones: the two buttons split the row evenly and shrink together on
+   narrow screens, so neither label ever has to wrap. */
 .hero-actions {
     display: flex;
     justify-content: center;
-    gap: 1.5rem;
-    margin-top: 2rem;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 22rem;
+    margin: 2rem auto 0;
 }
 
-/* Both buttons share a minimum width so they look like a pair */
 .hero-actions .button {
-    min-width: 10rem;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.75rem;
 }
 
 /* ── Tablet and desktop: text left, photo right ──
@@ -197,18 +195,33 @@
         font-size: 1.5rem;
     }
 
+    .hero-role {
+        font-size: clamp(2.4rem, 3.6vw, 3.3rem);
+    }
+
+    .hero-tagline {
+        max-width: none;
+        margin-left: 0.1rem;
+        font-size: 1.15rem;
+    }
+
     .social-links {
         justify-content: flex-start;
         padding-left: 0.1rem;
     }
 
+    /* Tablet and desktop: both buttons share a minimum width so they look like a pair */
     .hero-actions {
         justify-content: flex-start;
-        margin-top: 2.5rem;
+        gap: 1.5rem;
+        max-width: none;
+        margin: 2.5rem 0 0;
     }
 
     .hero-actions .button {
+        flex: 0 0 auto;
         min-width: 12rem;
+        padding-inline: 2.5rem;
     }
 }
 
@@ -237,6 +250,10 @@
 
     .hero-name {
         font-size: 1.75rem;
+    }
+
+    .hero-tagline {
+        font-size: 1.3rem;
     }
 
     .hero-actions {
