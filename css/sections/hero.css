@@ -58,13 +58,11 @@
 /* The disc is a glass card (.panel, css/components/panel.css) in a circle:
    one flat tint, the same blur, edges and shadow as the cards, and the
    same rim that lights up nearest the mouse. The light behaves like light
-   on a glass disc rather than a lamp: only the stretch of rim nearest the
-   mouse catches it (a small --light-size, so the whole ring doesn't glow
-   when the mouse is in the middle), a faint glint shows on the opposite
-   edge where the light comes out the other side, and the face gets a soft
-   diagonal reflection that slides with the mouse (::after). */
+   on a glass disc rather than a lamp: the rim nearest the mouse catches it,
+   a faint glint shows on the opposite edge, and the face gets a very soft,
+   wide diagonal reflection that slides with the mouse (::after). */
 .hero-photo-circle {
-    --light-size: 200px;
+    --light-size: 300px;
 
     position: absolute;
     bottom: 0;
@@ -75,31 +73,41 @@
     background: rgb(var(--glass-tint-rgb) / var(--glass-tint-top));
 }
 
-/* The glint on the far edge: a second, fainter rim light, mirrored
-   through the middle of the disc. Added on top of the panel's rim light. */
+/* The disc's rim light. The panel's rim light (panel.css) cuts its ring out
+   with a rectangle, which doesn't fit a circle: depending on the browser the
+   light either vanished or spilled across the whole face as a bright patch.
+   Here the ring is cut with a circle instead (one radial mask, same in every
+   browser), and the light is spread wide and kept soft: the rim nearest the
+   mouse brightens gently, with a faint warm/cool split, and a fainter glint
+   shows on the opposite edge where the light comes out the other side. */
 .hero-photo-circle::before {
+    padding: 0;
     background:
         radial-gradient(
-            calc(var(--light-size) * 0.6) circle at calc(100% - var(--light-x, 18%)) calc(100% - var(--light-y, 0%)),
-            rgb(255 255 255 / calc(var(--glass-rim) * 0.45)),
+            calc(var(--light-size) * 0.8) circle at calc(100% - var(--light-x, 18%)) calc(100% - var(--light-y, 0%)),
+            rgb(255 255 255 / calc(var(--glass-rim) * 0.35)),
             transparent 100%
         ),
         radial-gradient(
-            calc(var(--light-size) * 0.45) circle at calc(var(--light-x, 18%) - 14px) calc(var(--light-y, 0%) - 14px),
-            var(--spectrum-light-warm),
+            calc(var(--light-size) * 0.7) circle at calc(var(--light-x, 18%) - 20px) calc(var(--light-y, 0%) - 20px),
+            rgb(255 196 160 / 0.22),
             transparent 100%
         ),
         radial-gradient(
-            calc(var(--light-size) * 0.45) circle at calc(var(--light-x, 18%) + 14px) calc(var(--light-y, 0%) + 14px),
-            var(--spectrum-light-cool),
+            calc(var(--light-size) * 0.7) circle at calc(var(--light-x, 18%) + 20px) calc(var(--light-y, 0%) + 20px),
+            rgb(150 190 255 / 0.24),
             transparent 100%
         ),
         radial-gradient(
             var(--light-size) circle at var(--light-x, 18%) var(--light-y, 0%),
-            rgb(255 255 255 / var(--glass-rim)),
-            rgb(255 255 255 / calc(var(--glass-rim) * 0.12)) 60%,
+            rgb(255 255 255 / calc(var(--glass-rim) * 0.75)),
+            rgb(255 255 255 / calc(var(--glass-rim) * 0.15)) 55%,
             transparent 100%
         );
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 0.5px));
+    -webkit-mask-composite: source-over;
+    mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 0.5px));
+    mask-composite: add;
 }
 
 /* The reflection on the face: two soft diagonal bands (the front and back
@@ -117,15 +125,15 @@
     background:
         linear-gradient(
             125deg,
-            transparent calc(var(--sheen-at) - 90px),
-            rgb(255 255 255 / 0.045) var(--sheen-at),
-            transparent calc(var(--sheen-at) + 90px)
+            transparent calc(var(--sheen-at) - 160px),
+            rgb(255 255 255 / 0.03) var(--sheen-at),
+            transparent calc(var(--sheen-at) + 160px)
         ),
         linear-gradient(
             125deg,
-            transparent calc(var(--sheen-at) + 30px),
-            rgb(255 255 255 / 0.03) calc(var(--sheen-at) + 55px),
-            transparent calc(var(--sheen-at) + 80px)
+            transparent calc(var(--sheen-at) + 20px),
+            rgb(255 255 255 / 0.018) calc(var(--sheen-at) + 80px),
+            transparent calc(var(--sheen-at) + 140px)
         );
     -webkit-mask: radial-gradient(closest-side, rgb(0 0 0 / 0.3) 35%, #000 100%);
     mask: radial-gradient(closest-side, rgb(0 0 0 / 0.3) 35%, #000 100%);
