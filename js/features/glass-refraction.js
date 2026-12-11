@@ -19,8 +19,9 @@
       are each shifted by a slightly different amount (blue most),
       then added back together, so colour fringes show only where
       the edges bend.
-   3. Add the filter to the element's backdrop-filter, in front of
-      its existing blur.
+   3. Add the filter to the element's backdrop-filter, after its
+      existing blur: bending the already-frosted background keeps the
+      colour fringes crisp (bent first, the blur would wash them out).
    A ResizeObserver redraws the map whenever an element's size
    changes, including when it first becomes visible.
    ============================================================ */
@@ -28,7 +29,9 @@
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const MAP_RESOLUTION = 0.5;       // draw the map at half size; it's stretched to fit
 const MAX_EDGE_WIDTH = 36;        // how far in from the edge the bending reaches (px)
-const SPECTRUM_SPREAD = 0.06;     // how much more blue bends than green, and red less (share of the bend).
+const SPECTRUM_SPREAD = 0.4;      // how much more blue bends than green, and red less (share of the bend).
+                                  // Frosted panels need a bigger split than the clear nav lens (0.2, set
+                                  // in the template) to show at all; theirs still looks softer.
                                   // An element can set its own with data-glass-spectrum="0.3"; 0 turns it off.
 
 // Keeps one colour channel (and the alpha) of an image.
@@ -110,11 +113,11 @@ export function initGlassRefraction(selector) {
                 '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + bendStrength + '" xChannelSelector="R" yChannelSelector="G"/>';
         }
 
-        // Keep the element's own blur from the CSS and add the bend in front of it.
+        // Keep the element's own blur from the CSS and bend after it.
         element.style.backdropFilter = '';
         const existingFilter = getComputedStyle(element).backdropFilter;
         const blur = existingFilter && existingFilter !== 'none' ? existingFilter : 'blur(14px)';
-        element.style.backdropFilter = 'url(#' + filterId + ') ' + blur;
+        element.style.backdropFilter = blur + ' url(#' + filterId + ')';
     }
 
     const resizeObserver = new ResizeObserver(function (entries) {

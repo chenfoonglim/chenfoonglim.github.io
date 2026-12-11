@@ -13,7 +13,9 @@
                   selected item glows instead: its whole rim is softly lit
                   and a brighter patch drifts slowly along the top edge
                   (the "drifting light" below).
-     6. shadow    a soft shadow underneath, so the card floats
+     6. spectrum  a warm fringe on the top-left edge and a cool one on the
+                  bottom-right, light splitting like a prism (all browsers)
+     7. shadow    a soft shadow underneath, so the card floats
    In Chrome and Edge, js/features/glass-refraction.js also bends the
    background at the rounded edges, like light through thick glass.
    ============================================================ */
@@ -32,6 +34,7 @@
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
     box-shadow:
+        var(--glass-spectrum),
         inset 0 1px 0 rgb(255 255 255 / calc(var(--glass-rim) * 0.55)),   /* top edge catching the light */
         inset 0 -1px 0 rgb(255 255 255 / calc(var(--glass-rim) * 0.12)),  /* faint bottom edge */
         inset 0 0 0 0.5px var(--glass-hairline),                         /* rim */

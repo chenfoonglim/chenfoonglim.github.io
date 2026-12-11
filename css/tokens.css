@@ -60,6 +60,19 @@
     --glass-outline: rgb(0 0 0 / 0.35);   /* thin dark line just outside the edge */
     --glass-blur: blur(6px) saturate(160%);  /* light blur, so the edge bending shows */
 
+    /* Spectrum edge: thick glass splits light at its edges, red one way and
+       blue the other. A warm fringe along the top-left edge and a cool one
+       along the bottom-right. Pure CSS, so every browser shows it (Chrome and
+       Edge also bend the background itself, glass-refraction.js). */
+    /* Kept close to grey: a hint of colour, not copper and blue */
+    --spectrum-warm-rgb: 225 205 192;
+    --spectrum-cool-rgb: 190 205 228;
+    --glass-spectrum:
+        inset 1.5px 1.5px 0 -0.25px rgb(var(--spectrum-warm-rgb) / 0.24),
+        inset -1.5px -1.5px 0 -0.25px rgb(var(--spectrum-cool-rgb) / 0.28),
+        inset 4px 4px 6px -4px rgb(var(--spectrum-warm-rgb) / 0.1),
+        inset -4px -4px 6px -4px rgb(var(--spectrum-cool-rgb) / 0.12);
+
     /* The simple fill used by small glass pieces (tabs, outlined button, icon buttons) */
     --glass-fill: linear-gradient(180deg, rgb(var(--ink-rgb) / 0.05), rgb(var(--ink-rgb) / 0.018));
     --glass-edge: inset 0 0 0 0.5px rgb(var(--ink-rgb) / 0.1);
