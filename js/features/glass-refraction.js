@@ -65,10 +65,11 @@ export function initGlassRefraction(selector) {
         const cornerRadius = readCornerRadius(element, width, height);
         let edgeWidth = Math.min(cornerRadius * 0.9 + 6, Math.min(width, height) / 2.2, MAX_EDGE_WIDTH);
         let bendStrength = Math.min(60, Math.max(18, edgeWidth * 1.5));
-        // Small elements can ask for a thinner, gentler bend: data-glass-edge="9" (pixels).
+        // Small elements can ask for a thinner band (data-glass-edge, pixels) and
+        // a gentler bend (data-glass-bend, how far the background shifts, pixels).
         if (element.dataset.glassEdge) {
             edgeWidth = Math.min(edgeWidth, parseFloat(element.dataset.glassEdge));
-            bendStrength = edgeWidth * 1.2;
+            bendStrength = element.dataset.glassBend ? parseFloat(element.dataset.glassBend) : edgeWidth * 1.2;
         }
         const mapImage = drawDisplacementMap(width, height, cornerRadius, edgeWidth);
 

@@ -35,7 +35,7 @@
 
 .project-tab[aria-pressed="true"] {
     background: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.04));
-    color: var(--color-accent);
+    color: var(--color-text);     /* white, not blue: the glowing rim already marks it */
 }
 
 /* The selected tab's rim glows, with a brighter patch drifting slowly

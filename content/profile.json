@@ -24,7 +24,11 @@
     "messageButtonLabel": "Message Me",
     "cv": {
       "label": "Download CV",
-      "file": "content/CV-LimChenFoong.pdf"
+      "file": "content/CV-LimChenFoong.pdf",
+      "textFile": "content/CV-LimChenFoong.txt",
+      "copyLabel": "Copy CV as text (AI-friendly)",
+      "copiedLabel": "Copied to clipboard",
+      "copyFailedLabel": "Couldn't copy, opening the text instead"
     }
   },
 

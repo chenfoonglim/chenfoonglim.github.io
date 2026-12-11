@@ -14,6 +14,7 @@ import { initStripFade } from './features/strip-fade.js';
 import { initLightbox } from './features/lightbox.js';
 import { initProjectDialog } from './features/project-dialog.js';
 import { initContactForm } from './features/contact-form.js';
+import { initCopyCv } from './features/copy-cv.js';
 import { initImageProtection } from './features/image-protection.js';
 
 // Text the scripts need (project details, form messages), written into the page by build.py from content/*.json.
@@ -29,4 +30,5 @@ initStripFade();
 initLightbox();
 initProjectDialog(pageData.projects);
 initContactForm(pageData.contactForm);
+initCopyCv(pageData.cv);
 initImageProtection();

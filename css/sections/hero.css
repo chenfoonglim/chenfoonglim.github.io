@@ -134,21 +134,32 @@
     margin-top: 1.5rem;
 }
 
+/* Small glass circles (the .panel glass from panel.css), lit by the pointer */
 .social-link {
+    --light-size: 120px;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    border: 1px solid var(--color-text-faint);
     border-radius: 50%;
     color: var(--color-text-secondary);
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.social-link:hover {
-    border-color: var(--color-accent);
-    transform: scale(1.1);
+.social-link:hover,
+.social-link:focus-visible {
+    color: var(--color-text);
+    transform: scale(1.08);
+}
+
+/* Hovered: the rim glows, like the project cards */
+.social-link:hover::before,
+.social-link:focus-visible::before {
+    background:
+        radial-gradient(40px circle at var(--drift) 0%, var(--glow-patch), transparent 100%),
+        linear-gradient(var(--glow-rim), var(--glow-rim));
+    animation: drifting-light var(--glow-drift-time) ease-in-out infinite alternate;
 }
 
 /* Phones: the two buttons split the row evenly and shrink together on
@@ -166,6 +177,38 @@
     flex: 1 1 0;
     min-width: 0;
     padding-inline: 0.75rem;
+}
+
+/* A quieter text button under the two main ones: puts the CV on the
+   clipboard as plain text (js/features/copy-cv.js), handy for pasting into
+   an AI tool. Without JavaScript it opens the text file instead. */
+.hero-copy-cv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: fit-content;
+    margin: 1rem auto 0;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.hero-copy-cv:hover,
+.hero-copy-cv:focus-visible {
+    background-color: rgb(255 255 255 / 0.05);
+    color: var(--color-text);
+}
+
+.hero-copy-cv.is-copied {
+    color: var(--color-accent);
+}
+
+.hero-copy-cv-icon {
+    width: 1.05rem;
+    height: 1.05rem;
 }
 
 /* ── Tablet and desktop: text left, photo right ──
@@ -246,6 +289,10 @@
         flex: 0 0 auto;
         min-width: 12rem;
         padding-inline: 2.5rem;
+    }
+
+    .hero-copy-cv {
+        margin: 1rem 0 0 -0.6rem;     /* text lines up with the buttons' left edge */
     }
 }
 

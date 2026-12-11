@@ -11,6 +11,10 @@
    - Moving fast stretches it sideways and squashes it a little
      (like a drop of liquid); when it stops, the stretch wobbles
      back to round.
+   - The bar is the lens's box: it never pokes out. Pushed against
+     an end (dragging past the last icon, or overshooting on the
+     way there), it squashes flat against the edge and bulges a
+     little taller instead.
    - Pressing the bar lifts the lens slightly. Dragging (finger or
      mouse) moves it along; letting go snaps it to the nearest link
      and scrolls to that section. A plain tap or click works as a link.
@@ -30,6 +34,9 @@ const PRESS = { stiffness: 420, damping: 18 };      // lift when touched
 const STRETCH_PER_SPEED = 1 / 1600;      // how much a speed (px/second) stretches it
 const MAX_STRETCH = 0.45;                // at most 45% wider
 const PRESSED_SCALE = 1.12;
+const WALL_GAP = 2;                      // pixels kept between the lens and the bar's edge
+const DRAG_PAST_END = 16;                // most a drag can push past the end icons (it squashes); feels like a rubber band
+const BULGE = 0.6;                       // how much taller it gets when squashed against an edge
 const DRAG_THRESHOLD = 6;                // pixels a finger must move before it counts as a drag
 const LOCK_TIME = 1400;                  // ms to stay on a chosen icon while the page scrolls there
 
@@ -136,13 +143,30 @@ export function initNavLens() {
         }
 
         // Wider when stretched, a little flatter so it looks like the same amount of glass.
-        const scaleX = press * (1 + stretch);
-        const scaleY = press * (1 - stretch * 0.4);
+        let scaleX = press * (1 + stretch);
+        let scaleY = press * (1 - stretch * 0.4);
         const roundedWidth = Math.round(width);
         if (lens.style.width !== roundedWidth + 'px') {
             lens.style.width = roundedWidth + 'px';
         }
-        const left = x - roundedWidth / 2;
+
+        // Keep it inside the bar: cut off whatever would poke past an edge,
+        // so it flattens against the wall, and bulge taller to make up for it.
+        let lensLeft = x - roundedWidth * scaleX / 2;
+        let lensRight = x + roundedWidth * scaleX / 2;
+        const wallLeft = WALL_GAP;
+        const wallRight = nav.clientWidth - WALL_GAP;
+        lensLeft = Math.max(lensLeft, wallLeft);
+        lensRight = Math.min(lensRight, wallRight);
+        const squeezedScaleX = Math.max(lensRight - lensLeft, roundedWidth * 0.5) / roundedWidth;
+        const squeeze = 1 - squeezedScaleX / scaleX;           // 0 = free, higher = more squashed
+        scaleX = squeezedScaleX;
+        scaleY *= 1 + squeeze * BULGE;
+        const tallest = (nav.clientHeight - WALL_GAP * 2) / lens.offsetHeight;
+        scaleY = Math.min(scaleY, tallest);                    // and never taller than the bar
+        const centre = (lensLeft + lensRight) / 2;
+
+        const left = centre - roundedWidth / 2;
         lens.style.transform = 'translate3d(' + left.toFixed(2) + 'px, 0, 0) scale(' + scaleX.toFixed(4) + ', ' + scaleY.toFixed(4) + ')';
 
         const under = nearestLink(x);
@@ -157,6 +181,21 @@ export function initNavLens() {
         if (!settled || drag) {
             frameRequest = requestAnimationFrame(step);
         }
+    }
+
+    /* Past the end icons the lens follows less and less (never more than
+       DRAG_PAST_END), so pushing on feels like pressing into the wall. */
+    function pastEndsWithResistance(position, first, last) {
+        function give(distance) {
+            return DRAG_PAST_END * (1 - Math.exp(-distance / DRAG_PAST_END));
+        }
+        if (position < first) {
+            return first - give(first - position);
+        }
+        if (position > last) {
+            return last + give(position - last);
+        }
+        return position;
     }
 
     // ── Choosing an icon ──
@@ -209,7 +248,7 @@ export function initNavLens() {
             const box = nav.getBoundingClientRect();
             const first = centreOf(links[0]);
             const last = centreOf(links[links.length - 1]);
-            targetX = Math.max(first - 10, Math.min(last + 10, event.clientX - box.left));
+            targetX = pastEndsWithResistance(event.clientX - box.left, first, last);
             targetWidth = nearestLink(targetX).offsetWidth;     // takes the size of the word it's over
             wake();
         }
@@ -231,8 +270,9 @@ export function initNavLens() {
         }
         wake();
     }
-    nav.addEventListener('pointerup', endPress);
-    nav.addEventListener('pointercancel', endPress);
+    // Listen on the whole window: a finger or mouse can be let go outside the bar.
+    window.addEventListener('pointerup', endPress, true);
+    window.addEventListener('pointercancel', endPress, true);
 
     // Taps: move the lens straight away, before the page finishes scrolling.
     nav.addEventListener('click', function (event) {

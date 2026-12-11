@@ -16,6 +16,7 @@ content/
   projects.json       every project card and its pop-up (text, tags, images, links)
   tools.json          the one list of tools/skills, used for project tags and the skills list
   CV-LimChenFoong.pdf
+  CV-LimChenFoong.txt the same CV as plain text, for the "Copy CV as plain text" button
   icon.png
 templates/
   index.template.html the page layout, with {{placeholders}} for the content
@@ -49,6 +50,10 @@ scripts/
 ```bash
 python3 build.py
 ```
+
+**Update the CV:** replace `content/CV-LimChenFoong.pdf`, and update
+`content/CV-LimChenFoong.txt` to match (the hero's copy button copies the text
+file, so it is easy to paste into an AI tool or a form). Then build.
 
 **Add a project:**
 1. Put its images in `images/<project-id>/`.

@@ -132,7 +132,8 @@ def find_content_problems(profile, projects, tools_file):
                 problems.append(f'projects.json: "{name}" has a link without a "label" or "url".')
 
     # Files the profile points to.
-    for file_path in [profile["hero"]["photo"]["file"], profile["hero"]["cv"]["file"]]:
+    cv = profile["hero"]["cv"]
+    for file_path in [profile["hero"]["photo"]["file"], cv["file"], cv["textFile"]]:
         if not (REPO_ROOT / file_path).exists():
             problems.append(f"profile.json points to {file_path}, which does not exist.")
 
@@ -230,7 +231,7 @@ def build_social_links(profile):
     items = []
     for link in profile["socialLinks"]:
         items.append(
-            f'<li><a class="social-link" href="{link["url"]}" target="_blank" rel="noopener noreferrer" '
+            f'<li><a class="panel social-link" data-glass-edge="5" href="{link["url"]}" target="_blank" rel="noopener noreferrer" '
             f'aria-label="{escape(link["label"])}">{icon(link["icon"])}</a></li>'
         )
     return "\n".join(items)
@@ -263,6 +264,7 @@ def build_hero(profile):
         <a class="button button-primary" href="#contact">{escape(hero["messageButtonLabel"])}</a>
         <a class="button button-secondary" href="{hero["cv"]["file"]}" download>{escape(hero["cv"]["label"])}</a>
     </div>
+    <a class="hero-copy-cv" href="{hero["cv"]["textFile"]}" target="_blank" rel="noopener">{icon("copy", "icon hero-copy-cv-icon")}<span class="hero-copy-cv-label">{escape(hero["cv"]["copyLabel"])}</span></a>
 </div>"""
 
 
@@ -471,8 +473,16 @@ def build_page_data(profile, projects, tool_labels):
         }
 
     form = profile["contact"]["form"]
+    cv = profile["hero"]["cv"]
     data = {
         "projects": projects_for_dialog,
+        # The plain-text CV, so the copy button can put it on the clipboard instantly.
+        "cv": {
+            "text": (REPO_ROOT / cv["textFile"]).read_text(encoding="utf-8").strip() + "\n",
+            "copyLabel": cv["copyLabel"],
+            "copiedLabel": cv["copiedLabel"],
+            "copyFailedLabel": cv["copyFailedLabel"],
+        },
         "contactForm": {
             "endpoint": form["endpoint"],
             "submitLabel": form["submitLabel"],
