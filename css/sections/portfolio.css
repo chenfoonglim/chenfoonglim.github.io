@@ -95,6 +95,7 @@
 
 .project-strip > li {
     flex: 0 0 260px;
+    min-width: 0;                 /* a long tools row scrolls instead of widening the card */
 }
 
 /* The cards fade out at the strip's left and right edges on tablet and
@@ -141,8 +142,34 @@
     padding: 1.5rem;
 }
 
-.project-card-body .tag-list {
+/* The main tag (the project's type) sits alone above the title */
+.project-card-type {
+    align-self: flex-start;
     margin-bottom: 0.75rem;
+}
+
+/* The tools, in one row under the summary. If they don't fit, the row
+   scrolls sideways and fades out at the card's edges. It reaches the
+   card's edges (negative margins), with padding so the tags line up
+   with the text when it isn't scrolled. */
+.project-card-tools {
+    position: relative;
+    z-index: 2;                   /* above the card's click area, so it can scroll */
+    flex-wrap: nowrap;
+    margin: auto -1.5rem 1rem;    /* auto top: sits just above the year, lined up across cards */
+    padding: 0 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+}
+
+.project-card-tools::-webkit-scrollbar {
+    display: none;
+}
+
+.project-card-tools .tag {
+    flex-shrink: 0;
 }
 
 .project-card-title {
@@ -180,7 +207,6 @@
 }
 
 .project-card-year {
-    margin-top: auto;
     color: var(--color-text-faint);
     font-size: 0.82rem;
     font-weight: var(--font-weight-light);

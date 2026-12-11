@@ -327,13 +327,10 @@ def build_about(profile, tools_file):
 </div>"""
 
 
-def build_tag_list(project, tool_labels, limit=None):
-    """The project's type, then its tools (all of them, or the first `limit`)."""
-    tool_ids = project["tools"]
-    if limit is not None:
-        tool_ids = tool_ids[:limit]
-    tags = [f'<li class="tag tag-type">{escape(project["type"])}</li>']
-    for tool_id in tool_ids:
+def build_tool_tags(project, tool_labels):
+    """One tag per tool the project used."""
+    tags = []
+    for tool_id in project["tools"]:
         tags.append(f'<li class="tag">{escape(tool_labels[tool_id])}</li>')
     return "".join(tags)
 
@@ -344,11 +341,12 @@ def build_project_card(project, tool_labels):
     <article class="panel project-card">
         <img class="project-card-image" src="{thumbnail}" alt="" loading="lazy">
         <div class="project-card-body">
-            <ul class="tag-list" aria-label="Type and tools">{build_tag_list(project, tool_labels, limit=3)}</ul>
+            <p class="tag tag-type project-card-type">{escape(project["type"])}</p>
             <h3 class="project-card-title">
                 <button class="project-card-button" type="button" data-project-id="{project["id"]}">{escape(project["title"])}</button>
             </h3>
             <p class="project-card-summary">{escape(project["summary"])}</p>
+            <ul class="tag-list project-card-tools" aria-label="Tools">{build_tool_tags(project, tool_labels)}</ul>
             <p class="project-card-year">{escape(project["year"])}</p>
         </div>
     </article>
