@@ -10,7 +10,8 @@
      js/features/swarm.js listens for.
    - The tags are springy, like the nav lens: they swell a little
      under the mouse and lean toward it, lift when pressed, and
-     wobble (stretch and squash) when let go.
+     wobble (stretch and squash) when let go. Their neighbours on
+     the same line get nudged along, fading out down the row.
    - The pop-up blobs out of the tag: it grows from the tag's centre,
      wider first and then taller, overshooting a little, with its
      corners starting fully round. Closing shrinks it back into the tag.
@@ -33,6 +34,8 @@ const HOVER_SCALE = 1.06;
 const PRESSED_SCALE = 1.12;
 const WOBBLE_KICK = 1.8;                 // how hard letting go sets off the wobble
 const MAX_LEAN = 3;                      // pixels a tag leans toward the mouse
+const TAG_PUSH = { stiffness: 300, damping: 16 };    // how neighbours follow a push (the lag makes the ripple)
+const PUSH_PASSED_ON = 0.55;             // each tag along passes on about half the push
 
 // Pop-up
 const BLOB_WIDE = { stiffness: 230, damping: 18 };    // grows sideways first...
@@ -54,8 +57,8 @@ export function initSkills(skills, projects) {
     let openTag = null;
 
     if (!calm) {
-        for (const tag of card.querySelectorAll('.skill-tag')) {
-            makeSpringy(tag);
+        for (const row of card.querySelectorAll('.skill-tag-list')) {
+            makeSpringyRow(row);
         }
     }
 
@@ -293,24 +296,58 @@ function projectItem(projectId, project) {
     return item;
 }
 
-/* Springy tag: swells under the mouse and leans toward it, lifts when
-   pressed, and wobbles when let go. */
-function makeSpringy(tag) {
-    let scale = 1;
-    let scaleSpeed = 0;
-    let scaleTarget = 1;
-    let wobble = 0;
-    let wobbleSpeed = 0;
-    let lean = 0;
-    let leanSpeed = 0;
-    let leanTarget = 0;
-    let hovered = false;
+/* A row of springy tags. Each tag swells under the mouse and leans toward
+   it, lifts when pressed, and wobbles when let go; and as it grows or moves
+   it nudges the tags beside it, which nudge theirs, each a little less and
+   a moment later, so the motion ripples out along the row. Only tags on the
+   same line push each other (a list can wrap onto several lines on phones). */
+function makeSpringyRow(list) {
+    const items = Array.from(list.querySelectorAll('.skill-tag')).map(function (tag) {
+        return {
+            tag: tag,
+            width: 0,
+            scale: 1, scaleSpeed: 0, scaleTarget: 1,
+            wobble: 0, wobbleSpeed: 0,
+            lean: 0, leanSpeed: 0, leanTarget: 0,
+            pushRight: 0, pushRightSpeed: 0,      // nudged by the tags on its left
+            pushLeft: 0, pushLeftSpeed: 0,        // nudged by the tags on its right
+            hovered: false,
+        };
+    });
+    let lines = [];
     let running = false;
 
-    function draw() {
-        const width = scale * (1 + wobble);
-        const height = scale * (1 - wobble * 0.6);    // stretched wide = a little flatter
-        tag.style.transform = 'translateX(' + lean.toFixed(2) + 'px) scale(' + width.toFixed(4) + ', ' + height.toFixed(4) + ')';
+    /* How far a tag's right edge has moved past where it rests (its own
+       growth and lean, plus what pushed it from the left), and the same for
+       its left edge. This is what it passes on to its neighbours. */
+    function halfGrowth(item) {
+        return item.width * (item.scale * (1 + item.wobble) - 1) / 2;
+    }
+    function rightEdgeShift(item) {
+        return item.pushRight + item.lean + halfGrowth(item);
+    }
+    function leftEdgeShift(item) {
+        return item.pushLeft + item.lean - halfGrowth(item);
+    }
+
+    function measure() {
+        const byTop = new Map();
+        for (const item of items) {
+            item.width = item.tag.offsetWidth;
+            const top = item.tag.offsetTop;
+            if (!byTop.has(top)) {
+                byTop.set(top, []);
+            }
+            byTop.get(top).push(item);
+        }
+        lines = Array.from(byTop.values());
+    }
+
+    function draw(item) {
+        const width = item.scale * (1 + item.wobble);
+        const height = item.scale * (1 - item.wobble * 0.6);     // stretched wide = a little flatter
+        const shift = item.lean + item.pushRight + item.pushLeft;
+        item.tag.style.transform = 'translateX(' + shift.toFixed(2) + 'px) scale(' + width.toFixed(4) + ', ' + height.toFixed(4) + ')';
     }
 
     function wake() {
@@ -318,17 +355,39 @@ function makeSpringy(tag) {
             return;
         }
         running = true;
+        measure();
         animate(function (seconds) {
-            [scale, scaleSpeed] = spring(scale, scaleSpeed, scaleTarget, TAG_SCALE, seconds);
-            [wobble, wobbleSpeed] = spring(wobble, wobbleSpeed, 0, TAG_WOBBLE, seconds);
-            [lean, leanSpeed] = spring(lean, leanSpeed, leanTarget, TAG_LEAN, seconds);
-            draw();
-            const settled = isSettled(scale, scaleSpeed, scaleTarget) && isSettled(wobble, wobbleSpeed, 0) &&
-                Math.abs(lean - leanTarget) < 0.01 && Math.abs(leanSpeed) < 0.05;
+            for (const item of items) {
+                [item.scale, item.scaleSpeed] = spring(item.scale, item.scaleSpeed, item.scaleTarget, TAG_SCALE, seconds);
+                [item.wobble, item.wobbleSpeed] = spring(item.wobble, item.wobbleSpeed, 0, TAG_WOBBLE, seconds);
+                [item.lean, item.leanSpeed] = spring(item.lean, item.leanSpeed, item.leanTarget, TAG_LEAN, seconds);
+            }
+            for (const line of lines) {
+                for (let i = 0; i < line.length; i++) {
+                    const item = line[i];
+                    const fromLeft = i > 0 ? rightEdgeShift(line[i - 1]) * PUSH_PASSED_ON : 0;
+                    const fromRight = i < line.length - 1 ? leftEdgeShift(line[i + 1]) * PUSH_PASSED_ON : 0;
+                    [item.pushRight, item.pushRightSpeed] = spring(item.pushRight, item.pushRightSpeed, fromLeft, TAG_PUSH, seconds);
+                    [item.pushLeft, item.pushLeftSpeed] = spring(item.pushLeft, item.pushLeftSpeed, fromRight, TAG_PUSH, seconds);
+                }
+            }
+
+            let settled = true;
+            for (const item of items) {
+                draw(item);
+                if (!isSettled(item.scale, item.scaleSpeed, item.scaleTarget) || !isSettled(item.wobble, item.wobbleSpeed, 0) ||
+                    Math.abs(item.lean - item.leanTarget) > 0.01 || Math.abs(item.leanSpeed) > 0.05 ||
+                    Math.abs(item.pushRight) > 0.01 || Math.abs(item.pushRightSpeed) > 0.05 ||
+                    Math.abs(item.pushLeft) > 0.01 || Math.abs(item.pushLeftSpeed) > 0.05) {
+                    settled = false;
+                }
+            }
             if (settled) {
                 running = false;
-                if (scaleTarget === 1 && leanTarget === 0) {
-                    tag.style.transform = '';
+                for (const item of items) {
+                    if (item.scaleTarget === 1 && item.leanTarget === 0) {
+                        item.tag.style.transform = '';
+                    }
                 }
                 return false;
             }
@@ -336,57 +395,61 @@ function makeSpringy(tag) {
         });
     }
 
-    function letGo() {
-        if (scaleTarget !== PRESSED_SCALE) {
-            return;
-        }
-        scaleTarget = hovered ? HOVER_SCALE : 1;
-        wobbleSpeed += WOBBLE_KICK;
-        wake();
-    }
+    for (const item of items) {
+        const tag = item.tag;
 
-    tag.addEventListener('pointerenter', function (event) {
-        if (event.pointerType !== 'mouse') {
-            return;
-        }
-        hovered = true;
-        scaleTarget = HOVER_SCALE;
-        wake();
-    });
-
-    tag.addEventListener('pointermove', function (event) {
-        if (event.pointerType !== 'mouse') {
-            return;
-        }
-        const box = tag.getBoundingClientRect();
-        const fromCentre = (event.clientX - (box.left + box.width / 2)) / (box.width / 2);
-        leanTarget = Math.max(-1, Math.min(1, fromCentre)) * MAX_LEAN;
-        wake();
-    });
-
-    tag.addEventListener('pointerleave', function () {
-        hovered = false;
-        leanTarget = 0;
-        if (scaleTarget === PRESSED_SCALE) {
-            letGo();
-        } else {
-            scaleTarget = 1;
-        }
-        wake();
-    });
-
-    tag.addEventListener('pointerdown', function () {
-        scaleTarget = PRESSED_SCALE;
-        wake();
-    });
-    tag.addEventListener('pointerup', letGo);
-    tag.addEventListener('pointercancel', letGo);
-
-    // Keyboard (Enter or Space): just the wobble.
-    tag.addEventListener('click', function (event) {
-        if (event.detail === 0) {
-            wobbleSpeed += WOBBLE_KICK;
+        function letGo() {
+            if (item.scaleTarget !== PRESSED_SCALE) {
+                return;
+            }
+            item.scaleTarget = item.hovered ? HOVER_SCALE : 1;
+            item.wobbleSpeed += WOBBLE_KICK;
             wake();
         }
-    });
+
+        tag.addEventListener('pointerenter', function (event) {
+            if (event.pointerType !== 'mouse') {
+                return;
+            }
+            item.hovered = true;
+            item.scaleTarget = HOVER_SCALE;
+            wake();
+        });
+
+        tag.addEventListener('pointermove', function (event) {
+            if (event.pointerType !== 'mouse') {
+                return;
+            }
+            const box = tag.getBoundingClientRect();
+            const fromCentre = (event.clientX - (box.left + box.width / 2)) / (box.width / 2);
+            item.leanTarget = Math.max(-1, Math.min(1, fromCentre)) * MAX_LEAN;
+            wake();
+        });
+
+        tag.addEventListener('pointerleave', function () {
+            item.hovered = false;
+            item.leanTarget = 0;
+            if (item.scaleTarget === PRESSED_SCALE) {
+                letGo();
+            } else {
+                item.scaleTarget = 1;
+            }
+            wake();
+        });
+
+        tag.addEventListener('pointerdown', function () {
+            item.scaleTarget = PRESSED_SCALE;
+            wake();
+        });
+        tag.addEventListener('pointerup', letGo);
+        tag.addEventListener('pointercancel', letGo);
+
+        // Keyboard (Enter or Space): just the wobble.
+        tag.addEventListener('click', function (event) {
+            if (event.detail === 0) {
+                item.wobbleSpeed += WOBBLE_KICK;
+                wake();
+            }
+        });
+    }
 }

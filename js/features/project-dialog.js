@@ -25,15 +25,15 @@ export function initProjectDialog(projects) {
     closeOnBackdropClick(dialog);
 
     // One listener for every card: the card's title button carries the project id.
-    // The tools row sits above the card's click area (so it can scroll), so a
-    // click there opens the card too.
+    // A click anywhere on a card opens it (the photo and the tools row sit
+    // outside the title button's click area).
     document.addEventListener('click', function (event) {
         // Other parts of the page can open a project too: any element with
         // data-open-project and data-project-id (the skills pop-up uses this).
-        const toolsRow = event.target.closest('.project-card-tools');
-        const cardButton = toolsRow
-            ? toolsRow.closest('.project-card').querySelector('.project-card-button')
-            : event.target.closest('.project-card-button, [data-open-project]');
+        const card = event.target.closest('.project-card');
+        const cardButton = card
+            ? card.querySelector('.project-card-button')
+            : event.target.closest('[data-open-project]');
         if (cardButton) {
             showProject(cardButton.dataset.projectId);
         }
