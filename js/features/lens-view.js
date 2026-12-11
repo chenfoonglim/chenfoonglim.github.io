@@ -1,26 +1,37 @@
 /* ============================================================
-   lens-view.js: what you see through the nav lens. Works in every
-   browser (Chrome, Edge, Safari, Firefox).
+   lens-view.js: what you see through the nav lens.
 
-   Safari and Firefox can't bend what's behind an element (no SVG
-   filters in backdrop-filter), so instead of looking through the
-   glass at the real links, the lens carries its own copy of them:
+   Like Apple's tab bars, the lens carries its own copy of the nav,
+   drawn in the highlight colour (blue), and only shows it inside the
+   lens. So as the lens slides, whatever part of a word or icon is
+   under it turns blue and the rest stays white, right at the lens's
+   edge.
    1. A copy of the nav's link list sits inside the lens, lined up
-      exactly with the real one every frame (it undoes the lens's own
-      stretch and squash, so the copy doesn't distort with it).
+      with the real one every frame (it undoes the lens's own stretch
+      and squash, so the copy doesn't distort with it). The lens clips
+      it to its pill shape.
    2. The real links are cut away under the lens (clip-path with a
-      lens-shaped hole), so only the copy shows there.
-   3. The copy goes through an SVG filter on itself (plain `filter`,
-      which every browser supports): near the lens's rim it's bent
-      inward like light through thick glass, and red, green and blue
-      bend by slightly different amounts, so edges pick up a thin
-      rainbow fringe.
+      lens-shaped hole), so only the blue copy shows there.
+   3. The refraction and colour split (thin rainbow fringes that grow
+      toward the rim):
+      - Chrome and Edge: an SVG filter bends the copy inward near the
+        rim, red, green and blue by slightly different amounts.
+      - Safari and Firefox run SVG filters slowly (redrawn every frame
+        on the processor), which made the lens lag. There the copy is
+        slightly magnified around the lens's centre instead (like
+        looking through glass) and drawn three times, once each in the
+        red, green and blue parts of the accent colour, magnified by
+        slightly different amounts and added back together
+        (mix-blend-mode: screen). Where
+        they overlap it's plain blue; toward the rim they drift apart
+        into fringes. Only transforms change per frame, which is cheap.
 
    Used by nav-lens.js, which calls update() every frame the lens moves.
    Per-lens settings, on the .nav-lens element in the template:
      data-glass-edge      how far in from the rim the bend reaches (px)
      data-glass-bend      how far the copy shifts at the rim (px)
      data-glass-spectrum  how much more blue bends than red (0 = no split)
+     data-glass-zoom      Safari/Firefox: how much the copy is magnified (1 = not at all)
    ============================================================ */
 
 import { drawDisplacementMap } from './glass-map.js';
@@ -37,23 +48,39 @@ export function createLensView(nav, lens, links) {
     const edgeWidth = parseFloat(lens.dataset.glassEdge) || 15;
     const bendStrength = parseFloat(lens.dataset.glassBend) || edgeWidth * 1.2;
     const spread = lens.dataset.glassSpectrum !== undefined ? parseFloat(lens.dataset.glassSpectrum) : 0.12;
+    const canBend = Boolean(window.chrome);     // Chrome and Edge: real bend with an SVG filter
+    // Safari and Firefox: the copy is magnified instead of bent (the bend
+    // already does that job in Chrome, and both together smeared the icons).
+    const zoom = canBend ? 1 : (parseFloat(lens.dataset.glassZoom) || 1.07);
 
-    // The copy: same markup, but hidden from screen readers, keyboard and mouse.
+    // The copies: same markup, but hidden from screen readers, keyboard and mouse.
+    // Chrome: one, bent by the filter. Safari and Firefox: one per colour.
     const view = document.createElement('span');
     view.className = 'nav-lens-view';
-    const copy = list.cloneNode(true);
-    copy.classList.add('nav-lens-copy');
-    copy.setAttribute('aria-hidden', 'true');
-    copy.inert = true;
-    const copyLinks = Array.from(copy.querySelectorAll('.nav-link'));
-    for (const link of copyLinks) {
-        link.tabIndex = -1;
-        link.removeAttribute('href');
-    }
-    view.appendChild(copy);
+    const split = canBend ? 0 : spread * 0.25;    // how much more the blue copy is magnified than the red
+    const colours = (canBend || split === 0) ? [''] : ['red', 'green', 'blue'];
+    const layers = colours.map(function (colour, index) {
+        const copy = list.cloneNode(true);
+        copy.classList.add('nav-lens-copy');
+        if (colour) {
+            copy.classList.add('is-' + colour);
+            view.classList.add('is-split');
+        }
+        copy.setAttribute('aria-hidden', 'true');
+        copy.inert = true;
+        const copyLinks = Array.from(copy.querySelectorAll('.nav-link'));
+        for (const link of copyLinks) {
+            link.tabIndex = -1;
+            link.removeAttribute('href');
+        }
+        view.appendChild(copy);
+        const step = colours.length > 1 ? index - 1 : 0;      // red -1, green 0, blue +1
+        return { copy: copy, links: copyLinks, zoom: zoom * (1 + step * split) };
+    });
     lens.appendChild(view);
 
-    // The filter that bends the copy. Its map is redrawn when the lens changes size.
+    // Chrome and Edge: the filter that bends the copy. Its map is redrawn
+    // when the lens changes size.
     const filterHolder = document.createElementNS(SVG_NAMESPACE, 'svg');
     filterHolder.setAttribute('width', '0');
     filterHolder.setAttribute('height', '0');
@@ -67,15 +94,17 @@ export function createLensView(nav, lens, links) {
     filter.setAttribute('primitiveUnits', 'userSpaceOnUse');
     filter.setAttribute('color-interpolation-filters', 'sRGB');
     filterHolder.appendChild(filter);
-    document.body.appendChild(filterHolder);
-    view.style.filter = 'url(#' + FILTER_ID + ')';
+    if (canBend) {
+        document.body.appendChild(filterHolder);
+        view.style.filter = 'url(#' + FILTER_ID + ')';
+    }
 
     const maps = new Map();          // size -> map image, so resizing back and forth stays cheap
     let mapSize = '';
 
     function setFilterSize(width, height) {
         const size = width + 'x' + height;
-        if (size === mapSize) {
+        if (!canBend || size === mapSize) {
             return;
         }
         mapSize = size;
@@ -90,6 +119,27 @@ export function createLensView(nav, lens, links) {
 
     let lastClip = '';
 
+    // The list's position and size, read once and again only when the
+    // layout changes (reading them every frame forces extra layout work).
+    let listBox = null;
+    function measureList() {
+        listBox = {
+            left: list.offsetLeft,
+            top: list.offsetTop,
+            width: list.offsetWidth,
+            height: list.offsetHeight,
+        };
+        for (const layer of layers) {
+            layer.copy.style.width = listBox.width + 'px';
+            layer.copy.style.height = listBox.height + 'px';
+        }
+    }
+    const layoutWatcher = new ResizeObserver(function () {
+        listBox = null;
+    });
+    layoutWatcher.observe(list);
+    layoutWatcher.observe(nav);
+
     /* lensBox: the lens before its stretch (left, top, width, height in the
        bar's coordinates) plus its current scaleX and scaleY. */
     function update(lensBox) {
@@ -100,32 +150,41 @@ export function createLensView(nav, lens, links) {
         setFilterSize(Math.round(width), Math.round(height));
 
         // Keep the copy's links in the same state as the real ones (.is-under, .is-active).
-        for (let i = 0; i < links.length; i++) {
-            if (copyLinks[i] && copyLinks[i].className !== links[i].className) {
-                copyLinks[i].className = links[i].className;
+        for (const layer of layers) {
+            for (let i = 0; i < links.length; i++) {
+                if (layer.links[i] && layer.links[i].className !== links[i].className) {
+                    layer.links[i].className = links[i].className;
+                }
             }
+        }
+
+        if (!listBox) {
+            measureList();
         }
 
         // Line the copy up with the real list. The lens is scaled around its
         // centre, so undo that scale around the same point, then shift by the
-        // distance between the lens and the list.
-        const shiftX = list.offsetLeft - left;
-        const shiftY = list.offsetTop - top;
-        copy.style.width = list.offsetWidth + 'px';
-        copy.style.height = list.offsetHeight + 'px';
-        copy.style.transformOrigin = (width / 2) + 'px ' + (height / 2) + 'px';
-        copy.style.transform = 'scale(' + (1 / scaleX).toFixed(5) + ', ' + (1 / scaleY).toFixed(5) + ') ' +
-            'translate(' + shiftX.toFixed(2) + 'px, ' + shiftY.toFixed(2) + 'px)';
+        // distance between the lens and the list. The magnification goes in
+        // the same scale, so it's centred on the lens too.
+        const shiftX = listBox.left - left;
+        const shiftY = listBox.top - top;
+        const origin = (width / 2) + 'px ' + (height / 2) + 'px';
+        const shift = ' translate(' + shiftX.toFixed(2) + 'px, ' + shiftY.toFixed(2) + 'px)';
+        for (const layer of layers) {
+            layer.copy.style.transformOrigin = origin;
+            layer.copy.style.transform = 'scale(' + (layer.zoom / scaleX).toFixed(5) + ', ' +
+                (layer.zoom / scaleY).toFixed(5) + ')' + shift;
+        }
 
         // Cut a lens-shaped hole in the real list, so only the copy shows there.
-        const centreX = left + width / 2 - list.offsetLeft;
-        const centreY = top + height / 2 - list.offsetTop;
+        const centreX = left + width / 2 - listBox.left;
+        const centreY = top + height / 2 - listBox.top;
         const halfWidth = width * scaleX / 2;
         const halfHeight = height * scaleY / 2;
         const radius = Math.min(width, height) / 2;
         const radiusX = Math.min(radius * scaleX, halfWidth);
         const radiusY = Math.min(radius * scaleY, halfHeight);
-        const clip = 'path(evenodd, "' + outerBox(list) + ' ' +
+        const clip = 'path(evenodd, "' + outerBox(listBox) + ' ' +
             roundedBox(centreX - halfWidth, centreY - halfHeight, centreX + halfWidth, centreY + halfHeight, radiusX, radiusY) + '")';
         if (clip !== lastClip) {
             list.style.clipPath = clip;
@@ -136,10 +195,10 @@ export function createLensView(nav, lens, links) {
     return { update };
 }
 
-function outerBox(element) {
+function outerBox(box) {
     const margin = 60;
-    return 'M' + -margin + ' ' + -margin + 'H' + (element.offsetWidth + margin) +
-        'V' + (element.offsetHeight + margin) + 'H' + -margin + 'Z';
+    return 'M' + -margin + ' ' + -margin + 'H' + (box.width + margin) +
+        'V' + (box.height + margin) + 'H' + -margin + 'Z';
 }
 
 function roundedBox(left, top, right, bottom, radiusX, radiusY) {

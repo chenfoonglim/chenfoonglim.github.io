@@ -18,9 +18,11 @@
    - Pressing the bar lifts the lens slightly. Dragging (finger or
      mouse) moves it along; letting go snaps it to the nearest link
      and scrolls to that section. A plain tap or click works as a link.
-   - The link under the lens gets .is-under (blue).
-   - Looking through it, the links bend near its rim with a thin
-     rainbow fringe, in every browser (js/features/lens-view.js).
+   - Whatever is under the lens shows blue: it carries a blue copy of
+     the links and shows it only inside itself, so a word half under
+     it is half blue (js/features/lens-view.js). In Chrome and Edge the
+     copy also bends near the rim with a thin rainbow fringe. The link
+     nearest the lens gets .is-under.
 
    The motion is four springs; each frame they are stepped forward in
    time until everything has settled, then the animation sleeps.
