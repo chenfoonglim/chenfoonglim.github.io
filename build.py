@@ -290,10 +290,9 @@ def build_skill_rows(tools_file, projects):
         for tool in group["tools"]:
             count = len(used_in.get(tool["id"], []))
             if count:
-                projects_word = "project" if count == 1 else "projects"
                 tags.append(
                     f'<li><button class="skill-tag" type="button" data-skill="{tool["id"]}" '
-                    f'aria-expanded="false" title="Used in {count} {projects_word}">{escape(tool["label"])}'
+                    f'aria-expanded="false">{escape(tool["label"])}'
                     f'<span class="skill-tag-dot" aria-hidden="true"></span></button></li>'
                 )
             else:
