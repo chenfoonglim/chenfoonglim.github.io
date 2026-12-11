@@ -18,6 +18,11 @@
      empty space sends out a burst. Scrolling gives a little push too.
    - Fingers work the same way: a tap sends out a burst, dragging pulls
      particles along, and a quick swipe flings them a little further.
+   - Other features can send a ripple: a ring that spreads out from a
+     point and nudges the particles as it passes, like a drop in water
+     (the skills card does this when clicked, js/features/skills.js).
+     Send it with: window.dispatchEvent(new CustomEvent('swarm-ripple',
+     { detail: { x, y } })), in window (screen) pixels.
    - Fast particles light up in the accent colour; resting ones are
      faint grey. Each particle has its own size (mostly fine dust, a few
      larger ones); nearer particles are bigger and brighter. In the dot
@@ -69,6 +74,11 @@ const FLING_TIME = 350;              // milliseconds a lifted finger keeps sweep
 const CLICK_RADIUS = 260;
 const CLICK_PUSH = 4;
 const SCROLL_PUSH = 0.12;
+const RIPPLE_SPEED = 0.7;            // how fast a ripple's ring spreads (pixels per millisecond)
+const RIPPLE_WIDTH = 60;             // thickness of the ring (pixels)
+const RIPPLE_PUSH = 0.95;            // how hard the ring nudges particles outward
+const RIPPLE_LIFE = 1800;            // milliseconds until a ripple has faded out
+const MAX_RIPPLES = 4;
 const MAX_SCROLL_IMPULSE = 80;       // a big scroll counts as no more than this (pixels)
 const MAX_SPEED = 4.5;               // speed limit for reactions (pixels per frame)
 const TRAVEL_SPEED = 0.012;          // particles far from home may go a little faster: this much per pixel away
@@ -150,6 +160,7 @@ export function initSwarm() {
         isActive: false
     };
     const bursts = [];                  // clicks waiting to be applied: [{ x, y }]
+    const ripples = [];                 // spreading rings: [{ x, y, startTime }]
     let scrollImpulse = 0;
     let lastScrollY = window.scrollY;
     let sectionTops = [];
@@ -478,6 +489,18 @@ export function initSwarm() {
 
         const burst = bursts.shift();
 
+        // Ripples: each ring's radius and strength this frame; old ones are dropped.
+        for (let r = ripples.length - 1; r >= 0; r--) {
+            const age = time - ripples[r].startTime;
+            if (age > RIPPLE_LIFE) {
+                ripples.splice(r, 1);
+            } else {
+                const fade = 1 - age / RIPPLE_LIFE;
+                ripples[r].radius = age * RIPPLE_SPEED;
+                ripples[r].strength = fade * fade * RIPPLE_PUSH;
+            }
+        }
+
         for (let i = 0; i < count; i++) {
             currentSize[i] = findHome(i, blend);
 
@@ -522,6 +545,21 @@ export function initSwarm() {
                     pushX += (dx / distance) * strength * CLICK_PUSH;
                     pushY += (dy / distance) * strength * CLICK_PUSH;
                     pushZ += (Math.random() - 0.5) * strength * CLICK_PUSH;
+                }
+            }
+
+            // Ripples: particles inside a ring get a soft outward nudge.
+            for (let r = 0; r < ripples.length; r++) {
+                const ripple = ripples[r];
+                const dx = screenX[i] - ripple.x;
+                const dy = screenY[i] - ripple.y;
+                const distance = Math.sqrt(dx * dx + dy * dy) || 1;
+                const fromRing = Math.abs(distance - ripple.radius);
+                if (fromRing < RIPPLE_WIDTH) {
+                    const strength = Math.cos((fromRing / RIPPLE_WIDTH) * Math.PI / 2) * ripple.strength;
+                    pushX += (dx / distance) * strength;
+                    pushY += (dy / distance) * strength;
+                    pushZ -= strength * 0.5;            // and a little toward the viewer, so the ring shows
                 }
             }
 
@@ -657,6 +695,16 @@ export function initSwarm() {
 
     document.documentElement.addEventListener('pointerleave', function () {
         pointer.isActive = false;
+    });
+
+    window.addEventListener('swarm-ripple', function (event) {
+        if (reduceMotion || !event.detail) {
+            return;
+        }
+        if (ripples.length >= MAX_RIPPLES) {
+            ripples.shift();
+        }
+        ripples.push({ x: event.detail.x, y: event.detail.y, startTime: time, radius: 0, strength: 0 });
     });
 
     window.addEventListener('pointerdown', function (event) {

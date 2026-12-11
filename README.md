@@ -71,7 +71,8 @@ python3 build.py
 ```
 
 **Add a new tool or skill:** add it to a group in `content/tools.json`. It then
-shows up in the About skills list and can be used as a project tag.
+shows up in the About skills list and can be used as a project tag. Skills used
+in a project get a dot and list those projects when clicked.
 
 **Change colours or fonts:** edit `css/tokens.css`.
 

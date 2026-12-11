@@ -268,12 +268,36 @@ def build_hero(profile):
 </div>"""
 
 
-def build_skill_rows(tools_file):
+def projects_by_tool(projects):
+    """For each tool id, the ids of the projects that used it (in page order)."""
+    used_in = {}
+    for project in projects:
+        for tool_id in project["tools"]:
+            used_in.setdefault(tool_id, []).append(project["id"])
+    return used_in
+
+
+def build_skill_rows(tools_file, projects):
+    """The skills as tags, one row per group.
+
+    A tool used in a project is a button with a dot: clicking it lists
+    those projects (js/features/skills.js). The others are plain tags.
+    """
+    used_in = projects_by_tool(projects)
     rows = []
     for group in tools_file["groups"]:
         tags = []
         for tool in group["tools"]:
-            tags.append(f'<li class="skill-tag">{escape(tool["label"])}</li>')
+            count = len(used_in.get(tool["id"], []))
+            if count:
+                projects_word = "project" if count == 1 else "projects"
+                tags.append(
+                    f'<li><button class="skill-tag" type="button" data-skill="{tool["id"]}" '
+                    f'aria-expanded="false" title="Used in {count} {projects_word}">{escape(tool["label"])}'
+                    f'<span class="skill-tag-dot" aria-hidden="true"></span></button></li>'
+                )
+            else:
+                tags.append(f'<li class="skill-tag">{escape(tool["label"])}</li>')
         rows.append(f"""<div class="skill-row">
     <dt class="skill-row-label">{escape(group["label"])}</dt>
     <dd><ul class="skill-tag-list">{"".join(tags)}</ul></dd>
@@ -281,7 +305,7 @@ def build_skill_rows(tools_file):
     return "\n".join(rows)
 
 
-def build_about(profile, tools_file):
+def build_about(profile, tools_file, projects):
     about = profile["about"]
     education = about["education"]
 
@@ -320,8 +344,9 @@ def build_about(profile, tools_file):
 
     <article class="panel about-card about-skills">
         <h3 class="about-card-title">{escape(about["skillsTitle"])}</h3>
+        <p class="skills-hint">{escape(about["skillsHint"])}</p>
         <dl class="skill-rows">
-{indent(build_skill_rows(tools_file), 12)}
+{indent(build_skill_rows(tools_file, projects), 12)}
         </dl>
     </article>
 </div>"""
@@ -474,6 +499,11 @@ def build_page_data(profile, projects, tool_labels):
     cv = profile["hero"]["cv"]
     data = {
         "projects": projects_for_dialog,
+        # Skills tags: which projects used each tool, and the pop-up's heading.
+        "skills": {
+            "usedIn": projects_by_tool(projects),
+            "usedInLabel": profile["about"]["skillsUsedInLabel"],
+        },
         # The plain-text CV, so the copy button can put it on the clipboard instantly.
         "cv": {
             "text": (REPO_ROOT / cv["textFile"]).read_text(encoding="utf-8").strip() + "\n",
@@ -552,7 +582,7 @@ def main():
     blocks = {
         "nav": build_nav(profile),
         "hero": build_hero(profile),
-        "about": build_about(profile, tools_file),
+        "about": build_about(profile, tools_file, projects),
         "portfolio": build_portfolio(profile, projects, tool_labels),
         "contact": build_contact(profile),
         "pageData": build_page_data(profile, projects, tool_labels),

@@ -79,7 +79,9 @@
         }
       ]
     },
-    "skillsTitle": "Skills & tools"
+    "skillsTitle": "Skills & tools",
+    "skillsHint": "The ones with a dot open the projects I used them in.",
+    "skillsUsedInLabel": "Used in"
   },
 
   "portfolio": {
