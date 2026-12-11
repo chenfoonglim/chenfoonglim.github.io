@@ -51,6 +51,27 @@ dialog {
     animation: dialog-appear 0.25s ease;
 }
 
+/* Opened from a card, the dialog grows out of the card instead
+   (js/features/card-morph.js), and the dimmed background fades in and out. */
+.project-dialog.is-morphing .project-dialog-card {
+    animation: none;
+}
+
+.project-dialog[open]::backdrop {
+    animation: backdrop-appear 0.35s ease;
+}
+
+.project-dialog.is-closing::backdrop {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+@keyframes backdrop-appear {
+    from {
+        opacity: 0;
+    }
+}
+
 .project-dialog-close {
     position: absolute;
     top: 1.25rem;

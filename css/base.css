@@ -89,6 +89,16 @@ body.has-open-dialog {
     color: var(--color-text);
 }
 
+/* No blue focus ring on the round icon buttons (the dialog's close button
+   gets focus as soon as the dialog opens, so the ring showed every time).
+   Keyboard focus lights the button up like hover instead, with a brighter rim. */
+.icon-button:focus-visible {
+    outline: none;
+    border-color: rgb(var(--ink-rgb) / 0.32);
+    background: rgb(var(--ink-rgb) / 0.14);
+    color: var(--color-text);
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
