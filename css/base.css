@@ -46,9 +46,12 @@ textarea,
 img {
     display: block;
     max-width: 100%;
-    /* Images can't be dragged out or selected (see also js/features/image-protection.js) */
+    /* Images can't be dragged out, selected, or long-pressed on a phone for
+       the "Save image" menu (see also js/features/image-protection.js) */
     -webkit-user-drag: none;
+    -webkit-user-select: none;
     user-select: none;
+    -webkit-touch-callout: none;
 }
 
 a {

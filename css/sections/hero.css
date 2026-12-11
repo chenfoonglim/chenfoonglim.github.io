@@ -57,10 +57,14 @@
 
 /* The disc is a glass card (.panel, css/components/panel.css) in a circle:
    one flat tint, the same blur, edges and shadow as the cards, and the
-   same rim that lights up nearest the mouse. The mouse also casts a faint
-   glow across the face of the disc (::after). */
+   same rim that lights up nearest the mouse. The light behaves like light
+   on a glass disc rather than a lamp: only the stretch of rim nearest the
+   mouse catches it (a small --light-size, so the whole ring doesn't glow
+   when the mouse is in the middle), a faint glint shows on the opposite
+   edge where the light comes out the other side, and the face gets a soft
+   diagonal reflection that slides with the mouse (::after). */
 .hero-photo-circle {
-    --light-size: 480px;      /* a wider light than the cards' */
+    --light-size: 200px;
 
     position: absolute;
     bottom: 0;
@@ -71,16 +75,60 @@
     background: rgb(var(--glass-tint-rgb) / var(--glass-tint-top));
 }
 
+/* The glint on the far edge: a second, fainter rim light, mirrored
+   through the middle of the disc. Added on top of the panel's rim light. */
+.hero-photo-circle::before {
+    background:
+        radial-gradient(
+            calc(var(--light-size) * 0.6) circle at calc(100% - var(--light-x, 18%)) calc(100% - var(--light-y, 0%)),
+            rgb(255 255 255 / calc(var(--glass-rim) * 0.45)),
+            transparent 100%
+        ),
+        radial-gradient(
+            calc(var(--light-size) * 0.45) circle at calc(var(--light-x, 18%) - 14px) calc(var(--light-y, 0%) - 14px),
+            var(--spectrum-light-warm),
+            transparent 100%
+        ),
+        radial-gradient(
+            calc(var(--light-size) * 0.45) circle at calc(var(--light-x, 18%) + 14px) calc(var(--light-y, 0%) + 14px),
+            var(--spectrum-light-cool),
+            transparent 100%
+        ),
+        radial-gradient(
+            var(--light-size) circle at var(--light-x, 18%) var(--light-y, 0%),
+            rgb(255 255 255 / var(--glass-rim)),
+            rgb(255 255 255 / calc(var(--glass-rim) * 0.12)) 60%,
+            transparent 100%
+        );
+}
+
+/* The reflection on the face: two soft diagonal bands (the front and back
+   of the glass) that pass through the mouse. A band at 125deg sits at
+   0.819 x + 0.574 y along its gradient, whatever the disc's size. Like real
+   glass it reflects more towards the edge than straight on, so the middle
+   of the disc is masked down. */
 .hero-photo-circle::after {
+    --sheen-at: calc(var(--light-x, 18%) * 0.819 + var(--light-y, 0%) * 0.574);
+
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(
-        var(--light-size) circle at var(--light-x, 18%) var(--light-y, 0%),
-        rgb(255 255 255 / 0.08),
-        transparent 70%
-    );
+    background:
+        linear-gradient(
+            125deg,
+            transparent calc(var(--sheen-at) - 90px),
+            rgb(255 255 255 / 0.045) var(--sheen-at),
+            transparent calc(var(--sheen-at) + 90px)
+        ),
+        linear-gradient(
+            125deg,
+            transparent calc(var(--sheen-at) + 30px),
+            rgb(255 255 255 / 0.03) calc(var(--sheen-at) + 55px),
+            transparent calc(var(--sheen-at) + 80px)
+        );
+    -webkit-mask: radial-gradient(closest-side, rgb(0 0 0 / 0.3) 35%, #000 100%);
+    mask: radial-gradient(closest-side, rgb(0 0 0 / 0.3) 35%, #000 100%);
     pointer-events: none;
 }
 
