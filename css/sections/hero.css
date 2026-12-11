@@ -56,13 +56,21 @@
 }
 
 /* The disc is a glass card (.panel, css/components/panel.css) in a circle:
-   one flat tint, the same blur, edges and shadow as the cards, and the
-   same rim that lights up nearest the mouse. The light behaves like light
-   on a glass disc rather than a lamp: the rim nearest the mouse catches it,
-   a faint glint shows on the opposite edge, and the face gets a very soft,
-   wide diagonal reflection that slides with the mouse (::after). */
+   one flat tint, the same blur, edges and shadow as the cards. Its light
+   is its own: js/features/disc-light.js treats the mouse as a lamp on a
+   curved glass disc and springs three variables after it (--disc-angle:
+   which way the light comes from, --disc-spot: how far out the reflection
+   sits, --disc-light: how strong). Drawn in two layers:
+     ::before  the rim catching the light: brightest facing the lamp,
+               fading round both sides, with a faint warm/cool split and a
+               small glint on the far side where light comes out
+     ::after   what the glass reflects, turned to face the lamp: a soft
+               streak curved along the surface, a glow just inside the lit
+               edge (the thickness of the glass) and a faint one opposite */
 .hero-photo-circle {
-    --light-size: 300px;
+    --disc-angle: -40deg;
+    --disc-spot: 0.62;
+    --disc-light: 0.55;
 
     position: absolute;
     bottom: 0;
@@ -73,70 +81,87 @@
     background: rgb(var(--glass-tint-rgb) / var(--glass-tint-top));
 }
 
-/* The disc's rim light. The panel's rim light (panel.css) cuts its ring out
-   with a rectangle, which doesn't fit a circle: depending on the browser the
-   light either vanished or spilled across the whole face as a bright patch.
-   Here the ring is cut with a circle instead (one radial mask, same in every
-   browser), and the light is spread wide and kept soft: the rim nearest the
-   mouse brightens gently, with a faint warm/cool split, and a fainter glint
-   shows on the opposite edge where the light comes out the other side. */
+/* The ring is cut with one round mask (the panel's rectangle cut-out
+   doesn't fit a circle and let the light spill over the face). */
 .hero-photo-circle::before {
     padding: 0;
     background:
-        radial-gradient(
-            calc(var(--light-size) * 0.8) circle at calc(100% - var(--light-x, 18%)) calc(100% - var(--light-y, 0%)),
-            rgb(255 255 255 / calc(var(--glass-rim) * 0.35)),
-            transparent 100%
+        conic-gradient(
+            from calc(var(--disc-angle) - 14deg),
+            rgb(255 200 165 / calc(0.32 * var(--disc-light))) 0deg,
+            transparent 50deg,
+            transparent 310deg,
+            rgb(255 200 165 / calc(0.32 * var(--disc-light))) 360deg
         ),
-        radial-gradient(
-            calc(var(--light-size) * 0.7) circle at calc(var(--light-x, 18%) - 20px) calc(var(--light-y, 0%) - 20px),
-            rgb(255 196 160 / 0.22),
-            transparent 100%
+        conic-gradient(
+            from calc(var(--disc-angle) + 14deg),
+            rgb(155 192 255 / calc(0.32 * var(--disc-light))) 0deg,
+            transparent 50deg,
+            transparent 310deg,
+            rgb(155 192 255 / calc(0.32 * var(--disc-light))) 360deg
         ),
-        radial-gradient(
-            calc(var(--light-size) * 0.7) circle at calc(var(--light-x, 18%) + 20px) calc(var(--light-y, 0%) + 20px),
-            rgb(150 190 255 / 0.24),
-            transparent 100%
-        ),
-        radial-gradient(
-            var(--light-size) circle at var(--light-x, 18%) var(--light-y, 0%),
-            rgb(255 255 255 / calc(var(--glass-rim) * 0.75)),
-            rgb(255 255 255 / calc(var(--glass-rim) * 0.15)) 55%,
-            transparent 100%
+        conic-gradient(
+            from var(--disc-angle),
+            rgb(255 255 255 / calc(0.75 * var(--disc-light))) 0deg,
+            rgb(255 255 255 / calc(0.22 * var(--disc-light))) 45deg,
+            rgb(255 255 255 / 0.04) 100deg,
+            rgb(255 255 255 / 0.04) 155deg,
+            rgb(255 255 255 / calc(0.3 * var(--disc-light))) 180deg,
+            rgb(255 255 255 / 0.04) 205deg,
+            rgb(255 255 255 / 0.04) 260deg,
+            rgb(255 255 255 / calc(0.22 * var(--disc-light))) 315deg,
+            rgb(255 255 255 / calc(0.75 * var(--disc-light))) 360deg
         );
-    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 0.5px));
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 1.75px), #000 calc(100% - 0.5px));
     -webkit-mask-composite: source-over;
-    mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 0.5px));
+    mask: radial-gradient(closest-side, transparent calc(100% - 1.75px), #000 calc(100% - 0.5px));
     mask-composite: add;
 }
 
-/* The reflection on the face: two soft diagonal bands (the front and back
-   of the glass) that pass through the mouse. A band at 125deg sits at
-   0.819 x + 0.574 y along its gradient, whatever the disc's size. Like real
-   glass it reflects more towards the edge than straight on, so the middle
-   of the disc is masked down. */
+/* A soft glow just inside the rim on the side facing the lamp, as if the
+   light gathers in the curved edge of the glass (a span inside the disc,
+   every browser). No lines or colour bands, it just fades in towards the
+   edge. Chrome and Edge also bend the background at the edge
+   (glass-refraction.js, set a little stronger on the disc in build.py). */
+.hero-photo-bevel {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        from var(--disc-angle),
+        rgb(255 255 255 / calc(0.12 * var(--disc-light))) 0deg,
+        rgb(255 255 255 / calc(0.05 * var(--disc-light))) 35deg,
+        transparent 75deg,
+        transparent 285deg,
+        rgb(255 255 255 / calc(0.05 * var(--disc-light))) 325deg,
+        rgb(255 255 255 / calc(0.12 * var(--disc-light))) 360deg
+    );
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 16px), rgb(0 0 0 / 0.08) calc(100% - 11px), rgb(0 0 0 / 0.35) calc(100% - 6px), rgb(0 0 0 / 0.75) calc(100% - 2.5px), #000 calc(100% - 1px), transparent 100%);
+    mask: radial-gradient(closest-side, transparent calc(100% - 16px), rgb(0 0 0 / 0.08) calc(100% - 11px), rgb(0 0 0 / 0.35) calc(100% - 6px), rgb(0 0 0 / 0.75) calc(100% - 2.5px), #000 calc(100% - 1px), transparent 100%);
+    pointer-events: none;
+}
+
+/* Turned so its top faces the lamp: in here "up" is towards the light. */
 .hero-photo-circle::after {
-    --sheen-at: calc(var(--light-x, 18%) * 0.819 + var(--light-y, 0%) * 0.574);
+    --spot-y: calc(50% - var(--disc-spot) * 40%);
 
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     background:
-        linear-gradient(
-            125deg,
-            transparent calc(var(--sheen-at) - 160px),
-            rgb(255 255 255 / 0.03) var(--sheen-at),
-            transparent calc(var(--sheen-at) + 160px)
-        ),
-        linear-gradient(
-            125deg,
-            transparent calc(var(--sheen-at) + 20px),
-            rgb(255 255 255 / 0.018) calc(var(--sheen-at) + 80px),
-            transparent calc(var(--sheen-at) + 140px)
-        );
-    -webkit-mask: radial-gradient(closest-side, rgb(0 0 0 / 0.3) 35%, #000 100%);
-    mask: radial-gradient(closest-side, rgb(0 0 0 / 0.3) 35%, #000 100%);
+        /* the reflection: a soft streak, wider than tall, so it seems to
+           curve along the surface, inside a fainter halo. Every glow here
+           fades on a bell curve (many stops) rather than a straight line,
+           which left a visible oval outline. */
+        radial-gradient(ellipse 42% 14% at 50% var(--spot-y), rgb(255 255 255 / calc(0.1500 * var(--disc-light))) 0%, rgb(255 255 255 / calc(0.1356 * var(--disc-light))) 15%, rgb(255 255 255 / calc(0.1000 * var(--disc-light))) 30%, rgb(255 255 255 / calc(0.0603 * var(--disc-light))) 45%, rgb(255 255 255 / calc(0.0297 * var(--disc-light))) 60%, rgb(255 255 255 / calc(0.0119 * var(--disc-light))) 75%, rgb(255 255 255 / calc(0.0039 * var(--disc-light))) 90%, transparent 100%),
+        radial-gradient(ellipse 70% 32% at 50% var(--spot-y), rgb(255 255 255 / calc(0.0600 * var(--disc-light))) 0%, rgb(255 255 255 / calc(0.0542 * var(--disc-light))) 15%, rgb(255 255 255 / calc(0.0400 * var(--disc-light))) 30%, rgb(255 255 255 / calc(0.0241 * var(--disc-light))) 45%, rgb(255 255 255 / calc(0.0119 * var(--disc-light))) 60%, rgb(255 255 255 / calc(0.0048 * var(--disc-light))) 75%, rgb(255 255 255 / calc(0.0016 * var(--disc-light))) 90%, transparent 100%),
+        /* light inside the lit edge, split warm (outer) and cool (inner) */
+        radial-gradient(ellipse 80% 20% at 50% 0%, rgb(255 210 180 / calc(0.0700 * var(--disc-light))) 0%, rgb(255 210 180 / calc(0.0633 * var(--disc-light))) 15%, rgb(255 210 180 / calc(0.0467 * var(--disc-light))) 30%, rgb(255 210 180 / calc(0.0281 * var(--disc-light))) 45%, rgb(255 210 180 / calc(0.0139 * var(--disc-light))) 60%, rgb(255 210 180 / calc(0.0056 * var(--disc-light))) 75%, rgb(255 210 180 / calc(0.0018 * var(--disc-light))) 90%, transparent 100%),
+        radial-gradient(ellipse 80% 22% at 50% 5%, rgb(170 200 255 / calc(0.0600 * var(--disc-light))) 0%, rgb(170 200 255 / calc(0.0542 * var(--disc-light))) 15%, rgb(170 200 255 / calc(0.0400 * var(--disc-light))) 30%, rgb(170 200 255 / calc(0.0241 * var(--disc-light))) 45%, rgb(170 200 255 / calc(0.0119 * var(--disc-light))) 60%, rgb(170 200 255 / calc(0.0048 * var(--disc-light))) 75%, rgb(170 200 255 / calc(0.0016 * var(--disc-light))) 90%, transparent 100%),
+        /* and a little on the far side, where the light comes out */
+        radial-gradient(ellipse 45% 12% at 50% 100%, rgb(255 255 255 / calc(0.0500 * var(--disc-light))) 0%, rgb(255 255 255 / calc(0.0452 * var(--disc-light))) 15%, rgb(255 255 255 / calc(0.0333 * var(--disc-light))) 30%, rgb(255 255 255 / calc(0.0201 * var(--disc-light))) 45%, rgb(255 255 255 / calc(0.0099 * var(--disc-light))) 60%, rgb(255 255 255 / calc(0.0040 * var(--disc-light))) 75%, rgb(255 255 255 / calc(0.0013 * var(--disc-light))) 90%, transparent 100%);
+    transform: rotate(var(--disc-angle));
     pointer-events: none;
 }
 

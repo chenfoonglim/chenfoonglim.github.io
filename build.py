@@ -250,7 +250,7 @@ def build_hero(profile):
 </div>
 
 <div class="hero-photo">
-    <span class="panel hero-photo-circle" aria-hidden="true"></span>
+    <span class="panel hero-photo-circle" aria-hidden="true" data-glass-edge="36" data-glass-bend="65" data-glass-spectrum="0.4"><span class="hero-photo-bevel"></span></span>
     <img class="hero-photo-image" src="{photo_src}" alt="{escape(hero["photo"]["alt"])}" width="800" height="1280" fetchpriority="high">
 </div>
 
