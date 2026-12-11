@@ -55,32 +55,8 @@
     color: var(--color-accent);
 }
 
-/* Safari and Firefox: the copy drawn three times, once per colour part of
-   the accent, added back together (lens-view.js). */
-.nav-lens-view.is-split {
-    isolation: isolate;
-}
-
-.nav-lens-copy.is-red,
-.nav-lens-copy.is-green,
-.nav-lens-copy.is-blue {
-    mix-blend-mode: screen;
-}
-
-.nav-lens-copy.is-red .nav-link {
-    color: rgb(143 0 0);              /* the red part of --color-accent (#8fb3e8) */
-}
-
-.nav-lens-copy.is-green .nav-link {
-    color: rgb(0 179 0);
-}
-
-.nav-lens-copy.is-blue .nav-link {
-    color: rgb(0 0 232);
-}
-
 /* The liquid glass lens. JavaScript sets its size, position and stretch
-   every frame while it moves. It holds a bent copy of the links
+   every frame while it moves. A bent copy of the links sits over it
    (.nav-lens-view, js/features/lens-view.js), so the bend and the colour
    fringe at its rim work in every browser. No backdrop-filter: Safari drew
    that as a dark, solid pill. */
@@ -107,9 +83,24 @@
     opacity: 1;
 }
 
-/* The bent copy of the links inside the lens (lens-view.js lines it up
-   and sets its filter). Clipped to the lens's pill shape. */
+/* The bent copy of the links, laid over the lens (lens-view.js places it,
+   with left/top rather than transforms, which Safari wouldn't redraw
+   through the filter). The filter goes on .nav-lens-view and the clipping
+   on the box inside it, so nothing sticks out of the filtered box:
+   Safari and Firefox measure the filter's area from everything it draws. */
 .nav-lens-view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.site-nav:not(.has-lens) .nav-lens-view {
+    display: none;
+}
+
+.nav-lens-clip {
     position: absolute;
     inset: 0;
     overflow: hidden;

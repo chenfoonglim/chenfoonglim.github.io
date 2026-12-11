@@ -18,6 +18,7 @@ import { initContactForm } from './features/contact-form.js';
 import { initCopyCv } from './features/copy-cv.js';
 import { initSkills } from './features/skills.js';
 import { initImageProtection } from './features/image-protection.js';
+import { initPressSprings } from './features/press-springs.js';
 
 // Text the scripts need (project details, form messages), written into the page by build.py from content/*.json.
 const pageData = readPageData();
@@ -36,3 +37,4 @@ initContactForm(pageData.contactForm);
 initCopyCv(pageData.cv);
 initSkills(pageData.skills, pageData.projects);
 initImageProtection();
+initPressSprings();

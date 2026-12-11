@@ -29,7 +29,7 @@
    changes, including when it first becomes visible.
    ============================================================ */
 
-import { drawDisplacementMap } from './glass-map.js';
+import { drawDisplacementMap } from './displacement-map.js';
 
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const MAX_EDGE_WIDTH = 36;        // how far in from the edge the bending reaches (px)

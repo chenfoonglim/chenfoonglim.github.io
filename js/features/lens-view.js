@@ -1,40 +1,46 @@
 /* ============================================================
-   lens-view.js: what you see through the nav lens.
+   lens-view.js: what you see through the nav lens. Works in every
+   browser (Chrome, Edge, Safari, Firefox).
 
    Like Apple's tab bars, the lens carries its own copy of the nav,
-   drawn in the highlight colour (blue), and only shows it inside the
-   lens. So as the lens slides, whatever part of a word or icon is
-   under it turns blue and the rest stays white, right at the lens's
-   edge.
-   1. A copy of the nav's link list sits inside the lens, lined up
-      with the real one every frame (it undoes the lens's own stretch
-      and squash, so the copy doesn't distort with it). The lens clips
-      it to its pill shape.
+   drawn in the highlight colour (blue), and only shows it inside
+   itself. So as the lens slides, whatever part of a word or icon is
+   under it turns blue and the rest stays white, right at its edge.
+   1. A copy of the nav's link list sits in a box laid exactly over
+      the lens (.nav-lens-view, next to the lens rather than inside it),
+      lined up with the real list every frame.
    2. The real links are cut away under the lens (clip-path with a
       lens-shaped hole), so only the blue copy shows there.
-   3. The refraction and colour split (thin rainbow fringes that grow
-      toward the rim):
-      - Chrome and Edge: an SVG filter bends the copy inward near the
-        rim, red, green and blue by slightly different amounts.
-      - Safari and Firefox run SVG filters slowly (redrawn every frame
-        on the processor), which made the lens lag. There the copy is
-        slightly magnified around the lens's centre instead (like
-        looking through glass) and drawn three times, once each in the
-        red, green and blue parts of the accent colour, magnified by
-        slightly different amounts and added back together
-        (mix-blend-mode: screen). Where
-        they overlap it's plain blue; toward the rim they drift apart
-        into fringes. Only transforms change per frame, which is cheap.
+   3. The copy goes through an SVG filter (plain `filter`, which every
+      browser supports): near the lens's rim it's bent inward like
+      light through thick glass, and red, green and blue bend by
+      slightly different amounts, so edges pick up a thin rainbow
+      fringe.
+
+   Three things make this work outside Chrome:
+   - Nothing in the view is moved with transforms: the view and the
+     copy are placed with left/top. Safari doesn't redraw an SVG filter
+     when only a transform inside it (or on the moving lens around it)
+     changes, so the copy used to drift with the lens and vanish.
+   - The filtered box (.nav-lens-view) holds the copy inside a second
+     box that clips it (.nav-lens-clip). Safari and Firefox measure a
+     filter's area from everything the filtered box draws, including
+     parts sticking out; with the whole nav sticking out past the lens,
+     the bend landed in the wrong place.
+   - The filter is built once. Its map (where to bend) is made of three
+     pieces: the rounded left end, a stretchable middle and the rounded
+     right end, so when the lens changes width (it springs to each
+     word's width on desktop) only the pieces' positions change.
+     Redrawing the whole map each frame made Safari and Firefox lag.
 
    Used by nav-lens.js, which calls update() every frame the lens moves.
    Per-lens settings, on the .nav-lens element in the template:
      data-glass-edge      how far in from the rim the bend reaches (px)
      data-glass-bend      how far the copy shifts at the rim (px)
      data-glass-spectrum  how much more blue bends than red (0 = no split)
-     data-glass-zoom      Safari/Firefox: how much the copy is magnified (1 = not at all)
    ============================================================ */
 
-import { drawDisplacementMap } from './glass-map.js';
+import { drawPillMapPieces } from './displacement-map.js';
 
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const FILTER_ID = 'nav-lens-bend';
@@ -48,73 +54,63 @@ export function createLensView(nav, lens, links) {
     const edgeWidth = parseFloat(lens.dataset.glassEdge) || 15;
     const bendStrength = parseFloat(lens.dataset.glassBend) || edgeWidth * 1.2;
     const spread = lens.dataset.glassSpectrum !== undefined ? parseFloat(lens.dataset.glassSpectrum) : 0.12;
-    const canBend = Boolean(window.chrome);     // Chrome and Edge: real bend with an SVG filter
-    // Safari and Firefox: the copy is magnified instead of bent (the bend
-    // already does that job in Chrome, and both together smeared the icons).
-    const zoom = canBend ? 1 : (parseFloat(lens.dataset.glassZoom) || 1.07);
 
-    // The copies: same markup, but hidden from screen readers, keyboard and mouse.
-    // Chrome: one, bent by the filter. Safari and Firefox: one per colour.
+    // The copy: same markup, but hidden from screen readers, keyboard and mouse.
     const view = document.createElement('span');
     view.className = 'nav-lens-view';
-    const split = canBend ? 0 : spread * 0.25;    // how much more the blue copy is magnified than the red
-    const colours = (canBend || split === 0) ? [''] : ['red', 'green', 'blue'];
-    const layers = colours.map(function (colour, index) {
-        const copy = list.cloneNode(true);
-        copy.classList.add('nav-lens-copy');
-        if (colour) {
-            copy.classList.add('is-' + colour);
-            view.classList.add('is-split');
-        }
-        copy.setAttribute('aria-hidden', 'true');
-        copy.inert = true;
-        const copyLinks = Array.from(copy.querySelectorAll('.nav-link'));
-        for (const link of copyLinks) {
-            link.tabIndex = -1;
-            link.removeAttribute('href');
-        }
-        view.appendChild(copy);
-        const step = colours.length > 1 ? index - 1 : 0;      // red -1, green 0, blue +1
-        return { copy: copy, links: copyLinks, zoom: zoom * (1 + step * split) };
-    });
-    lens.appendChild(view);
+    const clipBox = document.createElement('span');
+    clipBox.className = 'nav-lens-clip';
+    const copy = list.cloneNode(true);
+    copy.classList.add('nav-lens-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.inert = true;
+    const copyLinks = Array.from(copy.querySelectorAll('.nav-link'));
+    for (const link of copyLinks) {
+        link.tabIndex = -1;
+        link.removeAttribute('href');
+    }
+    clipBox.appendChild(copy);
+    view.appendChild(clipBox);
+    lens.after(view);
 
-    // Chrome and Edge: the filter that bends the copy. Its map is redrawn
-    // when the lens changes size.
+    // Two copies of the filter, used in turn: when the lens changes width the
+    // unused one is updated and swapped in, so no browser keeps showing a
+    // cached result from the old width.
     const filterHolder = document.createElementNS(SVG_NAMESPACE, 'svg');
     filterHolder.setAttribute('width', '0');
     filterHolder.setAttribute('height', '0');
     filterHolder.setAttribute('aria-hidden', 'true');
     filterHolder.style.position = 'absolute';
-    const filter = document.createElementNS(SVG_NAMESPACE, 'filter');
-    filter.id = FILTER_ID;
-    filter.setAttribute('x', '0');
-    filter.setAttribute('y', '0');
-    filter.setAttribute('filterUnits', 'userSpaceOnUse');
-    filter.setAttribute('primitiveUnits', 'userSpaceOnUse');
-    filter.setAttribute('color-interpolation-filters', 'sRGB');
-    filterHolder.appendChild(filter);
-    if (canBend) {
-        document.body.appendChild(filterHolder);
-        view.style.filter = 'url(#' + FILTER_ID + ')';
+    const filters = [makeFilter(FILTER_ID + '-a'), makeFilter(FILTER_ID + '-b')];
+    for (const filter of filters) {
+        filterHolder.appendChild(filter.element);
     }
+    document.body.appendChild(filterHolder);
+    let current = 0;
+    let mapHeight = 0;
+    let filterSize = '';
 
-    const maps = new Map();          // size -> map image, so resizing back and forth stays cheap
-    let mapSize = '';
-
-    function setFilterSize(width, height) {
-        const size = width + 'x' + height;
-        if (!canBend || size === mapSize) {
+    /* width, height: the lens as drawn (stretched). baseHeight: its height
+       before stretching, which the map pieces are drawn for. capWidth: how
+       wide each rounded end is as drawn. */
+    function setFilterSize(width, height, baseHeight, capWidth) {
+        if (baseHeight !== mapHeight) {
+            // New height (rare: only when the layout changes): new map pieces.
+            const pieces = drawPillMapPieces(baseHeight, edgeWidth);
+            for (const filter of filters) {
+                filter.setMap(pieces, bendStrength, spread);
+            }
+            mapHeight = baseHeight;
+            filterSize = '';
+        }
+        const size = width + ' ' + height + ' ' + capWidth;
+        if (size === filterSize) {
             return;
         }
-        mapSize = size;
-        if (!maps.has(size)) {
-            const radius = Math.min(width, height) / 2;           // the lens is a pill
-            maps.set(size, drawDisplacementMap(width, height, radius, Math.min(edgeWidth, radius)));
-        }
-        filter.setAttribute('width', String(width));
-        filter.setAttribute('height', String(height));
-        filter.innerHTML = buildFilterSteps(maps.get(size), width, height, bendStrength, spread);
+        filterSize = size;
+        current = 1 - current;
+        filters[current].setSize(width, height, capWidth);
+        view.style.filter = 'url(#' + filters[current].element.id + ')';
     }
 
     let lastClip = '';
@@ -123,16 +119,18 @@ export function createLensView(nav, lens, links) {
     // layout changes (reading them every frame forces extra layout work).
     let listBox = null;
     function measureList() {
+        // Exact (unrounded) position within the box the lens is placed in.
+        const holder = view.offsetParent || nav;
+        const holderBox = holder.getBoundingClientRect();
+        const listRect = list.getBoundingClientRect();
         listBox = {
-            left: list.offsetLeft,
-            top: list.offsetTop,
+            left: listRect.left - holderBox.left - holder.clientLeft,
+            top: listRect.top - holderBox.top - holder.clientTop,
             width: list.offsetWidth,
             height: list.offsetHeight,
         };
-        for (const layer of layers) {
-            layer.copy.style.width = listBox.width + 'px';
-            layer.copy.style.height = listBox.height + 'px';
-        }
+        copy.style.width = listBox.width + 'px';
+        copy.style.height = listBox.height + 'px';
     }
     const layoutWatcher = new ResizeObserver(function () {
         listBox = null;
@@ -147,14 +145,11 @@ export function createLensView(nav, lens, links) {
         if (width <= 0 || height <= 0) {
             return;
         }
-        setFilterSize(Math.round(width), Math.round(height));
 
         // Keep the copy's links in the same state as the real ones (.is-under, .is-active).
-        for (const layer of layers) {
-            for (let i = 0; i < links.length; i++) {
-                if (layer.links[i] && layer.links[i].className !== links[i].className) {
-                    layer.links[i].className = links[i].className;
-                }
+        for (let i = 0; i < links.length; i++) {
+            if (copyLinks[i] && copyLinks[i].className !== links[i].className) {
+                copyLinks[i].className = links[i].className;
             }
         }
 
@@ -162,28 +157,28 @@ export function createLensView(nav, lens, links) {
             measureList();
         }
 
-        // Line the copy up with the real list. The lens is scaled around its
-        // centre, so undo that scale around the same point, then shift by the
-        // distance between the lens and the list. The magnification goes in
-        // the same scale, so it's centred on the lens too.
-        const shiftX = listBox.left - left;
-        const shiftY = listBox.top - top;
-        const origin = (width / 2) + 'px ' + (height / 2) + 'px';
-        const shift = ' translate(' + shiftX.toFixed(2) + 'px, ' + shiftY.toFixed(2) + 'px)';
-        for (const layer of layers) {
-            layer.copy.style.transformOrigin = origin;
-            layer.copy.style.transform = 'scale(' + (layer.zoom / scaleX).toFixed(5) + ', ' +
-                (layer.zoom / scaleY).toFixed(5) + ')' + shift;
-        }
+        // The lens as drawn: scaled around its centre.
+        const halfWidth = Math.round(width * scaleX) / 2;      // whole pixels, so the
+        const halfHeight = Math.round(height * scaleY) / 2;    // filter's size changes less often
+        const radius = Math.min(width, height) / 2;
+        const radiusX = Math.min(radius * scaleX, halfWidth);
+        const radiusY = Math.min(radius * scaleY, halfHeight);
+        const viewLeft = left + width / 2 - halfWidth;
+        const viewTop = top + height / 2 - halfHeight;
+
+        // Lay the view over the lens, and the copy inside it over the real list.
+        view.style.left = viewLeft.toFixed(2) + 'px';
+        view.style.top = viewTop.toFixed(2) + 'px';
+        view.style.width = (halfWidth * 2) + 'px';
+        view.style.height = (halfHeight * 2) + 'px';
+        view.style.borderRadius = radiusX.toFixed(2) + 'px / ' + radiusY.toFixed(2) + 'px';
+        copy.style.left = (listBox.left - viewLeft).toFixed(2) + 'px';
+        copy.style.top = (listBox.top - viewTop).toFixed(2) + 'px';
+        setFilterSize(halfWidth * 2, halfHeight * 2, Math.round(height), Math.round(radiusX));
 
         // Cut a lens-shaped hole in the real list, so only the copy shows there.
         const centreX = left + width / 2 - listBox.left;
         const centreY = top + height / 2 - listBox.top;
-        const halfWidth = width * scaleX / 2;
-        const halfHeight = height * scaleY / 2;
-        const radius = Math.min(width, height) / 2;
-        const radiusX = Math.min(radius * scaleX, halfWidth);
-        const radiusY = Math.min(radius * scaleY, halfHeight);
         const clip = 'path(evenodd, "' + outerBox(listBox) + ' ' +
             roundedBox(centreX - halfWidth, centreY - halfHeight, centreX + halfWidth, centreY + halfHeight, radiusX, radiusY) + '")';
         if (clip !== lastClip) {
@@ -193,6 +188,59 @@ export function createLensView(nav, lens, links) {
     }
 
     return { update };
+}
+
+/* One lens filter: the map, put together from its three pieces, then the bend. */
+function makeFilter(id) {
+    const element = document.createElementNS(SVG_NAMESPACE, 'filter');
+    element.id = id;
+    element.setAttribute('x', '0');
+    element.setAttribute('y', '0');
+    element.setAttribute('filterUnits', 'userSpaceOnUse');
+    element.setAttribute('primitiveUnits', 'userSpaceOnUse');
+    element.setAttribute('color-interpolation-filters', 'sRGB');
+    let parts = null;
+
+    function setMap(pieces, bend, spread) {
+        element.innerHTML =
+            mapPiece('left', pieces.left) +
+            mapPiece('middle', pieces.middle) +
+            mapPiece('right', pieces.right) +
+            '<feMerge result="map"><feMergeNode in="left"/><feMergeNode in="middle"/><feMergeNode in="right"/></feMerge>' +
+            bendSteps(bend, spread);
+        parts = {
+            left: element.querySelector('[result="left"]'),
+            middle: element.querySelector('[result="middle"]'),
+            right: element.querySelector('[result="right"]'),
+        };
+    }
+
+    /* The two ends at either side, the middle stretched between them, all
+       stretched to the lens's height. */
+    function setSize(width, height, capWidth) {
+        element.setAttribute('width', String(width));
+        element.setAttribute('height', String(height));
+        if (!parts) {
+            return;
+        }
+        const capSize = Math.min(capWidth, width / 2);
+        for (const part of [parts.left, parts.middle, parts.right]) {
+            part.setAttribute('height', String(height));
+        }
+        parts.left.setAttribute('width', String(capSize));
+        parts.middle.setAttribute('x', String(capSize));
+        parts.middle.setAttribute('width', String(Math.max(width - capSize * 2, 0.01)));
+        parts.right.setAttribute('x', String(width - capSize));
+        parts.right.setAttribute('width', String(capSize));
+    }
+
+    return { element: element, setMap: setMap, setSize: setSize };
+}
+
+/* One piece of the map. setSize() moves and sizes it. */
+function mapPiece(name, image) {
+    return '<feImage href="' + image + '" x="0" y="0" width="1" height="1"' +
+        ' preserveAspectRatio="none" result="' + name + '"/>';
 }
 
 function outerBox(box) {
@@ -213,24 +261,21 @@ function roundedBox(left, top, right, bottom, radiusX, radiusY) {
         'V' + n(top + radiusY) + arc + n(left + radiusX) + ' ' + n(top) + 'Z';
 }
 
-/* The filter steps. Without a colour split it's one bend. With one, the copy
-   is bent three times (red least, blue most); each bent copy keeps one colour
-   at full strength, the three are added back together, and the result takes
-   the combined outline of all three, so the fringes stay bright instead of
+/* The bend. Without a colour split it's one step. With one, the copy is bent
+   three times (red least, blue most); each bent copy keeps one colour at full
+   strength, the three are added back together, and the result takes the
+   combined outline of all three, so the fringes stay bright instead of
    fading at the edges. */
-function buildFilterSteps(mapImage, width, height, bend, spread) {
-    const map = '<feImage href="' + mapImage + '" x="0" y="0" width="' + width + '" height="' + height +
-        '" preserveAspectRatio="none" result="map"/>';
+function bendSteps(bend, spread) {
     if (!(spread > 0)) {
-        return map + bendStep(bend, 'bent').replace(' result="bent"', '');
+        return bendStep(bend, 'bent').replace(' result="bent"', '');
     }
     const keepColour = {
         red: '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1',
         green: '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1',
         blue: '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1',
     };
-    return map +
-        bendStep(bend * (1 - spread), 'redBent') +
+    return bendStep(bend * (1 - spread), 'redBent') +
         bendStep(bend, 'greenBent') +
         bendStep(bend * (1 + spread), 'blueBent') +
         '<feColorMatrix in="redBent" type="matrix" values="' + keepColour.red + '" result="red"/>' +
