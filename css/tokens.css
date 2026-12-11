@@ -76,8 +76,11 @@
     --nav-fill: linear-gradient(180deg, #0d0d0d99, #1a1a1a99);
     --nav-shadow: 0 10px 10px rgb(0 0 0 / 0.3);
 
-    /* Hover / active / focus highlight: a 1px accent line, no glow */
-    --highlight-ring: 0 0 0 1px rgb(var(--accent-rgb) / 0.7);
+    /* Hovered or selected items: the rim glows, and a brighter patch drifts
+       slowly along the top (panel.css) */
+    --glow-rim: rgb(255 255 255 / 0.16);      /* the whole rim */
+    --glow-patch: rgb(255 255 255 / 0.55);    /* the drifting patch */
+    --glow-drift-time: 9s;                    /* one sway, left to right */
 
     /* Particle swarm behind the page (js/features/swarm.js): colour of resting particles */
     --particle-color: #8e98a4;

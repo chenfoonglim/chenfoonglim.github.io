@@ -14,6 +14,7 @@
 }
 
 .project-tab {
+    position: relative;
     padding: 0.45rem 1.25rem;
     border: 0.5px solid rgb(var(--ink-rgb) / 0.1);
     border-radius: var(--radius-medium);
@@ -29,16 +30,47 @@
 }
 
 .project-tab:hover {
-    border-color: rgb(var(--accent-rgb) / 0.35);
-    box-shadow: var(--glass-edge), var(--highlight-ring);
-    color: var(--color-accent);
+    color: var(--color-text);
 }
 
 .project-tab[aria-pressed="true"] {
-    border-color: rgb(var(--accent-rgb) / 0.5);
-    background: rgb(var(--accent-rgb) / 0.1);
-    box-shadow: var(--glass-edge), var(--highlight-ring);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.04));
     color: var(--color-accent);
+}
+
+/* The selected tab's rim glows, with a brighter patch drifting slowly
+   along the top (fainter on hover). Same idea as the cards, panel.css. */
+.project-tab::before {
+    content: "";
+    position: absolute;
+    inset: -0.5px;
+    padding: 1px;
+    border-radius: inherit;
+    background:
+        radial-gradient(90px circle at var(--drift) 0%, var(--glow-patch), transparent 100%),
+        linear-gradient(var(--glow-rim), var(--glow-rim));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.project-tab:hover::before {
+    opacity: 0.5;
+    animation: drifting-light var(--glow-drift-time) ease-in-out infinite alternate;
+}
+
+.project-tab[aria-pressed="true"]::before {
+    opacity: 1;
+    animation: drifting-light var(--glow-drift-time) ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-tab::before {
+        animation: none !important;
+    }
 }
 
 /* ── Card strip ── */
@@ -81,9 +113,18 @@
 
 .project-card:hover,
 .project-card:focus-within {
-    --panel-ring: var(--highlight-ring);
     --panel-shadow: var(--shadow-card-raised);
     transform: translateY(-3px);
+}
+
+/* The hovered card's rim glows, with a brighter patch drifting slowly
+   along the top (panel.css). */
+.project-card:hover::before,
+.project-card:focus-within::before {
+    background:
+        radial-gradient(220px circle at var(--drift) 0%, var(--glow-patch), transparent 100%),
+        linear-gradient(var(--glow-rim), var(--glow-rim));
+    animation: drifting-light var(--glow-drift-time) ease-in-out infinite alternate;
 }
 
 .project-card-image {

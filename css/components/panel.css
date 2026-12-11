@@ -9,7 +9,10 @@
      4. edges     a bright top edge where light catches the glass,
                   and a hairline rim all the way round
      5. rim light the rim brightens nearest the pointer (::before,
-                  moved by js/features/glass-light.js)
+                  moved by js/features/glass-light.js). A hovered or
+                  selected item glows instead: its whole rim is softly lit
+                  and a brighter patch drifts slowly along the top edge
+                  (the "drifting light" below).
      6. shadow    a soft shadow underneath, so the card floats
    In Chrome and Edge, js/features/glass-refraction.js also bends the
    background at the rounded edges, like light through thick glass.
@@ -57,6 +60,25 @@
     pointer-events: none;
 }
 
+/* Drifting light: a hovered or selected item's rim glows, and the
+   brightest patch sways slowly back and forth along the top edge.
+   --drift is that patch's position across the item; registering it with
+   @property is what lets the browser animate it smoothly. */
+@property --drift {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 30%;
+}
+
+@keyframes drifting-light {
+    from {
+        --drift: 30%;
+    }
+    to {
+        --drift: 70%;
+    }
+}
+
 /* A denser pane for the pop-ups, so long text stays easy to read */
 .panel-dense {
     --panel-shadow: var(--shadow-dialog);
@@ -66,6 +88,13 @@
         linear-gradient(160deg, rgb(var(--surface-rgb) / 0.6), rgb(var(--surface-rgb) / 0.74));
     -webkit-backdrop-filter: blur(24px) saturate(170%);
     backdrop-filter: blur(24px) saturate(170%);
+}
+
+/* No animation for visitors who ask for less motion: the light rests at the top. */
+@media (prefers-reduced-motion: reduce) {
+    .panel::before {
+        animation: none !important;
+    }
 }
 
 /* Some visitors ask their system for less see-through UI: give them solid panels. */
