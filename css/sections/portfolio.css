@@ -65,29 +65,8 @@
     flex: 0 0 260px;
 }
 
-/* Fade the strip's left and right edges into the page (tablet and up).
-   An overlay is used rather than a CSS mask, because a mask would stop
-   the cards' glass blur from working. */
-.project-panel::before,
-.project-panel::after {
-    content: none;
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    z-index: 3;
-    width: 5rem;
-    pointer-events: none;
-}
-
-.project-panel::before {
-    left: 0;
-    background: linear-gradient(to right, var(--color-background), transparent);
-}
-
-.project-panel::after {
-    right: 0;
-    background: linear-gradient(to left, var(--color-background), transparent);
-}
+/* The cards fade out at the strip's left and right edges on tablet and
+   up: js/features/strip-fade.js gives each edge card a gradient mask. */
 
 /* ── Card ── */
 
@@ -183,11 +162,6 @@
 
     .project-strip > li {
         flex-basis: 280px;
-    }
-
-    .project-panel::before,
-    .project-panel::after {
-        content: "";
     }
 }
 
