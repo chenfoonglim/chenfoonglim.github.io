@@ -228,6 +228,7 @@ export function initNavLens() {
         lockTo(link);
         const section = document.querySelector(link.getAttribute('href'));
         if (section) {
+            window.dispatchEvent(new CustomEvent('swarm-jump', { detail: section.id }));   // the background starts changing too
             section.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
             history.replaceState(null, '', link.getAttribute('href'));
         }

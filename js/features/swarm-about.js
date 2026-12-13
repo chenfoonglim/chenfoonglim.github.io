@@ -1,12 +1,11 @@
 /* ============================================================
    swarm-about.js: the About shape of the particle background.
 
-   The dot grid works like a sheet of pixels. Around the "About me"
-   heading, dots grow and light up to draw three big icons: </> for code,
-   a padlock for security and a paint brush for art. One is bright at a
-   time, in turn; pointing at an area of work picks its icon. Code is on
-   the left and the other two on the right; where only one fits there they
-   take turns, and phones show one at a time, above the heading.
+   The dot grid works like a sheet of pixels. Beside the "About me"
+   heading, dots grow and light up to draw two big icons: </> for code on
+   the left and a padlock for security on the right. They are bright in
+   turn; pointing at an area of work picks its icon. Narrow screens show
+   one at a time, above the heading.
    The icons stay level with the heading: as the page scrolls, different
    dots light up, like a moving sign.
    ============================================================ */
@@ -22,7 +21,6 @@ const DIM = 0.5;
 
 const CODE = 0;
 const SECURITY = 1;
-const ART = 2;
 const ICONS = [
     [   // Code: </>
         '...........##.......',
@@ -53,29 +51,13 @@ const ICONS = [
         '#####..#####',
         '############',
         '############'
-    ],
-    [   // Art: a paint brush
-        '...........##',
-        '..........###',
-        '.........###.',
-        '........###..',
-        '.......###...',
-        '......###....',
-        '.....###.....',
-        '..##.#.......',
-        '.####........',
-        '.#####.......',
-        '#####........',
-        '####.........',
-        '##...........'
     ]
 ];
 const ICON_ROWS = 13;
-const GAP = 2;                       // empty columns between two icons
 
 // The icon for each entry of the "Areas of work" list in content/profile.json:
-// web development, mobile & desktop, cybersecurity, art & design.
-const AREA_ICONS = [CODE, CODE, SECURITY, ART];
+// web development, mobile & desktop, cybersecurity, art & design (has none: -1).
+const AREA_ICONS = [CODE, CODE, SECURITY, -1];
 
 export function createAboutShape(swarm) {
     const count = swarm.count;
@@ -147,10 +129,8 @@ export function createAboutShape(swarm) {
         heading = {
             top: box.top + window.scrollY,
             left: menuIsOnTop ? Math.min(box.left, menu.left) : box.left,
-            right: menuIsOnTop ? Math.max(box.right, menu.right) : box.right,
             middle: (section.top + cards.top) / 2 + window.scrollY,     // of the space above the cards
-            containerLeft: container.left,
-            containerRight: container.right
+            containerLeft: container.left
         };
     }
 
@@ -167,7 +147,6 @@ export function createAboutShape(swarm) {
         const active = chosen >= 0 ? chosen : turn % ICONS.length;
         const middleY = heading.middle - window.scrollY;
         const leftSpace = heading.left - spacing;
-        const rightSpace = view.width - heading.right - spacing;
         const amount = function (n) { return n === active ? BRIGHT : DIM; };
 
         if (leftSpace < widthOf(CODE)) {
@@ -175,31 +154,21 @@ export function createAboutShape(swarm) {
             drawIcon(active, view.width / 2, heading.top - window.scrollY - spacing * (ICON_ROWS / 2 + 0.4), BRIGHT);
             return;
         }
-        drawIcon(CODE, sideMiddle(heading.containerLeft, heading.left, 0, widthOf(CODE)), middleY, amount(CODE));
-
-        const bothWidth = widthOf(SECURITY) + GAP * spacing + widthOf(ART);
-        if (rightSpace >= bothWidth) {
-            const middleX = sideMiddle(heading.right, heading.containerRight, view.width, bothWidth);
-            drawIcon(SECURITY, middleX - (bothWidth - widthOf(SECURITY)) / 2, middleY, amount(SECURITY));
-            drawIcon(ART, middleX + (bothWidth - widthOf(ART)) / 2, middleY, amount(ART));
-        } else {
-            // Room for one: whichever is bright, or the next to be.
-            const shown = active === ART ? ART : SECURITY;
-            drawIcon(shown, sideMiddle(heading.right, heading.containerRight, view.width, widthOf(shown)), middleY, amount(shown));
-        }
+        // The same distance from the heading on both sides.
+        const codeMiddle = middleOfLeftSide(widthOf(CODE));
+        drawIcon(CODE, codeMiddle, middleY, amount(CODE));
+        drawIcon(SECURITY, view.width - codeMiddle, middleY, amount(SECURITY));
     }
 
     function widthOf(n) {
         return ICONS[n][0].length * spacing;
     }
 
-    /* The middle of the space beside the heading: as far as the cards reach, or
-       up to the window's edge if the icons need more. */
-    function sideMiddle(from, to, windowEdge, needed) {
-        if (to - from >= needed + spacing) {
-            return (from + to) / 2;
-        }
-        return windowEdge === 0 ? to / 2 : (from + windowEdge) / 2;
+    /* The middle of the space left of the heading: as far as the cards reach, or
+       up to the window's edge if the icon needs more. */
+    function middleOfLeftSide(needed) {
+        const hasRoom = heading.left - heading.containerLeft >= needed + spacing;
+        return (heading.left + (hasRoom ? heading.containerLeft : 0)) / 2;
     }
 
     function drawIcon(n, middleX, middleY, amount) {

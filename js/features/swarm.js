@@ -2,8 +2,9 @@
    swarm.js: thousands of fine particles on the canvas behind the
    whole page (<canvas id="page-background"> in the template).
 
-   The particles take a new shape for each section of the page and
-   slowly fly from one to the next as you scroll:
+   The particles take a new shape for each section of the page. They fly
+   straight from wherever they are to the shape of the section you end up
+   in: jumping from Home to Contact never shows the shapes in between.
      Home = lines of code that loosen into a brushstroke (swarm-home.js)
      About = a dot grid that draws pixel icons (swarm-about.js)
      Portfolio = sheets of water that slosh with the project strip (swarm-portfolio.js)
@@ -57,9 +58,14 @@ const PARTICLE_COUNT_PHONE = 5000;
      draw(context, presence, colors) optional: draws on top of the particles */
 const SHAPE_MAKERS = [createHomeShape, createAboutShape, createPortfolioShape, createContactShape];
 const SECTION_IDS = ['home', 'aboutMe', 'portfolio', 'contact'];
-const MORPH_ZONE = 0.7;              // share of the window height over which one shape turns into the next
-const MORPH_EASE = 0.025;            // how quickly the shown shape catches up with the scroll position, per frame
-const MAX_MORPH_STEP = 0.005;        // most of one shape change per frame: a full change takes at least ~3.5 seconds
+const MORPH_TIME = 2000;             // milliseconds one shape takes to turn into another
+const MORPH_STAGGER = 0.3;           // share of that time between the first particle setting off and the last
+const MORPH_TRAVEL_SPEED = 0.1;      // like TRAVEL_SPEED, while changing shape
+const EDGE_MARGIN = 0.06;            // how far past a section's edge the middle of the window must be, so
+                                     // stopping right on an edge doesn't flip back and forth (share of its height)
+const PASSING_SPEED = 28;            // pixels per frame: scrolling faster than this is only passing through
+const PASSING_TIME = 700;            // milliseconds after which a section counts even at that speed
+const JUMP_TIME = 2500;              // milliseconds a menu link's section is trusted before the page gets there
 
 const SWARM_SIZE = 0.5;              // ring radius, as a share of the window width (the ring is
                                      // about 2.7 radii wide, so the screen shows about half)
@@ -136,11 +142,18 @@ export function initSwarm() {
     const spring = new Float32Array(count);
     const particleSize = new Float32Array(count);
     const morphDelay = new Float32Array(count);   // 0..1: when this particle sets off for the next shape
+    const role = new Int32Array(count);           // which spot of the shape it takes: home(role[i], …)
+
+    // Where each particle was when the shape started to change, and how it was moving.
+    const from = {
+        x: new Float32Array(count), y: new Float32Array(count), z: new Float32Array(count),
+        velocityX: new Float32Array(count), velocityY: new Float32Array(count),
+        size: new Float32Array(count), light: new Float32Array(count)
+    };
 
     const restLight = new Float32Array(count);    // 0..1: accent colour it has without moving
 
-    // Each particle gets a random place number, so every shape picks its
-    // particles from all over the shape before it.
+    // Each particle gets a random place number, so a shape's parts are mixed evenly.
     const slot = new Int32Array(count);
 
     // The shapes write their answers here instead of making a new object
@@ -169,8 +182,13 @@ export function initSwarm() {
     let sectionTops = [];
     let quietTexts = [];                // boxes of text to keep clear: [{ left, right, top, bottom }], on the page
     let quietNow = [];                  // the ones on screen this frame, in screen pixels
-    const shownBlend = { from: 0, to: 1, amount: 0 };
-    let shownProgress = -1;             // which shape is shown (0..3, between = changing), eased
+    let shown = 0;                      // the section whose shape the particles have or are taking
+    let formed = 1;                     // how far they are, 0..1
+    const drawnOnTop = SECTION_IDS.map(function () { return 0; });   // 0..1 per shape, see draw()
+    let jump = null;                    // { section, until }: where a clicked link is taking the page
+    let passing = { section: 0, since: 0 };
+    let scrollSpeed = 0;                // pixels per frame, eased
+    let lastFrameScrollY = window.scrollY;
 
     let lastFrameTime = performance.now();
     let time = Math.random() * 100000;  // start the wandering at a random point
@@ -183,6 +201,8 @@ export function initSwarm() {
         });
     });
     resizeCanvas();
+    jumpTo(window.location.hash.slice(1));       // opened with a link to a section
+    shown = jump ? jump.section : sectionInView();
     placeParticlesAtHome();
 
     if (reduceMotion) {
@@ -207,13 +227,12 @@ export function initSwarm() {
 
         for (let i = 0; i < count; i++) {
             spring[i] = LOOSEST_SPRING + Math.random() * (STIFFEST_SPRING - LOOSEST_SPRING);
-            morphDelay[i] = Math.random();
+            role[i] = i;
 
             // Cubing a random number makes small values common and large ones rare:
             // mostly fine dust, with the odd bigger particle.
             particleSize[i] = SMALLEST_PARTICLE + (LARGEST_PARTICLE - SMALLEST_PARTICLE) * Math.pow(Math.random(), 3);
             currentSize[i] = particleSize[i];
-
         }
     }
 
@@ -247,17 +266,20 @@ export function initSwarm() {
         }
         measureSections();
         if (reduceMotion) {
+            shown = sectionInView();
             placeParticlesAtHome();
             drawParticles();
         }
     }
 
     function placeParticlesAtHome() {
-        const blend = currentBlend();
-        updateShapes(blend, 1);
+        formed = 1;
+        drawnOnTop.fill(0);
+        drawnOnTop[shown] = 1;
+        updateShapes(1);
         const scatter = reduceMotion ? 2 : 20;
         for (let i = 0; i < count; i++) {
-            findHome(i, blend);
+            findHome(i);
             currentSize[i] = home.size;
             restLight[i] = home.light;
             x[i] = home.x + (Math.random() - 0.5) * scatter;
@@ -266,74 +288,153 @@ export function initSwarm() {
         }
     }
 
-    // ── Which shape, and how far into the next one ──
+    // ── Which shape ──
 
-    /* As each section's top edge passes through the middle of the window,
-       the particles change from that section's shape to the next one's.
-       Returns { from, to, amount } with amount 0..1. */
-    function currentBlend(steps) {
+    /* The section at the middle of the window. The shown one keeps its place
+       until the middle is a little way past its edge. */
+    function sectionInView() {
         const middle = window.scrollY + height / 2;
-        let progress = 0;
+        let section = 0;
         for (let n = 1; n < sectionTops.length; n++) {
-            const into = (middle - sectionTops[n]) / (height * MORPH_ZONE) + 0.5;
-            progress += Math.min(1, Math.max(0, into));
+            const margin = height * EDGE_MARGIN * (n > shown ? 1 : -1);
+            if (middle >= sectionTops[n] + margin) {
+                section = n;
+            }
         }
-
-        // The shown shape follows the scroll position slowly, so a quick
-        // scroll still gives an unhurried change.
-        if (shownProgress < 0 || reduceMotion || !steps) {
-            shownProgress = progress;
-        } else {
-            const catchUp = (progress - shownProgress) * MORPH_EASE * steps;
-            const limit = MAX_MORPH_STEP * steps;
-            shownProgress += Math.max(-limit, Math.min(limit, catchUp));
-        }
-
-        const from = Math.min(SHAPE_MAKERS.length - 2, Math.floor(shownProgress));
-        shownBlend.from = from;
-        shownBlend.to = from + 1;
-        shownBlend.amount = shownProgress - from;
-        return shownBlend;
+        return section;
     }
 
-    /* How much of a shape is showing, 0..1. */
-    function presenceOf(n, blend) {
-        return n === blend.from ? 1 - blend.amount : (n === blend.to ? blend.amount : 0);
+    /* A link to a section was used: its shape can start forming right away,
+       before the page has scrolled there. */
+    function jumpTo(id) {
+        const section = SECTION_IDS.indexOf(id);
+        if (section >= 0) {
+            jump = { section: section, until: performance.now() + JUMP_TIME };
+        }
     }
 
-    function updateShapes(blend, steps) {
+    /* The section whose shape should show now. Sections the page is only
+       rushing past are left out. */
+    function wantedSection(steps) {
+        const scrolled = window.scrollY;
+        scrollSpeed += (Math.abs(scrolled - lastFrameScrollY) / steps - scrollSpeed) * Math.min(1, 0.25 * steps);
+        lastFrameScrollY = scrolled;
+
+        const inView = sectionInView();
+        if (jump) {
+            if (inView !== jump.section && performance.now() < jump.until) {
+                return jump.section;
+            }
+            jump = null;
+        }
+        if (inView !== passing.section) {
+            passing = { section: inView, since: time };
+        }
+        const isPassing = scrollSpeed > PASSING_SPEED && time - passing.since < PASSING_TIME;
+        return isPassing ? shown : inView;
+    }
+
+    /* Starts the change to another section's shape, from wherever the
+       particles are now (which may be halfway through an earlier change). */
+    function changeShape(section) {
+        const goesDown = section > shown;
+        shown = section;
+        formed = 0;
+        from.x.set(x);
+        from.y.set(y);
+        from.z.set(z);
+        from.velocityX.set(velocityX);
+        from.velocityY.set(velocityY);
+        from.size.set(currentSize);
+        from.light.set(restLight);
+        updateShapes(1);
+        shareOutSpots(goesDown);
+    }
+
+    /* Gives every particle a spot in the new shape that lies in about the same
+       part of it as the particle does in the old one: the leftmost particles
+       get the leftmost spots, and among those the highest get the highest. The
+       whole swarm then moves together, without paths crossing all over. */
+    function shareOutSpots(goesDown) {
+        const placeX = new Float32Array(count);
+        const placeY = new Float32Array(count);
+        for (let i = 0; i < count; i++) {
+            const perspective = cameraDistance / (cameraDistance + Math.max(z[i], -cameraDistance * 0.6));
+            placeX[i] = x[i] * perspective;
+            placeY[i] = y[i] * perspective;
+        }
+        const particles = inReadingOrder(placeX, placeY);
+        for (let i = 0; i < count; i++) {
+            shapes[shown].home(i, next);
+            const perspective = cameraDistance / (cameraDistance + Math.max(next.z, -cameraDistance * 0.6));
+            placeX[i] = next.x * perspective;
+            placeY[i] = next.y * perspective;
+        }
+        const spots = inReadingOrder(placeX, placeY);
+        for (let n = 0; n < count; n++) {
+            const i = particles[n];
+            role[i] = spots[n];
+            // One side sets off first, so the change sweeps across the screen.
+            const along = goesDown ? n / count : 1 - n / count;
+            morphDelay[i] = along * 0.8 + Math.random() * 0.2;
+        }
+    }
+
+    /* Particle numbers sorted into columns from left to right, and from top to bottom within each. */
+    function inReadingOrder(placeX, placeY) {
+        const order = sortedBy(placeX, Int32Array.from({ length: count }, function (_, i) { return i; }));
+        const columnSize = Math.ceil(Math.sqrt(count));
+        for (let first = 0; first < count; first += columnSize) {
+            const column = order.subarray(first, Math.min(count, first + columnSize));
+            column.set(sortedBy(placeY, column));
+        }
+        return order;
+    }
+
+    /* Sorts particle numbers by a value each. The value and the number are packed
+       into one big number, because plain numbers sort much faster than objects. */
+    function sortedBy(values, members) {
+        const keys = new Float64Array(members.length);
+        for (let n = 0; n < members.length; n++) {
+            const value = Math.max(-30000, Math.min(30000, values[members[n]]));
+            keys[n] = Math.round((value + 30000) * 16) * 65536 + members[n];
+        }
+        keys.sort();
+        return Int32Array.from(keys, function (key) { return key % 65536; });
+    }
+
+    function updateShapes(steps) {
         for (let n = 0; n < shapes.length; n++) {
-            shapes[n].update(time, steps, presenceOf(n, blend));
+            shapes[n].update(time, steps, n === shown ? Math.max(0.01, formed) : 0);
+            // What a shape draws on top appears once it has mostly formed, and fades when it goes.
+            const wanted = n === shown ? Math.min(1, Math.max(0, (formed - 0.8) / 0.2)) : 0;
+            const change = wanted - drawnOnTop[n];
+            drawnOnTop[n] += Math.max(-0.06 * steps, Math.min(0.06 * steps, change));
         }
     }
 
-    /* Puts particle i's home right now into `home`. While changing shape,
-       particles set off at different moments (morphDelay), so the change
-       flows instead of moving in lockstep. */
-    function findHome(i, blend) {
-        let amount = blend.amount;
-        if (amount > 0 && amount < 1) {
-            amount = Math.min(1, Math.max(0, (amount - morphDelay[i] * 0.5) / 0.5));
-            amount = amount * amount * (3 - 2 * amount);      // ease in and out
-        }
+    /* Puts particle i's home right now into `home`. While the shape changes, that
+       is a point travelling from where the particle was to its spot in the new
+       shape; some set off a little later than others (morphDelay). */
+    function findHome(i) {
         home.jump = next.jump = false;
         home.thick = next.thick = 0;
-        if (amount >= 1) {
-            shapes[blend.to].home(i, home);
+        if (formed >= 1) {
+            shapes[shown].home(role[i], home);
             return;
         }
-        shapes[blend.from].home(i, home);
-        if (amount > 0) {
-            shapes[blend.to].home(i, next);
-            home.x += (next.x - home.x) * amount;
-            home.y += (next.y - home.y) * amount;
-            home.z += (next.z - home.z) * amount;
-            home.size += (next.size - home.size) * amount;
-            home.light += (next.light - home.light) * amount;
-            home.thick += (next.thick - home.thick) * amount;
-            home.firm *= 1 - Math.min(1, amount * 4);             // let go early, so the change still flows
-            home.jump = home.jump && amount < 0.3;
-        }
+        shapes[shown].home(role[i], next);
+        let amount = Math.min(1, Math.max(0, (formed - morphDelay[i] * MORPH_STAGGER) / (1 - MORPH_STAGGER)));
+        amount = amount * amount * (3 - 2 * amount);              // ease in and out
+        home.x = from.x[i] + (next.x - from.x[i]) * amount;
+        home.y = from.y[i] + (next.y - from.y[i]) * amount;
+        home.z = from.z[i] + (next.z - from.z[i]) * amount;
+        home.size = from.size[i] + (next.size - from.size[i]) * amount;
+        home.light = from.light[i] + (next.light - from.light[i]) * amount;
+        // Held close to that point on the way, so the swarm arrives without swinging past.
+        home.firm = 0.8 + (next.firm - 0.8) * amount;
+        home.thick = 0.9 + (next.thick - 0.9) * amount;
+        home.jump = next.jump && amount > 0.6;
     }
 
     // ── Each frame ──
@@ -351,8 +452,25 @@ export function initSwarm() {
     }
 
     function moveParticles(steps) {
-        const blend = currentBlend(steps);
-        updateShapes(blend, steps);
+        const wanted = wantedSection(steps);
+        if (wanted !== shown) {
+            changeShape(wanted);
+        }
+        const isChanging = formed < 1;
+        formed = Math.min(1, formed + steps * 16.67 / MORPH_TIME);
+        updateShapes(steps);
+        if (isChanging) {
+            // Particles that haven't set off yet glide to a stop instead of freezing.
+            const glide = Math.pow(0.95, steps);
+            for (let i = 0; i < count; i++) {
+                from.x[i] += from.velocityX[i] * steps;
+                from.y[i] += from.velocityY[i] * steps;
+                from.velocityX[i] *= glide;
+                from.velocityY[i] *= glide;
+            }
+            scrollImpulse = 0;                   // the jump itself shouldn't stir them up
+        }
+        const travelSpeed = isChanging ? MORPH_TRAVEL_SPEED : TRAVEL_SPEED;
         const looseDamping = Math.pow(DAMPING, steps);
         const thickDamping = Math.pow(THICK_DAMPING, steps);
 
@@ -376,7 +494,7 @@ export function initSwarm() {
         }
 
         for (let i = 0; i < count; i++) {
-            findHome(i, blend);
+            findHome(i);
             currentSize[i] = home.size;
             restLight[i] = home.light;
             if (home.jump) {
@@ -455,7 +573,7 @@ export function initSwarm() {
 
             // Speed limit, so no reaction can fling a particle across the screen.
             // Particles far from home (changing shape) may travel faster.
-            const speedLimit = MAX_SPEED + Math.sqrt(awayX * awayX + awayY * awayY + awayZ * awayZ) * TRAVEL_SPEED;
+            const speedLimit = MAX_SPEED + Math.sqrt(awayX * awayX + awayY * awayY + awayZ * awayZ) * travelSpeed;
             const speedSquared = velocityX[i] * velocityX[i] + velocityY[i] * velocityY[i] + velocityZ[i] * velocityZ[i];
             if (speedSquared > speedLimit * speedLimit) {
                 const slowDown = speedLimit / Math.sqrt(speedSquared);
@@ -495,6 +613,8 @@ export function initSwarm() {
         context.clearRect(0, 0, width, height);
         groupSizes.fill(0);
 
+        // Travelling particles would all light up at once; they stay fainter while the shape changes.
+        const fullColorSpeed = SPEED_FOR_FULL_COLOR * (1 + 4 * Math.sin(formed * Math.PI));
         const middleX = width / 2;
         const middleY = height / 2;
 
@@ -512,7 +632,7 @@ export function initSwarm() {
             }
 
             const speed = Math.sqrt(velocityX[i] * velocityX[i] + velocityY[i] * velocityY[i] + velocityZ[i] * velocityZ[i]);
-            let lit = Math.max(speed / SPEED_FOR_FULL_COLOR, restLight[i]);
+            let lit = Math.max(speed / fullColorSpeed, restLight[i]);
             const quiet = quietness(screenX[i], screenY[i]);
             if (quiet > 0) {
                 lit *= 1 - quiet;
@@ -546,11 +666,10 @@ export function initSwarm() {
             context.fill();
         }
 
-        // Whatever a shape draws on top, once it has mostly formed.
+        // Whatever a shape draws on top.
         for (let n = 0; n < shapes.length; n++) {
             if (shapes[n].draw) {
-                const formed = Math.min(1, Math.max(0, (presenceOf(n, shownBlend) - 0.8) / 0.2));
-                shapes[n].draw(context, formed, drawColors);
+                shapes[n].draw(context, drawnOnTop[n], drawColors);
             }
         }
     }
@@ -639,11 +758,29 @@ export function initSwarm() {
         bursts.push({ x: event.clientX, y: event.clientY });
     }, { passive: true });
 
+    // Links to a section (menu, buttons), and the menu's lens when it is dragged to one.
+    document.addEventListener('click', function (event) {
+        const link = event.target.closest && event.target.closest('a[href^="#"]');
+        if (link) {
+            jumpTo(link.getAttribute('href').slice(1));
+        }
+    });
+    window.addEventListener('swarm-jump', function (event) {
+        jumpTo(event.detail);
+    });
+    // Scrolling by hand during a jump calls it off.
+    function cancelJump() {
+        jump = null;
+    }
+    window.addEventListener('wheel', cancelJump, { passive: true });
+    window.addEventListener('touchmove', cancelJump, { passive: true });
+
     window.addEventListener('scroll', function () {
         scrollImpulse += window.scrollY - lastScrollY;
         scrollImpulse = Math.max(-MAX_SCROLL_IMPULSE, Math.min(MAX_SCROLL_IMPULSE, scrollImpulse));
         lastScrollY = window.scrollY;
         if (reduceMotion) {
+            shown = sectionInView();
             placeParticlesAtHome();
             drawParticles();
         }
