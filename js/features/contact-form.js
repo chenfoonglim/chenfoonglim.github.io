@@ -67,6 +67,13 @@ export function initContactForm(settings) {
         resultMessage.textContent = text.message;
         resultDialog.classList.toggle('is-error', !wasSent);
 
+        // Once the "sent" pop-up is closed, the globe behind the form shows
+        // the message flying to Perth (swarm-contact.js).
+        if (wasSent) {
+            resultDialog.addEventListener('close', function () {
+                window.dispatchEvent(new CustomEvent('swarm-message'));
+            }, { once: true });
+        }
         openDialog(resultDialog);
     }
 }

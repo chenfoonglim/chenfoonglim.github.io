@@ -4,10 +4,10 @@
 
    The particles take a new shape for each section of the page and
    slowly fly from one to the next as you scroll:
-     Home = a big twisted ring off to the right (about half on screen)
-     About = a dot grid
-     Portfolio = a field of dots rolling in slow waves
-     Contact = a slowly turning globe
+     Home = lines of code that loosen into a brushstroke (swarm-home.js)
+     About = a dot grid that draws pixel icons (swarm-about.js)
+     Portfolio = sheets of water that slosh with the project strip (swarm-portfolio.js)
+     Contact = a globe with messages flying to and from Perth (swarm-contact.js)
 
    How the particles move:
    - Every particle has a "home": its spot in the current shape.
@@ -36,15 +36,26 @@
    Colours come from css/tokens.css.
    ============================================================ */
 
+import { createHomeShape } from './swarm-home.js';
+import { createAboutShape } from './swarm-about.js';
+import { createPortfolioShape } from './swarm-portfolio.js';
+import { createContactShape } from './swarm-contact.js';
+
 const PARTICLE_COUNT_DESKTOP = 14000;
 const PARTICLE_COUNT_PHONE = 5000;
 
-// The shapes. "sections" uses them in this order, one per section.
-const RING = 0;
-const GRID = 1;
-const WAVE = 2;
-const GLOBE = 3;
-const SECTION_SHAPES = [RING, GRID, WAVE, GLOBE];
+/* One shape per section, in page order. Each one is an object with:
+     layout(view)                   called when the window changes size
+     update(time, steps, presence)  called once a frame; presence is how much of it shows, 0..1
+     home(i, out)                   writes particle i's spot into out: x, y, z, size, and
+                                    light (0..1, how much of the accent colour it has at rest);
+                                    out.firm (0..1) holds it closer to its spot, for shapes that
+                                    must read clearly; out.thick (0..1) stops it springing past
+                                    its spot, like something moving in water;
+                                    out.jump = true moves it there at once
+     measure()                      optional: the page's layout changed
+     draw(context, presence, colors) optional: draws on top of the particles */
+const SHAPE_MAKERS = [createHomeShape, createAboutShape, createPortfolioShape, createContactShape];
 const SECTION_IDS = ['home', 'aboutMe', 'portfolio', 'contact'];
 const MORPH_ZONE = 0.7;              // share of the window height over which one shape turns into the next
 const MORPH_EASE = 0.025;            // how quickly the shown shape catches up with the scroll position, per frame
@@ -55,15 +66,11 @@ const SWARM_SIZE = 0.5;              // ring radius, as a share of the window wi
 const CAMERA_DISTANCE_PER_RADIUS = 2.4;   // the viewer stands this many ring radii from the middle
 const SMALLEST_PARTICLE = 0.8;       // pixels, before perspective
 const LARGEST_PARTICLE = 3;
-const SHARE_IN_RING = 0.9;           // the rest of the particles float in the halo
-const GRID_SPACING_DESKTOP = 17;     // pixels between grid dots (same as the old dot background)
-const GRID_SPACING_PHONE = 15;
-const GRID_DEPTH = 0.08;             // how far back the grid sits (a share of the camera distance): a little fainter than the swarm
-const GRID_DOT_SIZE = 1.6;           // pixels
-
+const THICK_DAMPING = 0.66;          // the same for particles a shape calls "thick": they never overshoot
 const DAMPING = 0.93;                // velocity kept each frame (lower = calmer)
 const STIFFEST_SPRING = 0.012;       // pull toward home, per frame
 const LOOSEST_SPRING = 0.0025;
+const FIRM_SPRING = 0.03;            // for particles a shape holds firmly in place
 
 // Reactions are kept gentle: particles should drift aside, not jump.
 const POINTER_RADIUS = 150;          // pixels around the pointer that it affects
@@ -83,6 +90,11 @@ const MAX_SCROLL_IMPULSE = 80;       // a big scroll counts as no more than this
 const MAX_SPEED = 4.5;               // speed limit for reactions (pixels per frame)
 const TRAVEL_SPEED = 0.012;          // particles far from home may go a little faster: this much per pixel away
 
+// Text with no card behind it. Particles passing behind it shrink and dim, so it stays easy to read.
+const QUIET_TEXT = '.hero-greeting, .hero-name, .hero-role, .hero-tagline, .section-title, .section-subtitle';
+const QUIET_EDGE = 26;               // pixels around the text over which they fade back
+const QUIET_SIZE = 0.5;
+
 const SPEED_FOR_FULL_COLOR = 4;      // pixels per frame at which a particle is fully lit
 
 // Particles are drawn in groups that share a colour, which is much faster
@@ -99,13 +111,15 @@ export function initSwarm() {
     const reduceMotion = prefersReducedMotion();
     const colors = readBackgroundColors();
     const fillStyles = makeFillStyles(colors);
+    const drawColors = {
+        bright: function (opacity) { return rgba(colors.accentLight, opacity); },
+        text: function (opacity) { return rgba(colors.text, opacity); }
+    };
 
     let width = 0;
     let height = 0;
     let swarmRadius = 0;
     let cameraDistance = 1000;
-    let gridDepth = 0;
-
     const count = isPhoneSized() ? PARTICLE_COUNT_PHONE : PARTICLE_COUNT_DESKTOP;
 
     // One entry per particle, in flat arrays (fast for thousands of particles).
@@ -123,28 +137,17 @@ export function initSwarm() {
     const particleSize = new Float32Array(count);
     const morphDelay = new Float32Array(count);   // 0..1: when this particle sets off for the next shape
 
-    // Ring: each particle's spot in the ring (about -1..1), its turn angle and turn speed.
-    const ringX = new Float32Array(count);
-    const ringY = new Float32Array(count);
-    const ringZ = new Float32Array(count);
-    const turnOffset = new Float32Array(count);
-    const turnSpeed = new Float32Array(count);
+    const restLight = new Float32Array(count);    // 0..1: accent colour it has without moving
 
-    // Grid, wave and globe spots. Each particle gets a random place number (slot)
-    // so the grid, wave and globe pick particles from all over the ring.
+    // Each particle gets a random place number, so every shape picks its
+    // particles from all over the shape before it.
     const slot = new Int32Array(count);
-    const gridX = new Float32Array(count);
-    const gridY = new Float32Array(count);
-    const waveAcross = new Float32Array(count);   // 0..1, left to right
-    const waveDeep = new Float32Array(count);     // 0..1, near to far
-    const globeHeight = new Float32Array(count);  // -1..1
-    const globeAngle = new Float32Array(count);
 
-    // findHome() writes its answer here instead of making a new object
+    // The shapes write their answers here instead of making a new object
     // for every particle every frame.
-    const home = { x: 0, y: 0, z: 0 };
-    let ringCentre = null;
-    let ringShape = null;
+    const home = { x: 0, y: 0, z: 0, size: 1, light: 0, firm: 0, thick: 0, jump: false };
+    const next = { x: 0, y: 0, z: 0, size: 1, light: 0, firm: 0, thick: 0, jump: false };
+    let shapes = [];
 
     // Lists of particle numbers per colour group, refilled every frame.
     const groupCount = SPEED_LEVELS * DEPTH_LEVELS;
@@ -164,12 +167,21 @@ export function initSwarm() {
     let scrollImpulse = 0;
     let lastScrollY = window.scrollY;
     let sectionTops = [];
+    let quietTexts = [];                // boxes of text to keep clear: [{ left, right, top, bottom }], on the page
+    let quietNow = [];                  // the ones on screen this frame, in screen pixels
+    const shownBlend = { from: 0, to: 1, amount: 0 };
     let shownProgress = -1;             // which shape is shown (0..3, between = changing), eased
 
     let lastFrameTime = performance.now();
     let time = Math.random() * 100000;  // start the wandering at a random point
 
     createParticles();
+    shapes = SHAPE_MAKERS.map(function (makeShape) {
+        return makeShape({
+            count: count, slot: slot, particleSize: particleSize,
+            isPhone: isPhoneSized(), isStill: reduceMotion, ripple: startRipple
+        });
+    });
     resizeCanvas();
     placeParticlesAtHome();
 
@@ -193,21 +205,7 @@ export function initSwarm() {
             slot[j] = swap;
         }
 
-        // The wave is a field of rows; wider than it is deep.
-        const waveColumns = Math.ceil(Math.sqrt(count * 2.2));
-        const waveRows = Math.ceil(count / waveColumns);
-
         for (let i = 0; i < count; i++) {
-            if (Math.random() < SHARE_IN_RING) {
-                placeInRing(i);
-            } else {
-                placeInHalo(i);
-            }
-
-            turnOffset[i] = Math.random() * Math.PI * 2;
-            // Particles nearer the middle turn faster than outer ones, so the shape swirls.
-            const distanceFromAxis = Math.sqrt(ringX[i] * ringX[i] + ringZ[i] * ringZ[i]);
-            turnSpeed[i] = (0.00008 + Math.random() * 0.00003) / (0.5 + distanceFromAxis);
             spring[i] = LOOSEST_SPRING + Math.random() * (STIFFEST_SPRING - LOOSEST_SPRING);
             morphDelay[i] = Math.random();
 
@@ -216,67 +214,6 @@ export function initSwarm() {
             particleSize[i] = SMALLEST_PARTICLE + (LARGEST_PARTICLE - SMALLEST_PARTICLE) * Math.pow(Math.random(), 3);
             currentSize[i] = particleSize[i];
 
-            const place = slot[i];
-            waveAcross[i] = (place % waveColumns) / (waveColumns - 1);
-            waveDeep[i] = Math.floor(place / waveColumns) / (waveRows - 1);
-
-            // Spread evenly over a sphere (a "Fibonacci sphere").
-            globeHeight[i] = 1 - 2 * (place + 0.5) / count;
-            globeAngle[i] = place * 2.39996;     // the golden angle, in radians
-        }
-    }
-
-    /* A spot in the ring: go round the loop (aroundLoop), then out from its
-       centre line by a random amount inside the tube. The tube is thicker in
-       three places, and the loop dips up and down twice, like a twisted ribbon. */
-    function placeInRing(i) {
-        const aroundLoop = Math.random() * Math.PI * 2;
-        const tubeThickness = 0.14 + 0.26 * (0.5 + 0.5 * Math.sin(aroundLoop * 3 + 1));
-        const aroundTube = Math.random() * Math.PI * 2;
-        const outFromCentre = tubeThickness * Math.sqrt(Math.random());
-
-        const distanceFromMiddle = 1 + outFromCentre * Math.cos(aroundTube);
-        ringX[i] = distanceFromMiddle * Math.cos(aroundLoop);
-        ringZ[i] = distanceFromMiddle * Math.sin(aroundLoop);
-        ringY[i] = outFromCentre * Math.sin(aroundTube) + 0.28 * Math.sin(aroundLoop * 2);
-    }
-
-    /* A spot in the halo: a random direction, anywhere from close in to a bit past the ring. */
-    function placeInHalo(i) {
-        const angle = Math.random() * Math.PI * 2;
-        const up = Math.random() * 2 - 1;
-        const ring = Math.sqrt(1 - up * up);
-        const distance = 0.3 + 1.05 * Math.random();
-        ringX[i] = Math.cos(angle) * ring * distance;
-        ringY[i] = up * distance;
-        ringZ[i] = Math.sin(angle) * ring * distance;
-    }
-
-    /* The grid fills the screen. It sits a little back from the viewer (so it
-       is drawn a bit fainter than the nearest swarm particles), and its spots are scaled up to
-       cancel the perspective, so the dots land exactly on the screen grid.
-       Particles that don't fit wait just outside the screen. */
-    function layoutGrid() {
-        let spacing = isPhoneSized() ? GRID_SPACING_PHONE : GRID_SPACING_DESKTOP;
-        while (Math.ceil(width / spacing) * Math.ceil(height / spacing) > count) {
-            spacing += 0.5;              // very large screens: spread the dots out
-        }
-        const columns = Math.ceil(width / spacing);
-        const rows = Math.ceil(height / spacing);
-        const dotsThatFit = columns * rows;
-        const undoPerspective = (cameraDistance + gridDepth) / cameraDistance;
-
-        for (let i = 0; i < count; i++) {
-            const place = slot[i];
-            if (place < dotsThatFit) {
-                gridX[i] = (spacing / 2 + (place % columns) * spacing - width / 2) * undoPerspective;
-                gridY[i] = (spacing / 2 + Math.floor(place / columns) * spacing - height / 2) * undoPerspective;
-            } else {
-                const angle = Math.random() * Math.PI * 2;
-                const away = 0.65 + Math.random() * 0.4;
-                gridX[i] = Math.cos(angle) * width * away * undoPerspective * 1.2;
-                gridY[i] = Math.sin(angle) * height * away * undoPerspective * 1.2;
-            }
         }
     }
 
@@ -285,6 +222,17 @@ export function initSwarm() {
             const section = document.getElementById(id);
             return section ? section.getBoundingClientRect().top + window.scrollY : 0;
         });
+        quietTexts = Array.from(document.querySelectorAll(QUIET_TEXT)).map(function (element) {
+            const text = document.createRange();
+            text.selectNodeContents(element);
+            const box = text.getBoundingClientRect();
+            return { left: box.left, right: box.right, top: box.top + window.scrollY, bottom: box.bottom + window.scrollY };
+        });
+        for (const shape of shapes) {
+            if (shape.measure) {
+                shape.measure();
+            }
+        }
     }
 
     function resizeCanvas() {
@@ -293,8 +241,10 @@ export function initSwarm() {
         height = size.height;
         swarmRadius = width * SWARM_SIZE;
         cameraDistance = swarmRadius * CAMERA_DISTANCE_PER_RADIUS;
-        gridDepth = cameraDistance * GRID_DEPTH;
-        layoutGrid();
+        const view = { width: width, height: height, radius: swarmRadius, cameraDistance: cameraDistance, isPhone: isPhoneSized() };
+        for (const shape of shapes) {
+            shape.layout(view);
+        }
         measureSections();
         if (reduceMotion) {
             placeParticlesAtHome();
@@ -304,13 +254,15 @@ export function initSwarm() {
 
     function placeParticlesAtHome() {
         const blend = currentBlend();
-        ringCentre = swarmCentre(time);
-        ringShape = swarmShape(time);
+        updateShapes(blend, 1);
+        const scatter = reduceMotion ? 2 : 20;
         for (let i = 0; i < count; i++) {
-            currentSize[i] = findHome(i, blend);
-            x[i] = home.x + (Math.random() - 0.5) * 20;
-            y[i] = home.y + (Math.random() - 0.5) * 20;
-            z[i] = home.z + (Math.random() - 0.5) * 20;
+            findHome(i, blend);
+            currentSize[i] = home.size;
+            restLight[i] = home.light;
+            x[i] = home.x + (Math.random() - 0.5) * scatter;
+            y[i] = home.y + (Math.random() - 0.5) * scatter;
+            z[i] = home.z + (Math.random() - 0.5) * scatter;
         }
     }
 
@@ -337,129 +289,51 @@ export function initSwarm() {
             shownProgress += Math.max(-limit, Math.min(limit, catchUp));
         }
 
-        const from = Math.min(SECTION_SHAPES.length - 2, Math.floor(shownProgress));
-        return {
-            from: SECTION_SHAPES[from],
-            to: SECTION_SHAPES[from + 1],
-            amount: shownProgress - from
-        };
+        const from = Math.min(SHAPE_MAKERS.length - 2, Math.floor(shownProgress));
+        shownBlend.from = from;
+        shownBlend.to = from + 1;
+        shownBlend.amount = shownProgress - from;
+        return shownBlend;
     }
 
-    /* Puts particle i's home right now into `home`, and returns its size.
-       While changing shape, particles set off at different moments
-       (morphDelay), so the change flows instead of moving in lockstep. */
+    /* How much of a shape is showing, 0..1. */
+    function presenceOf(n, blend) {
+        return n === blend.from ? 1 - blend.amount : (n === blend.to ? blend.amount : 0);
+    }
+
+    function updateShapes(blend, steps) {
+        for (let n = 0; n < shapes.length; n++) {
+            shapes[n].update(time, steps, presenceOf(n, blend));
+        }
+    }
+
+    /* Puts particle i's home right now into `home`. While changing shape,
+       particles set off at different moments (morphDelay), so the change
+       flows instead of moving in lockstep. */
     function findHome(i, blend) {
         let amount = blend.amount;
         if (amount > 0 && amount < 1) {
             amount = Math.min(1, Math.max(0, (amount - morphDelay[i] * 0.5) / 0.5));
             amount = amount * amount * (3 - 2 * amount);      // ease in and out
         }
+        home.jump = next.jump = false;
+        home.thick = next.thick = 0;
         if (amount >= 1) {
-            shapeHome(blend.to, i);
-        } else {
-            shapeHome(blend.from, i);
-            if (amount > 0) {
-                const fromX = home.x;
-                const fromY = home.y;
-                const fromZ = home.z;
-                shapeHome(blend.to, i);
-                home.x = fromX + (home.x - fromX) * amount;
-                home.y = fromY + (home.y - fromY) * amount;
-                home.z = fromZ + (home.z - fromZ) * amount;
-            }
+            shapes[blend.to].home(i, home);
+            return;
         }
-        // In the grid every dot is the same size.
-        const inGrid = (blend.from === GRID ? 1 - amount : 0) + (blend.to === GRID ? amount : 0);
-        return particleSize[i] + (GRID_DOT_SIZE - particleSize[i]) * inGrid;
-    }
-
-    function shapeHome(shape, i) {
-        if (shape === RING) {
-            ringHome(i);
-        } else if (shape === GRID) {
-            home.x = gridX[i];
-            home.y = gridY[i];
-            home.z = gridDepth;
-        } else if (shape === WAVE) {
-            waveHome(i);
-        } else {
-            globeHome(i);
+        shapes[blend.from].home(i, home);
+        if (amount > 0) {
+            shapes[blend.to].home(i, next);
+            home.x += (next.x - home.x) * amount;
+            home.y += (next.y - home.y) * amount;
+            home.z += (next.z - home.z) * amount;
+            home.size += (next.size - home.size) * amount;
+            home.light += (next.light - home.light) * amount;
+            home.thick += (next.thick - home.thick) * amount;
+            home.firm *= 1 - Math.min(1, amount * 4);             // let go early, so the change still flows
+            home.jump = home.jump && amount < 0.3;
         }
-    }
-
-    // ── The ring ──
-
-    /* The middle of the ring sits near the right edge of the screen, so the
-       left half sweeps across the page as a wide arc. It wanders a little
-       around that spot on slow, overlapping waves. */
-    function swarmCentre(t) {
-        return {
-            x: width * (0.4 + 0.06 * Math.sin(t * 0.00011) + 0.03 * Math.sin(t * 0.00027 + 1.3)),
-            y: height * (0.06 + 0.06 * Math.sin(t * 0.00017 + 0.5) + 0.03 * Math.sin(t * 0.00031 + 2.1)),
-            z: swarmRadius * 0.2 * Math.sin(t * 0.00013 + 2)
-        };
-    }
-
-    /* How stretched the ring is right now, and how much it is tilted. */
-    function swarmShape(t) {
-        const tilt = 1.05 + 0.25 * Math.sin(t * 0.00007);   // radians: about 60°, seen from above at an angle
-        return {
-            stretchX: 1.35 + 0.25 * Math.sin(t * 0.00019),
-            stretchY: 0.85 + 0.2 * Math.sin(t * 0.00023 + 1),
-            breathe: 1 + 0.07 * Math.sin(t * 0.0004),
-            tiltSine: Math.sin(tilt),
-            tiltCosine: Math.cos(tilt)
-        };
-    }
-
-    /* A particle's spot in the ring, turned around the vertical axis,
-       tilted, stretched, and moved to the ring's centre. */
-    function ringHome(i) {
-        const turn = turnOffset[i] + time * turnSpeed[i];
-        const turnSine = Math.sin(turn);
-        const turnCosine = Math.cos(turn);
-        const distance = swarmRadius * ringShape.breathe;
-
-        // Turn around the vertical (y) axis.
-        const turnedX = ringX[i] * turnCosine - ringZ[i] * turnSine;
-        const turnedZ = ringX[i] * turnSine + ringZ[i] * turnCosine;
-        const turnedY = ringY[i];
-
-        // Tilt toward the viewer (around the x axis).
-        const tiltedY = turnedY * ringShape.tiltCosine - turnedZ * ringShape.tiltSine;
-        const tiltedZ = turnedY * ringShape.tiltSine + turnedZ * ringShape.tiltCosine;
-
-        home.x = ringCentre.x + turnedX * distance * ringShape.stretchX;
-        home.y = ringCentre.y + tiltedY * distance * ringShape.stretchY;
-        home.z = ringCentre.z + tiltedZ * distance;
-    }
-
-    // ── The wave and the globe ──
-
-    /* A field of dots lying below eye level and stretching away, with slow
-       swells rolling across it. Perspective makes the far rows bunch up
-       toward a horizon just below the middle of the screen. */
-    function waveHome(i) {
-        const across = waveAcross[i];
-        const deep = waveDeep[i];
-        const swell = Math.sin(across * 10 + time * 0.0011) + 0.6 * Math.sin(deep * 8 - time * 0.0008 + across * 4);
-        home.x = (across - 0.5) * width * 1.8;
-        home.z = cameraDistance * (-0.3 + 2.6 * deep);
-        home.y = height * (0.3 + 0.07 * swell);
-    }
-
-    /* A slowly turning ball of dots off to the right. */
-    function globeHome(i) {
-        const up = globeHeight[i];
-        const around = Math.sqrt(1 - up * up);
-        const angle = globeAngle[i] + time * 0.00015;
-        const ballX = Math.cos(angle) * around;
-        const ballZ = Math.sin(angle) * around;
-        const tilt = 0.35;
-        const radius = Math.min(width, height) * 0.42;
-        home.x = width * 0.3 + ballX * radius;
-        home.y = (up * Math.cos(tilt) - ballZ * Math.sin(tilt)) * radius;
-        home.z = (up * Math.sin(tilt) + ballZ * Math.cos(tilt)) * radius;
     }
 
     // ── Each frame ──
@@ -478,9 +352,9 @@ export function initSwarm() {
 
     function moveParticles(steps) {
         const blend = currentBlend(steps);
-        ringCentre = swarmCentre(time);
-        ringShape = swarmShape(time);
-        const damping = Math.pow(DAMPING, steps);
+        updateShapes(blend, steps);
+        const looseDamping = Math.pow(DAMPING, steps);
+        const thickDamping = Math.pow(THICK_DAMPING, steps);
 
         // Ease the pointer's speed so a flick sweeps particles, a still pointer doesn't.
         pointer.movementX *= 0.85;
@@ -502,20 +376,31 @@ export function initSwarm() {
         }
 
         for (let i = 0; i < count; i++) {
-            currentSize[i] = findHome(i, blend);
+            findHome(i, blend);
+            currentSize[i] = home.size;
+            restLight[i] = home.light;
+            if (home.jump) {
+                x[i] = home.x;
+                y[i] = home.y;
+                z[i] = home.z;
+                velocityX[i] = velocityY[i] = velocityZ[i] = 0;
+                continue;
+            }
 
             // Spring toward home.
             const awayX = home.x - x[i];
             const awayY = home.y - y[i];
             const awayZ = home.z - z[i];
-            let pushX = awayX * spring[i];
-            let pushY = awayY * spring[i];
-            let pushZ = awayZ * spring[i];
+            const pull = spring[i] + (FIRM_SPRING - spring[i]) * home.firm;
+            const drift = 0.05 * (1 - 0.8 * home.firm);
+            let pushX = awayX * pull;
+            let pushY = awayY * pull;
+            let pushZ = awayZ * pull;
 
             // A gentle uneven drift so nothing looks rigid.
-            pushX += 0.05 * Math.sin(y[i] * 0.004 + time * 0.0007);
-            pushY += 0.05 * Math.sin(z[i] * 0.004 + time * 0.0006);
-            pushZ += 0.05 * Math.sin(x[i] * 0.004 + time * 0.0005);
+            pushX += drift * Math.sin(y[i] * 0.004 + time * 0.0007);
+            pushY += drift * Math.sin(z[i] * 0.004 + time * 0.0006);
+            pushZ += drift * Math.sin(x[i] * 0.004 + time * 0.0005);
 
             // Scrolling nudges particles the other way, loose ones more.
             pushY -= scrollImpulse * spring[i] * SCROLL_PUSH;
@@ -563,6 +448,7 @@ export function initSwarm() {
                 }
             }
 
+            const damping = looseDamping + (thickDamping - looseDamping) * home.thick;
             velocityX[i] = velocityX[i] * damping + pushX * steps;
             velocityY[i] = velocityY[i] * damping + pushY * steps;
             velocityZ[i] = velocityZ[i] * damping + pushZ * steps;
@@ -584,7 +470,28 @@ export function initSwarm() {
         }
     }
 
+    /* 1 = right behind some text, 0 = clear of it. */
+    function quietness(screenPlaceX, screenPlaceY) {
+        let most = 0;
+        for (let n = 0; n < quietNow.length; n++) {
+            const box = quietNow[n];
+            const outX = Math.max(box.left - screenPlaceX, screenPlaceX - box.right, 0);
+            const outY = Math.max(box.top - screenPlaceY, screenPlaceY - box.bottom, 0);
+            if (outX < QUIET_EDGE && outY < QUIET_EDGE) {
+                most = Math.max(most, 1 - Math.sqrt(outX * outX + outY * outY) / QUIET_EDGE);
+            }
+        }
+        return most;
+    }
+
     function drawParticles() {
+        const scrolled = window.scrollY;
+        quietNow = quietTexts.filter(function (box) {
+            return box.bottom > scrolled && box.top < scrolled + height;
+        }).map(function (box) {
+            return { left: box.left, right: box.right, top: box.top - scrolled, bottom: box.bottom - scrolled };
+        });
+
         context.clearRect(0, 0, width, height);
         groupSizes.fill(0);
 
@@ -605,7 +512,13 @@ export function initSwarm() {
             }
 
             const speed = Math.sqrt(velocityX[i] * velocityX[i] + velocityY[i] * velocityY[i] + velocityZ[i] * velocityZ[i]);
-            const speedLevel = Math.min(SPEED_LEVELS - 1, Math.floor((speed / SPEED_FOR_FULL_COLOR) * SPEED_LEVELS));
+            let lit = Math.max(speed / SPEED_FOR_FULL_COLOR, restLight[i]);
+            const quiet = quietness(screenX[i], screenY[i]);
+            if (quiet > 0) {
+                lit *= 1 - quiet;
+                screenSize[i] *= 1 - (1 - QUIET_SIZE) * quiet;
+            }
+            const speedLevel = Math.min(SPEED_LEVELS - 1, Math.floor(lit * SPEED_LEVELS));
             // perspective runs from about 0.7 (far) to 1.6 (near)
             const nearness = Math.min(1, Math.max(0, (perspective - 0.7) / 0.8));
             const depthLevel = Math.min(DEPTH_LEVELS - 1, Math.floor(nearness * DEPTH_LEVELS));
@@ -631,6 +544,14 @@ export function initSwarm() {
                 context.rect(screenX[i] - dotSize / 2, screenY[i] - dotSize / 2, dotSize, dotSize);
             }
             context.fill();
+        }
+
+        // Whatever a shape draws on top, once it has mostly formed.
+        for (let n = 0; n < shapes.length; n++) {
+            if (shapes[n].draw) {
+                const formed = Math.min(1, Math.max(0, (presenceOf(n, shownBlend) - 0.8) / 0.2));
+                shapes[n].draw(context, formed, drawColors);
+            }
         }
     }
 
@@ -701,11 +622,15 @@ export function initSwarm() {
         if (reduceMotion || !event.detail) {
             return;
         }
+        startRipple(event.detail.x, event.detail.y);
+    });
+
+    function startRipple(x, y) {
         if (ripples.length >= MAX_RIPPLES) {
             ripples.shift();
         }
-        ripples.push({ x: event.detail.x, y: event.detail.y, startTime: time, radius: 0, strength: 0 });
-    });
+        ripples.push({ x: x, y: y, startTime: time, radius: 0, strength: 0 });
+    }
 
     window.addEventListener('pointerdown', function (event) {
         if (clickedSomethingInteractive(event)) {
@@ -760,6 +685,7 @@ function readBackgroundColors() {
     return {
         accentLight: readCssColor('--color-accent-light', [169, 196, 238]),
         accent: readCssColor('--color-accent', [143, 179, 232]),
+        text: readCssColor('--color-text', [238, 241, 245]),
         rest: readCssColor('--particle-color', [142, 152, 164]),
         restOpacity: parseFloat(readCssValue('--particle-opacity')) || 0.16
     };
