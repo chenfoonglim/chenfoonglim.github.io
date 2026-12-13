@@ -59,6 +59,66 @@ dialog {
     animation: none;
 }
 
+/* While it grows or shrinks: the box changes size every frame, and its
+   contents keep their own layout and are only scaled along with it. */
+.project-dialog.is-moving .project-dialog-card {
+    max-height: none;
+    overflow: hidden;
+    /* The pop-up's glass over the card's: the card's shows while --pane is low */
+    background:
+        linear-gradient(125deg, rgb(255 255 255 / var(--glass-sheen)) 0%, transparent 34%),
+        linear-gradient(160deg, rgb(var(--surface-rgb) / calc(0.6 * var(--pane, 1))), rgb(var(--surface-rgb) / calc(0.74 * var(--pane, 1)))),
+        linear-gradient(160deg,
+            rgb(var(--glass-tint-rgb) / calc(var(--glass-tint-top) * (1 - var(--pane, 1)))),
+            rgb(var(--glass-tint-rgb) / calc(var(--glass-tint-bottom) * (1 - var(--pane, 1)))));
+    -webkit-backdrop-filter: blur(24px) saturate(170%) !important;    /* without Chrome's edge bending (glass-refraction.js) */
+    backdrop-filter: blur(24px) saturate(170%) !important;
+    will-change: transform;
+}
+
+.project-dialog.is-moving .project-dialog-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.project-dialog.is-moving .project-dialog-gallery,
+.project-dialog.is-moving .project-dialog-body {
+    will-change: transform, opacity;
+}
+
+/* The copy of the card that fades out (and back in) inside the box */
+.project-card.project-card-ghost {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    background: none;             /* the box behind it has the glass */
+    box-shadow: none;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    will-change: transform, opacity;
+    pointer-events: none;
+}
+
+/* The card's photo on its way to the image strip, under the card's sheet */
+.project-photo-flyer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    will-change: transform;
+    pointer-events: none;
+}
+
+.project-photo-flyer img {
+    max-width: none;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
 .project-dialog[open]::backdrop {
     animation: backdrop-appear 0.35s ease;
 }

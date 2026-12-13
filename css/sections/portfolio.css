@@ -169,7 +169,7 @@
 }
 
 .project-card:hover,
-.project-card:focus-within,
+.project-card:has(:focus-visible),
 .project-card.is-centred {            /* phones: the card in the middle (centred-card.js) */
     --panel-shadow: var(--shadow-card-raised);
 }
@@ -177,7 +177,7 @@
 /* A card in use glows: the whole rim softly lit, plus a brighter patch.
    Under the mouse the patch follows the pointer; with keyboard focus
    (no pointer) it drifts slowly along the top instead (panel.css). */
-.project-card:focus-within::before,
+.project-card:has(:focus-visible)::before,
 .project-card.is-centred::before {
     background:
         radial-gradient(220px circle at var(--drift) 0%, var(--glow-patch), transparent 100%),
@@ -278,7 +278,7 @@
    the photo with its text trailing behind, and the photo zooms and drifts.
    The rules here only change the light and shadow. */
 .project-card:hover .project-card-body,
-.project-card:focus-within .project-card-body,
+.project-card:has(:focus-visible) .project-card-body,
 .project-card.is-centred .project-card-body {
     box-shadow:
         inset 0 1px 0 rgb(255 255 255 / calc(var(--glass-rim) * 0.75)),
@@ -357,7 +357,7 @@
     inset: 0;
 }
 
-/* The card shows the focus ring instead (see :focus-within above) */
+/* The card shows the focus ring instead (see :focus-visible above) */
 .project-card-button:focus-visible {
     outline: none;
 }

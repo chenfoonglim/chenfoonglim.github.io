@@ -68,6 +68,10 @@ export function initGlassRefraction(selector) {
             return;     // hidden right now; the ResizeObserver will call again when it shows
         }
 
+        if (element.closest('.is-moving')) {
+            return;     // growing or shrinking (card-morph.js): too slow to redraw every frame
+        }
+
         const sizeKey = width + 'x' + height;
         if (lastSize.get(element) === sizeKey) {
             return;     // nothing changed

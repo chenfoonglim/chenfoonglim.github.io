@@ -1,6 +1,6 @@
 /* ============================================================
    card-motion.js: how a project card moves while it's in use (under
-   the mouse, focused, or in the middle of the strip on phones).
+   the mouse, focused with the keyboard, or in the middle of the strip on phones).
 
    Everything runs on springs (springs.js), each part on its own:
      - the card lifts a little
@@ -73,7 +73,7 @@ function setUpCard(card) {
     let running = false;
 
     function update() {
-        const inUse = slot.matches(':hover') || card.matches(':focus-within, .is-centred');
+        const inUse = slot.matches(':hover') || card.matches('.is-centred') || Boolean(card.querySelector(':focus-visible'));
         sheetMotion.target = inUse ? (pressed ? PRESSED : 1) : 0;
         photoMotion.target = inUse ? 1 : 0;
         for (const line of lines) {

@@ -26,8 +26,8 @@ export function initProjectDialog(projects) {
     setUpDialog(dialog);
     closeOnBackdropClick(dialog);
 
-    // Opened from a card, the dialog grows out of the card's text sheet and
-    // shrinks back into it on closing (card-morph.js). Every way of closing
+    // Opened from a card, the whole card grows into the dialog and the
+    // dialog shrinks back into it on closing (card-morph.js). Every way of closing
     // (the button, the backdrop, Esc) goes through dialog.close(), which
     // waits for the shrink before really closing.
     const panel = dialog.querySelector('.project-dialog-card');
@@ -62,11 +62,11 @@ export function initProjectDialog(projects) {
             ? card.querySelector('.project-card-button')
             : event.target.closest('[data-open-project]');
         if (cardButton) {
-            showProject(cardButton.dataset.projectId, card ? card.querySelector('.project-card-body') : null);
+            showProject(cardButton.dataset.projectId, card);
         }
     });
 
-    function showProject(projectId, fromSheet) {
+    function showProject(projectId, fromCard) {
         const project = projects[projectId];
         if (!project) {
             console.error('project-dialog.js: no project with id "' + projectId + '"');
@@ -80,12 +80,25 @@ export function initProjectDialog(projects) {
         fillGallery(project);
         fillLinks(project);
 
-        cameFromCard = Boolean(fromSheet);
-        morph.open(fromSheet, function () {
+        cameFromCard = Boolean(fromCard);
+        if (fromCard) {
+            keepPhotoShape(fromCard);
+        }
+        morph.open(fromCard, function () {
             openDialog(dialog);
             panel.scrollTop = 0;
             gallery.scrollLeft = 0;
         });
+    }
+
+    // The first image in the strip is the card's photo. Giving it the photo's
+    // shape now means its place is right before the browser has loaded it again.
+    function keepPhotoShape(card) {
+        const photo = card.querySelector('.project-card-image');
+        const firstImage = gallery.querySelector('img');
+        if (photo && photo.naturalWidth && firstImage) {
+            firstImage.style.aspectRatio = photo.naturalWidth + ' / ' + photo.naturalHeight;
+        }
     }
 
     function fillTags(project) {
