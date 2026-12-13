@@ -51,9 +51,7 @@
       "tools": [
         { "id": "git", "label": "Git" },
         { "id": "agile", "label": "Agile" },
-        { "id": "oop", "label": "OOP" },
-        { "id": "excel", "label": "Excel" },
-        { "id": "google-sheets", "label": "Google Sheets" }
+        { "id": "oop", "label": "OOP" }
       ]
     }
   ]

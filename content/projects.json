@@ -1,6 +1,47 @@
 {
   "projects": [
     {
+      "id": "koto-sushi",
+      "track": "software",
+      "title": "Koto Sushi",
+      "year": "2026",
+      "type": "Website",
+      "tools": [
+        "nextjs",
+        "react",
+        "typescript",
+        "css",
+        "ui-ux-design",
+        "git"
+      ],
+      "summary": "Menu website for Koto Sushi, a Japanese restaurant with two locations in Perth.",
+      "description": "The website for Koto Sushi, a Japanese restaurant with locations in Alexander Heights and Innaloo. Each location has its own page with its menu, prices, opening hours and contact details. Selecting a dish opens a larger photo with its price and allergen advice. On phones, dish photos drift across the first screen like a sushi conveyor belt, and can be swiped or tapped. The site is built with Next.js and TypeScript, exported as static pages and hosted on Cloudflare. Menus are kept in data files, so a price or dish can be changed without editing the pages.",
+      "images": [
+        {
+          "file": "images/koto-sushi/home.png",
+          "alt": "Koto Sushi home page with sushi trays and links to both locations"
+        },
+        {
+          "file": "images/koto-sushi/menu.png",
+          "alt": "Koto Sushi menu page listing don dishes with photos and prices"
+        },
+        {
+          "file": "images/koto-sushi/dish.png",
+          "alt": "Koto Sushi dish pop-up showing Karaage Chicken Don with its price and allergen advice"
+        },
+        {
+          "file": "images/koto-sushi/phone.png",
+          "alt": "Koto Sushi Innaloo page on a phone, with the conveyor belt of sushi photos at the bottom"
+        }
+      ],
+      "links": [
+        {
+          "label": "Visit website",
+          "url": "https://kotosushi.com.au"
+        }
+      ]
+    },
+    {
       "id": "portfolio",
       "track": "software",
       "title": "Personal Portfolio Website",
@@ -10,30 +51,35 @@
         "html",
         "css",
         "javascript",
-        "ui-ux-design"
+        "ui-ux-design",
+        "git"
       ],
       "summary": "This website, built with HTML, CSS and JavaScript, without a framework.",
       "description": "This website, built with HTML, CSS and JavaScript, without a framework. A Python script generates the page from structured content files. The background is a canvas animation of about 14,000 particles (fewer on phones) that change formation between sections.",
       "images": [
         {
           "file": "images/portfolio/1.png",
-          "alt": "Portfolio website: hero section with name, role and photo"
+          "alt": "Portfolio website home section with name, role and photo"
         },
         {
           "file": "images/portfolio/2.png",
-          "alt": "Portfolio website: screenshot 2"
+          "alt": "Portfolio website About section with background and education"
         },
         {
           "file": "images/portfolio/3.png",
-          "alt": "Portfolio website: screenshot 3"
+          "alt": "Portfolio website project cards"
         },
         {
           "file": "images/portfolio/4.png",
-          "alt": "Portfolio website: screenshot 4"
+          "alt": "Portfolio website pop-up with details of one project"
         },
         {
           "file": "images/portfolio/5.png",
-          "alt": "Portfolio website: screenshot 5"
+          "alt": "Portfolio website contact form with a globe of particles behind it"
+        },
+        {
+          "file": "images/portfolio/6.png",
+          "alt": "Portfolio website home section on a phone"
         }
       ],
       "links": []
@@ -70,6 +116,50 @@
       "links": []
     },
     {
+      "id": "notella",
+      "track": "software",
+      "title": "Notella",
+      "year": "2026",
+      "type": "Web app",
+      "tools": [
+        "python",
+        "flask",
+        "sqlalchemy",
+        "sqlite",
+        "javascript",
+        "html",
+        "css",
+        "chatgpt-api",
+        "git",
+        "agile"
+      ],
+      "summary": "A study app for Markdown notes, flashcards and quizzes generated from notes. Built in a team of three.",
+      "description": "A study web app built by a team of three for the Agile Web Development unit at UWA. Students write notes in Markdown with a live preview, study with flashcard decks, and generate multiple-choice quizzes from their notes through the OpenAI API. Notes and decks can be made public for other students to browse and copy. The app is built with Flask, SQLAlchemy and SQLite. Individual contributions included the note editor, dashboard, user accounts and profile page, the initial database models, and fixes for cross-site scripting (XSS).",
+      "images": [
+        {
+          "file": "images/notella/note-editor.png",
+          "alt": "Notella note editor with Markdown on the left and a live preview on the right"
+        },
+        {
+          "file": "images/notella/dashboard.png",
+          "alt": "Notella dashboard showing a student's notes"
+        },
+        {
+          "file": "images/notella/flashcards.png",
+          "alt": "Notella flashcard study session"
+        },
+        {
+          "file": "images/notella/quiz-results.png",
+          "alt": "Notella quiz results with the score and correct answers"
+        },
+        {
+          "file": "images/notella/discover.png",
+          "alt": "Notella Discover page with public notes from other students"
+        }
+      ],
+      "links": []
+    },
+    {
       "id": "stars",
       "track": "software",
       "title": "UWA STARS App",
@@ -78,7 +168,9 @@
       "tools": [
         "react-native",
         "typescript",
-        "supabase"
+        "supabase",
+        "git",
+        "agile"
       ],
       "summary": "A React Native app for nursing students to track internship requirements and deadlines.",
       "description": "A mobile app for UWA nursing students to track the requirements they must complete before an internship, along with their deadlines. The requirements were gathered directly from staff at the UWA School of Nursing. The app is built with React Native and uses Supabase for authentication and real-time data sync.",
