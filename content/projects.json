@@ -11,6 +11,7 @@
         "react",
         "typescript",
         "css",
+        "figma",
         "git"
       ],
       "summary": "Menu website for Koto Sushi, a Japanese restaurant with two locations in Perth.",
@@ -31,6 +32,10 @@
         {
           "file": "images/koto-sushi/phone.png",
           "alt": "Koto Sushi Innaloo page on a phone, with the conveyor belt of sushi photos at the bottom"
+        },
+        {
+          "file": "images/koto-sushi/figma.png",
+          "alt": "Early Figma design of the Koto Sushi menu page"
         }
       ],
       "links": [
@@ -50,10 +55,11 @@
         "html",
         "css",
         "javascript",
+        "figma",
         "git"
       ],
-      "summary": "This website, built with HTML, CSS and JavaScript, without a framework.",
-      "description": "This website, built with HTML, CSS and JavaScript, without a framework. A Python script generates the page from structured content files. The background is a canvas animation of about 14,000 particles (fewer on phones) that change formation between sections.",
+      "summary": "This website, built with HTML, CSS and JavaScript.",
+      "description": "This website, built with HTML, CSS and JavaScript. A Python script generates the page from structured content files. The background is a canvas animation of about 14,000 particles (fewer on phones) that change formation between sections.",
       "images": [
         {
           "file": "images/portfolio/1.png",
@@ -128,6 +134,7 @@
         "html",
         "css",
         "chatgpt-api",
+        "figma",
         "git"
       ],
       "summary": "A study app for Markdown notes, flashcards and quizzes generated from notes. Built in a team of three.",
@@ -152,6 +159,14 @@
         {
           "file": "images/notella/discover.png",
           "alt": "Notella Discover page with public notes from other students"
+        },
+        {
+          "file": "images/notella/figma-dashboard.png",
+          "alt": "Notella notes and flashcard deck dashboards designed in Figma"
+        },
+        {
+          "file": "images/notella/figma.png",
+          "alt": "Notella components in Figma, including the navigation bar variants and note cards"
         }
       ],
       "links": []
@@ -166,10 +181,11 @@
         "react-native",
         "typescript",
         "supabase",
+        "figma",
         "git"
       ],
       "summary": "A React Native app for nursing students to track internship requirements and deadlines.",
-      "description": "A mobile app for UWA nursing students to track the requirements they must complete before an internship, along with their deadlines. The requirements were gathered directly from staff at the UWA School of Nursing. The app is built with React Native and uses Supabase for authentication and real-time data sync.",
+      "description": "A mobile app for UWA nursing students to track the requirements they must complete before an internship, along with their deadlines. The requirements were gathered directly from staff at the UWA School of Nursing. The interface was designed in Figma first, using component variants and a clickable prototype. The app is built with React Native and uses Supabase for authentication and real-time data sync.",
       "images": [
         {
           "file": "images/stars/dashboard.png",
@@ -186,6 +202,18 @@
         {
           "file": "images/stars/search.png",
           "alt": "STARS app requirement search screen"
+        },
+        {
+          "file": "images/stars/figma-prototype.png",
+          "alt": "STARS app prototype in Figma, with arrows linking the login, dashboard, list, account and calendar screens"
+        },
+        {
+          "file": "images/stars/figma-variants.png",
+          "alt": "STARS requirement cards in Figma, with a variant for each status"
+        },
+        {
+          "file": "images/stars/figma-design-system.png",
+          "alt": "STARS design system in Figma with typography, colours and spacing"
         }
       ],
       "links": []
@@ -227,7 +255,8 @@
       "type": "Desktop app",
       "tools": [
         "java",
-        "javafx"
+        "javafx",
+        "figma"
       ],
       "summary": "A JavaFX desktop application for running surveys and charting the results.",
       "description": "A desktop application for managing surveys, built in Java with JavaFX. Administrators create and distribute surveys, and respondents sign in with a separate role to complete them. Responses are stored between sessions, and results are presented as charts and summaries.",
