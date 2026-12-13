@@ -102,7 +102,7 @@
         "ollama"
       ],
       "summary": "A chat application for AI models running locally through Ollama. It works offline and saves conversations to disk.",
-      "description": "A chat application for large language models that run on the user's own computer through Ollama. It is built with Next.js 15, React and Tailwind CSS. Conversations are saved to disk, and a response continues to generate if the user switches to another chat. System prompt, temperature, top-k, top-p and context size can be set for each conversation. Messages support Markdown, syntax-highlighted code and KaTeX equations. Users can also attach images, view the model's reasoning, or enable web search through the Brave Search API, which cites its sources.",
+      "description": "A chat application for large language models that run on the user's own computer through Ollama. It is built with Next.js, React and Tailwind CSS. Conversations are saved to disk, and a response continues to generate if the user switches to another chat. System prompt, temperature, top-k, top-p and context size can be set for each conversation. Messages support Markdown, syntax-highlighted code and KaTeX equations. Users can also attach images, view the model's reasoning, or turn on web search, which uses DuckDuckGo and Google News and lists its sources.",
       "images": [
         {
           "file": "images/aipaca/Chat_window.png",
@@ -286,7 +286,7 @@
         "python"
       ],
       "summary": "A two-player Snake game written in Python.",
-      "description": "A two-player version of Snake written in Python. Both players share one keyboard and compete to collect food and outlast each other, with scores updated live at the top of the screen. Developed independently, outside of coursework.",
+      "description": "A two-player version of Snake written in Python, with a Tkinter interface. Both players share one keyboard and compete to collect food and outlast each other, with scores updated live at the top of the screen. Developed independently, outside of coursework.",
       "images": [
         {
           "file": "images/snake-game/snake.png",
