@@ -29,10 +29,12 @@
       "label": "Data, APIs & tools",
       "tools": [
         { "id": "supabase", "label": "Supabase" },
+        { "id": "postgresql", "label": "PostgreSQL" },
         { "id": "mysql", "label": "MySQL" },
         { "id": "sqlite", "label": "SQLite" },
         { "id": "chatgpt-api", "label": "ChatGPT API" },
         { "id": "ollama", "label": "Ollama" },
+        { "id": "suricata", "label": "Suricata" },
         { "id": "git", "label": "Git" }
       ]
     },

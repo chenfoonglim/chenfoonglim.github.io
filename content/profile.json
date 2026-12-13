@@ -86,9 +86,9 @@
 
   "portfolio": {
     "title": "Portfolio",
-    "subtitle": "Software projects, graphic design and illustration.",
+    "subtitle": "Software, security, graphic design and illustration.",
     "tracks": [
-      { "id": "software", "label": "Dev projects" },
+      { "id": "software", "label": "Dev & security" },
       { "id": "design", "label": "Art portfolio" }
     ]
   },

@@ -89,6 +89,30 @@
       "links": []
     },
     {
+      "id": "security-assessment",
+      "track": "software",
+      "title": "Startup Security Assessment",
+      "year": "2026",
+      "type": "Security",
+      "tools": [
+        "supabase",
+        "postgresql"
+      ],
+      "summary": "A security assessment of a startup. Main finding: any account could be deleted with no login.",
+      "description": "A security assessment of an online marketplace startup, carried out by a team of five for a UWA cybersecurity unit. The company gave permission and is not named because of a non-disclosure agreement.\n\nMain finding: any account could be deleted without logging in. Now fixed.\n\nOther findings contributed:\n• Visitors had more database permissions than needed\n• A database rule was assigned to the wrong user group\n• The admin page's address was listed publicly\n• No limit on repeated database requests\n• Missing browser security headers",
+      "images": [
+        {
+          "file": "images/security-assessment/account-deletion.png",
+          "alt": "Diagram of the account deletion problem: before the fix, a request sent without logging in deleted the account; after the fix, it is refused"
+        },
+        {
+          "file": "images/security-assessment/process.png",
+          "alt": "Steps of the assessment: permission, testing, report, sandbox and retest"
+        }
+      ],
+      "links": []
+    },
+    {
       "id": "aipaca",
       "track": "software",
       "title": "AIpaca",
@@ -214,6 +238,38 @@
         {
           "file": "images/stars/figma-design-system.png",
           "alt": "STARS design system in Figma with typography, colours and spacing"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "security-labs",
+      "track": "software",
+      "title": "Defensive Security Labs",
+      "year": "2026",
+      "type": "Security",
+      "tools": [
+        "python",
+        "suricata"
+      ],
+      "summary": "Small security tools written in Python, including an intrusion detector and a fake API key that raises an alert when used.",
+      "description": "Small demos written for a UWA cybersecurity unit and tested on sample data.\n\n• Intrusion detection: flags port scans, SQL injection and repeated failed logins. A custom rule was also tested in Suricata, an open-source detection tool.\n• Bait credentials: raises an alert when a fake API key or password is used.\n• Access control: guest, student and admin roles, where students can only read their own profile.\n• Image watermarking: a hidden TrustMark watermark was still readable after an AI edit, compression, blurring and cropping.",
+      "images": [
+        {
+          "file": "images/security-labs/detector.png",
+          "alt": "Intrusion detector results: alerts for a port scan, SQL injection and password guessing"
+        },
+        {
+          "file": "images/security-labs/access-control.png",
+          "alt": "Access control results: students can read their own profile but not another student's, and only admins can delete tickets"
+        },
+        {
+          "file": "images/security-labs/honeytoken.png",
+          "alt": "Bait credential results: three normal events raise no alert, and one request using the fake API key raises a high alert"
+        },
+        {
+          "file": "images/security-labs/watermark.png",
+          "alt": "A cat picture after an AI edit, compression, and blurring and cropping, with the hidden watermark found each time"
         }
       ],
       "links": []

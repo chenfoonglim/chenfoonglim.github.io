@@ -48,7 +48,7 @@
     <link rel="stylesheet" href="css/components/buttons.css?v=8a2c521d">
     <link rel="stylesheet" href="css/components/tags.css?v=7a9dcea0">
     <link rel="stylesheet" href="css/components/forms.css?v=aea9ee83">
-    <link rel="stylesheet" href="css/components/dialogs.css?v=6e8bf65a">
+    <link rel="stylesheet" href="css/components/dialogs.css?v=fac2f5cd">
     <link rel="stylesheet" href="css/sections/hero.css?v=10a8c48c">
     <link rel="stylesheet" href="css/sections/about.css?v=ae93d61b">
     <link rel="stylesheet" href="css/sections/portfolio.css?v=16356b74">
@@ -158,7 +158,7 @@
                             </div>
                             <div class="skill-row">
                                 <dt class="skill-row-label">Data, APIs &amp; tools</dt>
-                                <dd><ul class="skill-tag-list"><li><button class="skill-tag" type="button" data-skill="supabase" aria-expanded="false">Supabase<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="mysql" aria-expanded="false">MySQL<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="sqlite" aria-expanded="false">SQLite<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="chatgpt-api" aria-expanded="false">ChatGPT API<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="ollama" aria-expanded="false">Ollama<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="git" aria-expanded="false">Git<span class="skill-tag-dot" aria-hidden="true"></span></button></li></ul></dd>
+                                <dd><ul class="skill-tag-list"><li><button class="skill-tag" type="button" data-skill="supabase" aria-expanded="false">Supabase<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="postgresql" aria-expanded="false">PostgreSQL<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="mysql" aria-expanded="false">MySQL<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="sqlite" aria-expanded="false">SQLite<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="chatgpt-api" aria-expanded="false">ChatGPT API<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="ollama" aria-expanded="false">Ollama<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="suricata" aria-expanded="false">Suricata<span class="skill-tag-dot" aria-hidden="true"></span></button></li><li><button class="skill-tag" type="button" data-skill="git" aria-expanded="false">Git<span class="skill-tag-dot" aria-hidden="true"></span></button></li></ul></dd>
                             </div>
                             <div class="skill-row">
                                 <dt class="skill-row-label">Design</dt>
@@ -174,12 +174,12 @@
             <div class="container container-wide">
                 <header class="section-header">
                     <h2 class="section-title">Portfolio</h2>
-                    <p class="section-subtitle">Software projects, graphic design and illustration.</p>
+                    <p class="section-subtitle">Software, security, graphic design and illustration.</p>
                 </header>
                 <hr class="section-divider">
 
                 <div class="project-tabs" role="group" aria-label="Project type">
-                    <button class="project-tab" type="button" data-track="software" aria-pressed="true">Dev projects</button>
+                    <button class="project-tab" type="button" data-track="software" aria-pressed="true">Dev &amp; security</button>
                     <button class="project-tab" type="button" data-track="design" aria-pressed="false">Art portfolio</button>
                 </div>
 
@@ -212,6 +212,21 @@
                                         </h3>
                                         <p class="project-card-summary">This website, built with HTML, CSS and JavaScript.</p>
                                         <ul class="tag-list project-card-tools" aria-label="Tools"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">Figma</li><li class="tag">Git</li></ul>
+                                        <p class="project-card-year">2026</p>
+                                    </div>
+                                </article>
+                            </li>
+                            <li>
+                                <article class="panel project-card">
+                                    <img class="project-card-image" src="images/web/security-assessment/account-deletion-800.webp" alt="" loading="lazy">
+                                    <div class="project-card-body">
+                                        <img class="project-card-reflection" src="images/web/security-assessment/account-deletion-800.webp" alt="" aria-hidden="true" loading="lazy">
+                                        <p class="tag tag-type project-card-type">Security</p>
+                                        <h3 class="project-card-title">
+                                            <button class="project-card-button" type="button" data-project-id="security-assessment">Startup Security Assessment</button>
+                                        </h3>
+                                        <p class="project-card-summary">A security assessment of a startup. Main finding: any account could be deleted with no login.</p>
+                                        <ul class="tag-list project-card-tools" aria-label="Tools"><li class="tag">Supabase</li><li class="tag">PostgreSQL</li></ul>
                                         <p class="project-card-year">2026</p>
                                     </div>
                                 </article>
@@ -258,6 +273,21 @@
                                         <p class="project-card-summary">A React Native app for nursing students to track internship requirements and deadlines.</p>
                                         <ul class="tag-list project-card-tools" aria-label="Tools"><li class="tag">React Native</li><li class="tag">TypeScript</li><li class="tag">Supabase</li><li class="tag">Figma</li><li class="tag">Git</li></ul>
                                         <p class="project-card-year">2025</p>
+                                    </div>
+                                </article>
+                            </li>
+                            <li>
+                                <article class="panel project-card">
+                                    <img class="project-card-image" src="images/web/security-labs/detector-800.webp" alt="" loading="lazy">
+                                    <div class="project-card-body">
+                                        <img class="project-card-reflection" src="images/web/security-labs/detector-800.webp" alt="" aria-hidden="true" loading="lazy">
+                                        <p class="tag tag-type project-card-type">Security</p>
+                                        <h3 class="project-card-title">
+                                            <button class="project-card-button" type="button" data-project-id="security-labs">Defensive Security Labs</button>
+                                        </h3>
+                                        <p class="project-card-summary">Small security tools written in Python, including an intrusion detector and a fake API key that raises an alert when used.</p>
+                                        <ul class="tag-list project-card-tools" aria-label="Tools"><li class="tag">Python</li><li class="tag">Suricata</li></ul>
+                                        <p class="project-card-year">2026</p>
                                     </div>
                                 </article>
                             </li>
@@ -592,6 +622,29 @@
               ],
               "links": []
             },
+            "security-assessment": {
+              "title": "Startup Security Assessment",
+              "year": "2026",
+              "type": "Security",
+              "tools": [
+                "Supabase",
+                "PostgreSQL"
+              ],
+              "description": "A security assessment of an online marketplace startup, carried out by a team of five for a UWA cybersecurity unit. The company gave permission and is not named because of a non-disclosure agreement.\n\nMain finding: any account could be deleted without logging in. Now fixed.\n\nOther findings contributed:\n• Visitors had more database permissions than needed\n• A database rule was assigned to the wrong user group\n• The admin page's address was listed publicly\n• No limit on repeated database requests\n• Missing browser security headers",
+              "images": [
+                {
+                  "thumbnail": "images/web/security-assessment/account-deletion-800.webp",
+                  "large": "images/web/security-assessment/account-deletion-1800.webp",
+                  "alt": "Diagram of the account deletion problem: before the fix, a request sent without logging in deleted the account; after the fix, it is refused"
+                },
+                {
+                  "thumbnail": "images/web/security-assessment/process-800.webp",
+                  "large": "images/web/security-assessment/process-1800.webp",
+                  "alt": "Steps of the assessment: permission, testing, report, sandbox and retest"
+                }
+              ],
+              "links": []
+            },
             "aipaca": {
               "title": "AIpaca",
               "year": "2026",
@@ -726,6 +779,39 @@
                   "thumbnail": "images/web/stars/figma-design-system-800.webp",
                   "large": "images/web/stars/figma-design-system-1800.webp",
                   "alt": "STARS design system in Figma with typography, colours and spacing"
+                }
+              ],
+              "links": []
+            },
+            "security-labs": {
+              "title": "Defensive Security Labs",
+              "year": "2026",
+              "type": "Security",
+              "tools": [
+                "Python",
+                "Suricata"
+              ],
+              "description": "Small demos written for a UWA cybersecurity unit and tested on sample data.\n\n• Intrusion detection: flags port scans, SQL injection and repeated failed logins. A custom rule was also tested in Suricata, an open-source detection tool.\n• Bait credentials: raises an alert when a fake API key or password is used.\n• Access control: guest, student and admin roles, where students can only read their own profile.\n• Image watermarking: a hidden TrustMark watermark was still readable after an AI edit, compression, blurring and cropping.",
+              "images": [
+                {
+                  "thumbnail": "images/web/security-labs/detector-800.webp",
+                  "large": "images/web/security-labs/detector-1800.webp",
+                  "alt": "Intrusion detector results: alerts for a port scan, SQL injection and password guessing"
+                },
+                {
+                  "thumbnail": "images/web/security-labs/access-control-800.webp",
+                  "large": "images/web/security-labs/access-control-1800.webp",
+                  "alt": "Access control results: students can read their own profile but not another student's, and only admins can delete tickets"
+                },
+                {
+                  "thumbnail": "images/web/security-labs/honeytoken-800.webp",
+                  "large": "images/web/security-labs/honeytoken-1800.webp",
+                  "alt": "Bait credential results: three normal events raise no alert, and one request using the fake API key raises a high alert"
+                },
+                {
+                  "thumbnail": "images/web/security-labs/watermark-800.webp",
+                  "large": "images/web/security-labs/watermark-1800.webp",
+                  "alt": "A cat picture after an AI edit, compression, and blurring and cropping, with the hidden watermark found each time"
                 }
               ],
               "links": []
@@ -975,6 +1061,13 @@
                 "portfolio",
                 "notella"
               ],
+              "supabase": [
+                "security-assessment",
+                "stars"
+              ],
+              "postgresql": [
+                "security-assessment"
+              ],
               "tailwind-css": [
                 "aipaca"
               ],
@@ -983,6 +1076,7 @@
               ],
               "python": [
                 "notella",
+                "security-labs",
                 "snake-game"
               ],
               "flask": [
@@ -1001,8 +1095,8 @@
               "react-native": [
                 "stars"
               ],
-              "supabase": [
-                "stars"
+              "suricata": [
+                "security-labs"
               ],
               "php": [
                 "ai-matcher"
