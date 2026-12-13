@@ -58,7 +58,7 @@ file, so it is easy to paste into an AI tool or a form). Then build.
 **Add a project:**
 1. Put its images in `images/<project-id>/`.
 2. Add an entry to `content/projects.json` (copy an existing one). `track` is
-   `software` (Dev Projects tab) or `design` (Art Portfolio tab). `tools` uses
+   `software` (Dev projects tab) or `design` (Art portfolio tab). `tools` uses
    ids from `content/tools.json`. The first image becomes the card thumbnail.
 3. Make the web-sized images, then build:
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   project-tabs.js: the "Dev Projects" / "Art Portfolio" buttons.
+   project-tabs.js: the "Dev projects" / "Art portfolio" buttons.
    Each button has data-track="software" (or "design") and shows
    the matching panel, data-track-panel="software".
    ============================================================ */

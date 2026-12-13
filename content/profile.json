@@ -7,21 +7,21 @@
 
   "nav": [
     { "label": "Home", "target": "home", "icon": "nav-home" },
-    { "label": "About Me", "target": "aboutMe", "icon": "nav-about" },
+    { "label": "About me", "target": "aboutMe", "icon": "nav-about" },
     { "label": "Portfolio", "target": "portfolio", "icon": "nav-portfolio" },
-    { "label": "Contact Me", "target": "contact", "icon": "nav-contact" }
+    { "label": "Contact me", "target": "contact", "icon": "nav-contact" }
   ],
 
   "hero": {
     "greeting": "Hey, I'm",
     "name": "Chen Foong Lim (Sam)",
     "role": "Developer & Designer",
-    "tagline": "Building software and websites, doodling on the side.",
+    "tagline": "Building software and websites, with design on the side.",
     "photo": {
       "file": "images/selfPhoto.png",
       "alt": "Portrait of Chen Foong Lim"
     },
-    "messageButtonLabel": "Message Me",
+    "messageButtonLabel": "Message me",
     "cv": {
       "label": "Download CV",
       "file": "content/CV-LimChenFoong.pdf",
@@ -44,9 +44,9 @@
     "background": {
       "title": "Background",
       "paragraphs": [
-        "I finished my Bachelor of Science at UWA in 2026, majoring in Computer Science and Cybersecurity. I build websites and apps, and I usually design them too.",
-        "For the UWA School of Nursing, I built STARS, a React Native app that helps nursing students keep track of their internship requirements. I worked with staff from the school to figure out what it needed to do.",
-        "Away from code, I was Creative Assistant Director for UWA's Malaysian Cultural Society, making posters and merch for our events. I also post digital illustrations as [@floofing_doodles](https://www.instagram.com/floofing_doodles/)."
+        "Computer Science and Cybersecurity graduate from UWA (2026) who builds websites and apps, and usually designs them too.",
+        "Projects include STARS, a React Native app built for the UWA School of Nursing to help students keep track of their internship requirements. Staff from the school helped define its features.",
+        "Design work includes event posters and merchandise as Creative Assistant Director of UWA's Malaysian Cultural Society, and digital illustrations published as [@floofing_doodles](https://www.instagram.com/floofing_doodles/)."
       ]
     },
     "education": {
@@ -59,7 +59,7 @@
       "wamLabel": "WAM"
     },
     "workAreas": {
-      "title": "What I work on",
+      "title": "Areas of work",
       "items": [
         {
           "title": "Web development",
@@ -71,31 +71,31 @@
         },
         {
           "title": "Cybersecurity",
-          "text": "Half of my degree. I plan logins, permissions and how user data is stored before I start building."
+          "text": "Half of the degree. Logins, permissions and data storage are planned before building starts."
         },
         {
           "title": "Art & design",
-          "text": "Posters, merch, report layouts and digital illustration in Figma, Affinity, Procreate and Canva."
+          "text": "Posters, merchandise, report layouts and digital illustration in Figma, Affinity, Procreate and Canva."
         }
       ]
     },
     "skillsTitle": "Skills & tools",
-    "skillsHint": "The ones with a dot open the projects I used them in.",
+    "skillsHint": "Select a tool with a dot to see the projects that use it.",
     "skillsUsedInLabel": "Used in"
   },
 
   "portfolio": {
     "title": "Portfolio",
-    "subtitle": "A selection of my work across software development and creative design, from mobile apps and AI-powered tools to event posters and digital illustrations.",
+    "subtitle": "Software projects, graphic design and illustration.",
     "tracks": [
-      { "id": "software", "label": "Dev Projects" },
-      { "id": "design", "label": "Art Portfolio" }
+      { "id": "software", "label": "Dev projects" },
+      { "id": "design", "label": "Art portfolio" }
     ]
   },
 
   "contact": {
-    "title": "Contact Me",
-    "subtitle": "Have a project in mind, want to collaborate, or just want to say hi? Feel free to reach out.",
+    "title": "Contact me",
+    "subtitle": "Open to roles and project enquiries. Use the form below or send an email.",
     "details": [
       { "label": "Email", "value": "s.chenfoong.lim@gmail.com", "icon": "mail" },
       { "label": "Location", "value": "Perth, WA, Australia", "icon": "location" },
@@ -110,15 +110,15 @@
         "subject": { "label": "Subject", "placeholder": "What's this about?" },
         "message": { "label": "Message", "placeholder": "Message here" }
       },
-      "submitLabel": "Send Message",
+      "submitLabel": "Send message",
       "sendingLabel": "Sending…",
       "success": {
-        "title": "Message Sent!",
-        "message": "Thanks for reaching out. I'll get back to you as soon as possible."
+        "title": "Message sent",
+        "message": "Thank you for your message. You'll get a reply as soon as possible."
       },
       "error": {
         "title": "Something went wrong",
-        "message": "Your message could not be sent. Please try again or contact me directly by email."
+        "message": "Your message could not be sent. Please try again, or send an email instead."
       }
     }
   }

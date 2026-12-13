@@ -8,6 +8,7 @@
 import { openDialog, setUpDialog, closeOnBackdropClick } from './dialogs.js';
 import { openLightbox } from './lightbox.js';
 import { createCardMorph } from './card-morph.js';
+import { closeOnSwipeDown } from './swipe-close.js';
 
 export function initProjectDialog(projects) {
     const dialog = document.getElementById('project-dialog');
@@ -29,7 +30,8 @@ export function initProjectDialog(projects) {
     // shrinks back into it on closing (card-morph.js). Every way of closing
     // (the button, the backdrop, Esc) goes through dialog.close(), which
     // waits for the shrink before really closing.
-    const morph = createCardMorph(dialog, dialog.querySelector('.project-dialog-card'));
+    const panel = dialog.querySelector('.project-dialog-card');
+    const morph = createCardMorph(dialog, panel);
     const reallyClose = HTMLDialogElement.prototype.close.bind(dialog);
     dialog.close = function () {
         if (!morph.close(reallyClose)) {
@@ -39,6 +41,14 @@ export function initProjectDialog(projects) {
     dialog.addEventListener('cancel', function (event) {
         event.preventDefault();
         dialog.close();
+    });
+
+    // Phones: swipe down to close. Opened from a card, it shrinks back into
+    // the card from wherever the finger let go; otherwise it slides away.
+    let cameFromCard = false;
+    closeOnSwipeDown(dialog, panel, {
+        isBusy: function () { return panel.style.transform !== ''; },
+        closesItself: function () { return cameFromCard; },
     });
 
     // One listener for every card: the card's title button carries the project id.
@@ -70,8 +80,10 @@ export function initProjectDialog(projects) {
         fillGallery(project);
         fillLinks(project);
 
+        cameFromCard = Boolean(fromSheet);
         morph.open(fromSheet, function () {
             openDialog(dialog);
+            panel.scrollTop = 0;
             gallery.scrollLeft = 0;
         });
     }

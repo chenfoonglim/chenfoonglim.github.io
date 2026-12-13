@@ -12,8 +12,8 @@
         "javascript",
         "ui-ux-design"
       ],
-      "summary": "This site. Built from scratch with vanilla HTML, CSS, and JavaScript with a project lightbox, swipeable gallery, and responsive layout.",
-      "description": "This site. Designed and built from scratch with vanilla HTML, CSS, and JavaScript. Features include a project lightbox with swipeable image gallery, animated UI elements, and a fully responsive layout.",
+      "summary": "This website, built with HTML, CSS and JavaScript, without a framework.",
+      "description": "This website, built with HTML, CSS and JavaScript, without a framework. A Python script generates the page from structured content files. The background is a canvas animation of about 14,000 particles (fewer on phones) that change formation between sections.",
       "images": [
         {
           "file": "images/portfolio/1.png",
@@ -51,8 +51,8 @@
         "tailwind-css",
         "ollama"
       ],
-      "summary": "A local AI chat app powered by Ollama. Runs fully offline with multi-conversation history, streaming, and per-chat settings.",
-      "description": "A local AI chat application built with Next.js 15 (App Router) and React, styled with Tailwind CSS. Uses Ollama as the backend to run large language models entirely locally. Features a multi-conversation sidebar with persistent chat history saved to disk, background streaming so switching chats never interrupts generation, and per-conversation settings including temperature, top-k/p, context window size, and system prompt. The UI renders markdown, syntax-highlighted code blocks, and KaTeX math equations. Optional features include web search via the Brave Search API with cited sources, a reasoning/thinking mode that surfaces the model's internal thought process, and image attachment support.",
+      "summary": "A chat application for AI models running locally through Ollama. It works offline and saves conversations to disk.",
+      "description": "A chat application for large language models that run on the user's own computer through Ollama. It is built with Next.js 15, React and Tailwind CSS. Conversations are saved to disk, and a response continues to generate if the user switches to another chat. System prompt, temperature, top-k, top-p and context size can be set for each conversation. Messages support Markdown, syntax-highlighted code and KaTeX equations. Users can also attach images, view the model's reasoning, or enable web search through the Brave Search API, which cites its sources.",
       "images": [
         {
           "file": "images/aipaca/Chat_window.png",
@@ -80,8 +80,8 @@
         "typescript",
         "supabase"
       ],
-      "summary": "A React Native mobile app helping nursing students track internship pre-requisites and deadlines.",
-      "description": "A cross-platform mobile application built for UWA nursing students to track internship pre-requisites. Developed in close collaboration with clients from the UWA School of Nursing, the app uses Supabase for real-time database sync and authentication, and was designed with a clean, accessible UI to suit students in a healthcare setting.",
+      "summary": "A React Native app for nursing students to track internship requirements and deadlines.",
+      "description": "A mobile app for UWA nursing students to track the requirements they must complete before an internship, along with their deadlines. The requirements were gathered directly from staff at the UWA School of Nursing. The app is built with React Native and uses Supabase for authentication and real-time data sync.",
       "images": [
         {
           "file": "images/stars/dashboard.png",
@@ -113,8 +113,8 @@
         "mysql",
         "chatgpt-api"
       ],
-      "summary": "Full-stack hackathon web app using ChatGPT API to intelligently match employees with employers.",
-      "description": "A full-stack hackathon web application that uses the ChatGPT API to intelligently match job seekers with employers based on skills, experience, and preferences. Built under time pressure during a 24-hour hackathon, the app handles both employer and candidate profiles, performs AI-driven compatibility scoring, and presents ranked match results through a clean web interface.",
+      "summary": "A hackathon web app that uses the ChatGPT API to match job seekers with employers.",
+      "description": "A full-stack web app built during a 24-hour hackathon. Job seekers and employers each create a profile, and the ChatGPT API scores their compatibility based on skills, experience and preferences. The results are presented as a ranked list. The app is built with PHP and MySQL.",
       "images": [
         {
           "file": "images/ai-matcher/login.png",
@@ -142,8 +142,8 @@
         "javafx",
         "oop"
       ],
-      "summary": "A desktop survey tool with persistent storage, analytics dashboards, and clean UI design.",
-      "description": "A desktop survey-management tool built with JavaFX featuring persistent storage, an analytics dashboard, and multi-role access. The system allows administrators to create and distribute surveys, while respondents can submit answers through a polished GUI. Data is stored persistently and results are visualised through charts and summary views. Designed with a clean, professional UI.",
+      "summary": "A JavaFX desktop application for running surveys and charting the results.",
+      "description": "A desktop application for managing surveys, built in Java with JavaFX. Administrators create and distribute surveys, and respondents sign in with a separate role to complete them. Responses are stored between sessions, and results are presented as charts and summaries.",
       "images": [
         {
           "file": "images/survey-mgmt/login.png",
@@ -170,8 +170,8 @@
         "python",
         "oop"
       ],
-      "summary": "A two-player retro Snake game with real-time state management, collision detection, and score tracking.",
-      "description": "A two-player retro Snake game written in Python featuring real-time state management, collision detection and a live scoreboard. Each player controls a snake on the same keyboard, competing to eat food and outlast the other. The game loop is tightly optimised to maintain consistent frame timing, and the codebase follows OOP principles for clean extensibility.",
+      "summary": "A two-player Snake game written in Python.",
+      "description": "A two-player version of Snake written in Python. Both players share one keyboard and compete to collect food and outlast each other, with scores updated live at the top of the screen. Developed independently, outside of coursework.",
       "images": [
         {
           "file": "images/snake-game/snake.png",
@@ -190,8 +190,8 @@
         "canva",
         "affinity"
       ],
-      "summary": "Designed a business card and promotional banner for Brighttanica Perth.",
-      "description": "Designed a business card and promotional banner for Brighttanica Perth.",
+      "summary": "Business card and promotional banner design for Brighttanica Perth.",
+      "description": "A business card and a promotional banner for Brighttanica Perth, designed in Canva and Affinity.",
       "images": [
         {
           "file": "images/bright/1.png",
@@ -218,8 +218,8 @@
         "canva",
         "affinity"
       ],
-      "summary": "Designed a professional report template as part of a Digital Content internship at UWA's School of Health and Clinical Sciences. Also led photographer selection and documented usage agreements for the final report.",
-      "description": "Designed and delivered a professional report template for the Leading Thriving Workplaces final report during a Digital Content internship at UWA's School of Health and Clinical Sciences. Identified and evaluated local photographers, led team discussions to select the most suitable candidate, and negotiated and documented usage agreements for the report.",
+      "summary": "Report template designed during a Digital Content internship at UWA's School of Health and Clinical Sciences.",
+      "description": "The template for the Leading Thriving Workplaces final report, designed during a Digital Content internship at UWA's School of Health and Clinical Sciences. The internship also involved researching local photographers, leading the team discussions to select one, and negotiating and documenting the usage agreements for the report.",
       "images": [
         {
           "file": "images/ltw/1.png",
@@ -238,8 +238,8 @@
         "canva",
         "procreate"
       ],
-      "summary": "Served as Creative Assistant Director for UWA's Malaysian Cultural Society. Designed event posters, merchandise, and promotional materials, and helped shape the club's visual identity across social media and physical events.",
-      "description": "Served as Creative Assistant Director for UWA's Malaysian Cultural Society. Designed event posters, merchandise, and promotional materials across cultural nights, fundraisers, and society events. Coordinated team decoration for major cultural events and worked closely with the executive committee to strengthen the club's visual identity across social media and physical events.",
+      "summary": "Event posters and merchandise for UWA's Malaysian Cultural Society, designed as Creative Assistant Director.",
+      "description": "Posters, merchandise and promotional material for cultural nights, fundraisers and other society events, designed as Creative Assistant Director of UWA's Malaysian Cultural Society. The role also included coordinating team decoration for major events, and working with the executive committee on the club's visual identity on social media and at events.",
       "images": [
         {
           "file": "images/event-posters/0.png",
@@ -283,8 +283,8 @@
         "affinity",
         "photoshop"
       ],
-      "summary": "Original digital illustrations and character art posted on @floofing_doodles, ranging from fan art to original characters and scenes.",
-      "description": "Original digital illustrations and character art published under the @floofing_doodles brand on Instagram and YouTube. The body of work spans fan art, original characters, environment pieces, and stylised portraits, produced primarily in Procreate with occasional post-processing in Affinity/Lightroom/Photoshop. The YouTube channel features speedpaint videos showcasing the creative process.",
+      "summary": "Fan art, original characters and scenes published as @floofing_doodles.",
+      "description": "Digital illustrations published on Instagram and YouTube as @floofing_doodles. The work includes fan art, original characters, environments and stylised portraits. Most pieces are drawn in Procreate, with some finished in Affinity, Lightroom or Photoshop. The YouTube channel hosts speedpaint videos of the drawing process.",
       "images": [
         {
           "file": "images/digital-illus/1.png",

@@ -21,6 +21,7 @@ import { initImageProtection } from './features/image-protection.js';
 import { initPressSprings } from './features/press-springs.js';
 import { initCentredCard } from './features/centred-card.js';
 import { initDiscLight } from './features/disc-light.js';
+import { initCardMotion } from './features/card-motion.js';
 
 // Text the scripts need (project details, form messages), written into the page by build.py from content/*.json.
 const pageData = readPageData();
@@ -42,3 +43,4 @@ initImageProtection();
 initPressSprings();
 initCentredCard();
 initDiscLight();
+initCardMotion();

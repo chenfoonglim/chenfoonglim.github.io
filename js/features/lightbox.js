@@ -3,9 +3,11 @@
    image in the project dialog.
    Images sit side by side in a scroll-snapping track, so phones
    can swipe; the arrow buttons and arrow keys scroll it too.
+   Swiping down closes it (swipe-close.js).
    ============================================================ */
 
 import { openDialog, setUpDialog } from './dialogs.js';
+import { closeOnSwipeDown } from './swipe-close.js';
 
 let lightbox = null;
 let track = null;
@@ -23,6 +25,7 @@ export function initLightbox() {
     }
 
     setUpDialog(lightbox);
+    closeOnSwipeDown(lightbox, track);
 
     previousButton.addEventListener('click', function () {
         showImage(currentImageIndex() - 1, true);

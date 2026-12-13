@@ -38,12 +38,14 @@ dialog {
     background: var(--dialog-backdrop);
     -webkit-backdrop-filter: blur(10px) saturate(140%);
     backdrop-filter: blur(10px) saturate(140%);
+    opacity: calc(1 - var(--swipe, 0) * 0.8);      /* clears as the dialog is swiped down (swipe-close.js) */
 }
 
 .project-dialog-card {
     position: relative;
     max-height: 88vh;
     overflow-y: auto;
+    overscroll-behavior: none;  /* no bounce at the top, where a swipe down closes it */
     scrollbar-width: thin;      /* glass look: css/components/panel.css (.panel-dense) */
 }
 
@@ -177,7 +179,17 @@ dialog {
     height: 100vh;
     max-height: none;
     margin: 0;
-    background: rgba(0, 0, 0, 0.92);
+    overflow: hidden;
+    background: rgb(0 0 0 / calc(0.92 * (1 - var(--swipe, 0))));      /* clears as it's swiped down */
+}
+
+.lightbox,
+.lightbox-track {
+    touch-action: pan-x pinch-zoom;       /* up and down belongs to swipe-close.js */
+}
+
+.lightbox .icon-button {
+    opacity: calc(1 - var(--swipe, 0) * 3);
 }
 
 .lightbox::backdrop {
@@ -255,7 +267,7 @@ dialog {
     background: rgb(var(--accent-rgb) / 0.15);
 }
 
-.lightbox-arrow:disabled {
+.lightbox .lightbox-arrow:disabled {
     opacity: 0.25;
     cursor: default;
 }

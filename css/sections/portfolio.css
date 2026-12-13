@@ -137,6 +137,7 @@
 
 .project-card {
     --sheet-overlap: var(--radius-large);     /* how far the sheet covers the photo */
+    --sheet-spare: 30px;                      /* how far the sheet runs on past the card's bottom (hidden) */
 
     position: relative;
     display: flex;
@@ -149,7 +150,7 @@
         0 0 0 0.5px var(--glass-outline),
         var(--panel-ring),
         var(--panel-shadow);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: box-shadow 0.25s ease;
 }
 
 /* The card's edge, above the photo and the sheet (same edges as panel.css) */
@@ -171,7 +172,6 @@
 .project-card:focus-within,
 .project-card.is-centred {            /* phones: the card in the middle (centred-card.js) */
     --panel-shadow: var(--shadow-card-raised);
-    transform: translateY(-3px);
 }
 
 /* A card in use glows: the whole rim softly lit, plus a brighter patch.
@@ -221,7 +221,6 @@
     object-fit: cover;
     object-position: top center;
     transform-origin: 50% 100%;   /* zooms from its bottom edge, which stays hidden under the sheet */
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);    /* slow and smooth */
 }
 
 /* The frosted sheet holding the text: rounded top corners over the photo,
@@ -234,19 +233,19 @@
     flex: 1;
     flex-direction: column;
     margin-top: calc(-1 * var(--sheet-overlap));
-    margin-bottom: -12px;                         /* runs on past the card's bottom, so rising never shows a gap */
-    padding: 1.5rem 1.5rem calc(1.5rem + 12px);
+    margin-bottom: calc(-1 * var(--sheet-spare));  /* runs on past the card's bottom, so rising never shows a gap */
+    padding: 1.5rem 1.5rem calc(1.5rem + var(--sheet-spare));
     border-radius: var(--radius-large) var(--radius-large) 0 0;
     /* Solid past where the photo ends underneath (even when the card is
        hovered), then easing out smoothly: a sudden change in how fast it
        fades showed as a line. */
     background: linear-gradient(180deg,
         rgb(var(--surface-rgb)) 0,
-        rgb(var(--surface-rgb)) 2rem,
-        rgb(var(--surface-rgb) / 0.82) 2.75rem,
-        rgb(var(--surface-rgb) / 0.55) 3.75rem,
-        rgb(var(--surface-rgb) / 0.33) 4.75rem,
-        rgb(var(--surface-rgb) / 0.2) 5.75rem,
+        rgb(var(--surface-rgb)) 2.75rem,
+        rgb(var(--surface-rgb) / 0.82) 3.5rem,
+        rgb(var(--surface-rgb) / 0.55) 4.5rem,
+        rgb(var(--surface-rgb) / 0.33) 5.5rem,
+        rgb(var(--surface-rgb) / 0.2) 6.5rem,
         rgb(var(--glass-tint-rgb) / 0.02));
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
@@ -254,8 +253,7 @@
         inset 0 1px 0 rgb(255 255 255 / calc(var(--glass-rim) * 0.6)),
         inset 0 0 0 0.5px var(--glass-hairline),
         0 -6px 16px -4px rgb(0 0 0 / 0.45);
-    /* Leaving: settles straight back, no bounce */
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    transition: box-shadow 0.4s ease;
 }
 
 /* The sheet's top edge lights up where the mouse is (--light-x comes from
@@ -275,18 +273,17 @@
     pointer-events: none;
 }
 
-/* In use, the card comes apart into layers, each moving in its own way:
-   the card lifts, the sheet rises a little further a beat later with a
-   small springy overshoot, and the photo slowly zooms in. Pressing settles the sheet back down. */
+/* In use, the card comes apart into layers that move on their own springs
+   (js/features/card-motion.js): the card lifts, the sheet slides up over
+   the photo with its text trailing behind, and the photo zooms and drifts.
+   The rules here only change the light and shadow. */
 .project-card:hover .project-card-body,
 .project-card:focus-within .project-card-body,
 .project-card.is-centred .project-card-body {
-    transform: translateY(-6px);
     box-shadow:
         inset 0 1px 0 rgb(255 255 255 / calc(var(--glass-rim) * 0.75)),
         inset 0 0 0 0.5px var(--glass-hairline),
         0 -10px 22px -4px rgb(0 0 0 / 0.55);
-    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.06s, box-shadow 0.4s ease 0.06s;
 }
 
 .project-card:hover .project-card-body::before,
@@ -294,28 +291,9 @@
     opacity: 1;
 }
 
-.project-card:hover .project-card-image,
-.project-card:focus-within .project-card-image,
-.project-card.is-centred .project-card-image {
-    transform: scale(1.05);
-}
-
 .project-card:hover .project-card-reflection,
 .project-card.is-centred .project-card-reflection {
     opacity: 0.4;
-}
-
-.project-card:active .project-card-body {
-    transform: translateY(-1px);
-    transition: transform 0.15s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .project-card .project-card-body,
-    .project-card .project-card-image {
-        transform: none !important;
-        transition: none;
-    }
 }
 
 /* The main tag (the project's type) sits alone above the title */
