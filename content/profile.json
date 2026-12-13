@@ -44,8 +44,8 @@
     "background": {
       "title": "Background",
       "paragraphs": [
-        "Computer Science and Cybersecurity graduate from UWA (2026) who builds websites and apps, and usually designs them too.",
-        "Projects include STARS, a React Native app built for the UWA School of Nursing to help students keep track of their internship requirements. Staff from the school helped define its features.",
+        "Computer Science and Cybersecurity graduate from UWA (2026) who builds websites and apps, and usually handles the UI/UX design too.",
+        "Newest projects include the website for Koto Sushi, a Japanese restaurant with two locations in Perth, where customers can browse each location's menu, prices and opening hours. Another is Notella, a study web app developed by a team of three using Agile. Earlier work includes STARS, a React Native app built in a UWA unit for the School of Nursing.",
         "Design work includes event posters and merchandise as Creative Assistant Director of UWA's Malaysian Cultural Society, and digital illustrations published as [@floofing_doodles](https://www.instagram.com/floofing_doodles/)."
       ]
     },
@@ -67,7 +67,7 @@
         },
         {
           "title": "Mobile & desktop",
-          "text": "Mobile apps in React Native and Swift. Desktop software in Java (JavaFX) and Python."
+          "text": "Mobile apps in React Native and Swift. Object-oriented desktop software in Java (JavaFX) and Python."
         },
         {
           "title": "Cybersecurity",

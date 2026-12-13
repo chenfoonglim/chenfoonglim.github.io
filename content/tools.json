@@ -26,32 +26,24 @@
       ]
     },
     {
-      "label": "Data & APIs",
+      "label": "Data, APIs & tools",
       "tools": [
         { "id": "supabase", "label": "Supabase" },
         { "id": "mysql", "label": "MySQL" },
         { "id": "sqlite", "label": "SQLite" },
         { "id": "chatgpt-api", "label": "ChatGPT API" },
-        { "id": "ollama", "label": "Ollama" }
+        { "id": "ollama", "label": "Ollama" },
+        { "id": "git", "label": "Git" }
       ]
     },
     {
       "label": "Design",
       "tools": [
-        { "id": "ui-ux-design", "label": "UI/UX design" },
         { "id": "figma", "label": "Figma" },
         { "id": "photoshop", "label": "Photoshop" },
         { "id": "affinity", "label": "Affinity" },
         { "id": "procreate", "label": "Procreate" },
         { "id": "canva", "label": "Canva" }
-      ]
-    },
-    {
-      "label": "Workflow",
-      "tools": [
-        { "id": "git", "label": "Git" },
-        { "id": "agile", "label": "Agile" },
-        { "id": "oop", "label": "OOP" }
       ]
     }
   ]

@@ -11,7 +11,6 @@
         "react",
         "typescript",
         "css",
-        "ui-ux-design",
         "git"
       ],
       "summary": "Menu website for Koto Sushi, a Japanese restaurant with two locations in Perth.",
@@ -51,7 +50,6 @@
         "html",
         "css",
         "javascript",
-        "ui-ux-design",
         "git"
       ],
       "summary": "This website, built with HTML, CSS and JavaScript, without a framework.",
@@ -130,8 +128,7 @@
         "html",
         "css",
         "chatgpt-api",
-        "git",
-        "agile"
+        "git"
       ],
       "summary": "A study app for Markdown notes, flashcards and quizzes generated from notes. Built in a team of three.",
       "description": "A study web app built by a team of three for the Agile Web Development unit at UWA. Students write notes in Markdown with a live preview, study with flashcard decks, and generate multiple-choice quizzes from their notes through the OpenAI API. Notes and decks can be made public for other students to browse and copy. The app is built with Flask, SQLAlchemy and SQLite. Individual contributions included the note editor, dashboard, user accounts and profile page, the initial database models, and fixes for cross-site scripting (XSS).",
@@ -169,8 +166,7 @@
         "react-native",
         "typescript",
         "supabase",
-        "git",
-        "agile"
+        "git"
       ],
       "summary": "A React Native app for nursing students to track internship requirements and deadlines.",
       "description": "A mobile app for UWA nursing students to track the requirements they must complete before an internship, along with their deadlines. The requirements were gathered directly from staff at the UWA School of Nursing. The app is built with React Native and uses Supabase for authentication and real-time data sync.",
@@ -231,8 +227,7 @@
       "type": "Desktop app",
       "tools": [
         "java",
-        "javafx",
-        "oop"
+        "javafx"
       ],
       "summary": "A JavaFX desktop application for running surveys and charting the results.",
       "description": "A desktop application for managing surveys, built in Java with JavaFX. Administrators create and distribute surveys, and respondents sign in with a separate role to complete them. Responses are stored between sessions, and results are presented as charts and summaries.",
@@ -259,8 +254,7 @@
       "year": "2022",
       "type": "Game",
       "tools": [
-        "python",
-        "oop"
+        "python"
       ],
       "summary": "A two-player Snake game written in Python.",
       "description": "A two-player version of Snake written in Python. Both players share one keyboard and compete to collect food and outlast each other, with scores updated live at the top of the screen. Developed independently, outside of coursework.",
