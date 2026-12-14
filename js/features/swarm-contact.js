@@ -39,7 +39,7 @@ const CITIES = [
 ];
 
 const LAND_SHARE = 0.8;              // of the particles; the rest are scattered thinly over the sea, or draw the envelopes
-const ROOM_BESIDE_FORM = 150;        // pixels needed on each side of the form for the wide layout
+const ROOM_BESIDE_FORM = 115;        // pixels needed on each side of the form for the wide layout (contact.css leaves 130 from 961px up)
 const GLOBE_OVER_HEADING = 26;       // pixels the globe above the heading reaches down behind it
 
 // The envelopes: place (share of the space left of the form, share of the window

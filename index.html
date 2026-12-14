@@ -40,19 +40,55 @@
     <!-- Styles, in order: variables, base, layout, components, sections.
          Each "asset" placeholder becomes the file path plus a version
          fingerprint, so browsers re-download a file only when it changes (see build.py). -->
-    <link rel="stylesheet" href="css/tokens.css?v=b2502fa7">
+    <!-- Versions of the scripts main.js imports, written by build.py -->
+    <script type="importmap">
+    { "imports": {
+        "./js/features/card-morph.js": "./js/features/card-morph.js?v=6ab6338c",
+        "./js/features/card-motion.js": "./js/features/card-motion.js?v=126550c1",
+        "./js/features/card-tools.js": "./js/features/card-tools.js?v=741ea3c4",
+        "./js/features/centred-card.js": "./js/features/centred-card.js?v=e0978f64",
+        "./js/features/contact-form.js": "./js/features/contact-form.js?v=d91ea6ed",
+        "./js/features/copy-cv.js": "./js/features/copy-cv.js?v=8f96db51",
+        "./js/features/dialogs.js": "./js/features/dialogs.js?v=8fb7efe8",
+        "./js/features/disc-light.js": "./js/features/disc-light.js?v=00dc87bf",
+        "./js/features/displacement-map.js": "./js/features/displacement-map.js?v=911d512b",
+        "./js/features/glass-light.js": "./js/features/glass-light.js?v=4e269228",
+        "./js/features/glass-map.js": "./js/features/glass-map.js?v=6baeec09",
+        "./js/features/glass-refraction.js": "./js/features/glass-refraction.js?v=97d9ef18",
+        "./js/features/image-protection.js": "./js/features/image-protection.js?v=b0bfa9ad",
+        "./js/features/lens-view.js": "./js/features/lens-view.js?v=c9117075",
+        "./js/features/lightbox.js": "./js/features/lightbox.js?v=c254a71b",
+        "./js/features/nav-highlight.js": "./js/features/nav-highlight.js?v=c50f6de2",
+        "./js/features/nav-lens.js": "./js/features/nav-lens.js?v=0381eee4",
+        "./js/features/press-springs.js": "./js/features/press-springs.js?v=cacfab5b",
+        "./js/features/project-dialog.js": "./js/features/project-dialog.js?v=aa7c09af",
+        "./js/features/project-tabs.js": "./js/features/project-tabs.js?v=5cbdf217",
+        "./js/features/skills.js": "./js/features/skills.js?v=e3ba99d6",
+        "./js/features/springs.js": "./js/features/springs.js?v=2078c66c",
+        "./js/features/strip-fade.js": "./js/features/strip-fade.js?v=ba4a2fb5",
+        "./js/features/swarm-about.js": "./js/features/swarm-about.js?v=226cd639",
+        "./js/features/swarm-contact.js": "./js/features/swarm-contact.js?v=f6b1c9fc",
+        "./js/features/swarm-home.js": "./js/features/swarm-home.js?v=c3d519b4",
+        "./js/features/swarm-land-map.js": "./js/features/swarm-land-map.js?v=65e14996",
+        "./js/features/swarm-portfolio.js": "./js/features/swarm-portfolio.js?v=aa2c7fbf",
+        "./js/features/swarm.js": "./js/features/swarm.js?v=0abba8ff",
+        "./js/features/swipe-close.js": "./js/features/swipe-close.js?v=9a6c17ff",
+        "./js/page-data.js": "./js/page-data.js?v=d14cf2a8"
+    } }
+    </script>
+    <link rel="stylesheet" href="css/tokens.css?v=490b8966">
     <link rel="stylesheet" href="css/base.css?v=29f60734">
     <link rel="stylesheet" href="css/layout.css?v=e81ec856">
-    <link rel="stylesheet" href="css/components/panel.css?v=2798c370">
+    <link rel="stylesheet" href="css/components/panel.css?v=d8800b4d">
     <link rel="stylesheet" href="css/components/nav.css?v=53ebb9ca">
     <link rel="stylesheet" href="css/components/buttons.css?v=8a2c521d">
     <link rel="stylesheet" href="css/components/tags.css?v=7a9dcea0">
     <link rel="stylesheet" href="css/components/forms.css?v=aea9ee83">
     <link rel="stylesheet" href="css/components/dialogs.css?v=fac2f5cd">
-    <link rel="stylesheet" href="css/sections/hero.css?v=10a8c48c">
-    <link rel="stylesheet" href="css/sections/about.css?v=d60d75b8">
-    <link rel="stylesheet" href="css/sections/portfolio.css?v=16356b74">
-    <link rel="stylesheet" href="css/sections/contact.css?v=10180c4b">
+    <link rel="stylesheet" href="css/sections/hero.css?v=0dae6693">
+    <link rel="stylesheet" href="css/sections/about.css?v=3f1fd066">
+    <link rel="stylesheet" href="css/sections/portfolio.css?v=360a4804">
+    <link rel="stylesheet" href="css/sections/contact.css?v=ab4a88be">
     <link rel="stylesheet" href="css/sections/footer.css?v=a7642c7d">
 </head>
 <body>
@@ -108,21 +144,21 @@
                 <h2 class="section-title">About me</h2>
 
                 <div class="about-grid">
-                    <article class="panel about-card about-background">
+                    <article class="panel about-card about-background" data-glass-spectrum="0">
                         <h3 class="about-card-title">Background</h3>
                         <p>Computer Science and Cybersecurity graduate from UWA (2026) who builds websites and apps, and usually handles the UI/UX design too.</p>
                         <p>Newest projects include the website for Koto Sushi, a Japanese restaurant with two locations in Perth, where customers can browse each location&#x27;s menu, prices and opening hours. Another is Notella, a study web app developed by a team of three using Agile. Earlier work includes STARS, a React Native app built in a UWA unit for the School of Nursing.</p>
                         <p>Design work includes event posters and merchandise as Creative Assistant Director of UWA&#x27;s Malaysian Cultural Society, and digital illustrations published as <a href="https://www.instagram.com/floofing_doodles/" target="_blank" rel="noopener noreferrer">@floofing_doodles</a>.</p>
                     </article>
 
-                    <article class="panel about-card about-education">
+                    <article class="panel about-card about-education" data-glass-spectrum="0">
                         <h3 class="about-card-title">Education</h3>
                         <p class="education-degree">Bachelor of Science<br>Computer Science &amp; Cybersecurity</p>
                         <p class="education-school">University of Western Australia, 2026</p>
                         <p class="education-wam"><strong class="education-wam-score">83.0</strong> <span class="education-wam-label">WAM</span></p>
                     </article>
 
-                    <article class="panel about-card about-work-areas">
+                    <article class="panel about-card about-work-areas" data-glass-spectrum="0">
                         <h3 class="about-card-title">Areas of work</h3>
                         <div class="work-area-list">
                             <div class="work-area">
@@ -144,7 +180,7 @@
                         </div>
                     </article>
 
-                    <article class="panel about-card about-skills">
+                    <article class="panel about-card about-skills" data-glass-spectrum="0">
                         <h3 class="about-card-title">Skills &amp; tools</h3>
                         <p class="skills-hint">Select a tool with a dot to see the projects that use it.</p>
                         <dl class="skill-rows">

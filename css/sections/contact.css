@@ -5,7 +5,7 @@
 /* The space above the heading is for the globe the background draws there
    (js/features/swarm-contact.js); on wide screens it sits beside the form. */
 .section-contact .section-title {
-    margin-top: 12rem;
+    margin-top: 14.5rem;
 }
 
 .contact-body {
@@ -80,7 +80,7 @@
 
 @media (min-width: 601px) {
     .section-contact .section-title {
-        margin-top: 15rem;
+        margin-top: 20rem;
     }
 
     .contact-details {
@@ -105,11 +105,23 @@
     }
 }
 
-@media (min-width: 1201px) {
+/* Small laptop windows and up: the big globe beside the form. The form gets a
+   little narrower on these, so Perth and the envelopes have room next to it. */
+@media (min-width: 961px) {
     .section-contact .section-title {
         margin-top: 2rem;
     }
 
+    .contact-body {
+        max-width: min(900px, calc(100vw - 260px));
+    }
+
+    .contact-detail {
+        flex-basis: 200px;
+    }
+}
+
+@media (min-width: 1201px) {
     .form-row {
         gap: 1rem;
     }

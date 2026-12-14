@@ -35,6 +35,10 @@
     <!-- Styles, in order: variables, base, layout, components, sections.
          Each "asset" placeholder becomes the file path plus a version
          fingerprint, so browsers re-download a file only when it changes (see build.py). -->
+    <!-- Versions of the scripts main.js imports, written by build.py -->
+    <script type="importmap">
+    {{scriptVersions}}
+    </script>
     <link rel="stylesheet" href="{{asset css/tokens.css}}">
     <link rel="stylesheet" href="{{asset css/base.css}}">
     <link rel="stylesheet" href="{{asset css/layout.css}}">

@@ -43,37 +43,32 @@
         var(--panel-shadow);
 }
 
-/* Rim light: a 1px ring (the mask cuts out the middle) lit by a soft spot of
-   light. The spot sits at the top-left until the pointer moves it. Like light
-   through a prism, the lit patch splits a little: warm just up-left of the
-   pointer, cool just down-right. */
+/* Rim light: a 1px border lit by a soft spot of light. The spot sits at the
+   top-left until the pointer moves it. The mask only dims the border away
+   from the spot: nothing is ever painted inside the card. (The light used to
+   fill the whole card with its middle cut out by a mask, and browsers
+   sometimes skipped the cut-out, which showed as a big glowing blob.)
+   Like light through a prism, the top and left edges light up a little warm,
+   the right and bottom ones a little cool. */
 .panel::before {
+    --rim-light: radial-gradient(
+        var(--light-size) circle at var(--light-x, 18%) var(--light-y, 0%),
+        #000,
+        rgb(0 0 0 / 0.72) 23%,
+        rgb(0 0 0 / 0.18) 45%,
+        rgb(0 0 0 / 0.05) 60%,
+        transparent 100%
+    );
+
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
-    padding: 1px;
+    border: 1px solid;
+    border-color: var(--rim-warm) var(--rim-cool) var(--rim-cool) var(--rim-warm);
     border-radius: inherit;
-    background:
-        radial-gradient(
-            calc(var(--light-size) * 0.45) circle at calc(var(--light-x, 18%) - 14px) calc(var(--light-y, 0%) - 14px),
-            var(--spectrum-light-warm),
-            transparent 100%
-        ),
-        radial-gradient(
-            calc(var(--light-size) * 0.45) circle at calc(var(--light-x, 18%) + 14px) calc(var(--light-y, 0%) + 14px),
-            var(--spectrum-light-cool),
-            transparent 100%
-        ),
-        radial-gradient(
-            var(--light-size) circle at var(--light-x, 18%) var(--light-y, 0%),
-            rgb(255 255 255 / var(--glass-rim)),
-            rgb(255 255 255 / calc(var(--glass-rim) * 0.12)) 60%,
-            transparent 100%
-        );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    -webkit-mask-image: var(--rim-light);
+    mask-image: var(--rim-light);
     pointer-events: none;
 }
 

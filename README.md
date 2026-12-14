@@ -87,20 +87,22 @@ stops and says what to fix.
 ## Previewing locally
 
 ```bash
-python3 -m http.server 5502
+python3 scripts/preview.py
 ```
 
 Then open http://localhost:5502. The JavaScript uses modules, which don't load
 from a `file://` address, so it has to be served like this (or with VS Code
-Live Server).
+Live Server). Python's own `python3 -m http.server` drops files when a browser
+asks for many at once, so the background sometimes doesn't load with it.
 
 ## Caching
 
 `build.py` adds a short fingerprint to every CSS and JavaScript link and to
 the icon sprite (`css/tokens.css?v=3e8d998d`), so visitors get a new file as
-soon as it changes. The files that `main.js` imports don't get a fingerprint. GitHub Pages
-caches them for about 10 minutes, so a JavaScript change can take that long to
-reach everyone.
+soon as it changes. The scripts that `main.js` imports get theirs from a list
+in the page's `<head>` (an import map), also written by `build.py`. So run
+`build.py` after any CSS or JavaScript change. GitHub Pages caches the page
+itself for about 10 minutes.
 
 ## Requirements
 

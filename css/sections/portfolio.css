@@ -45,14 +45,10 @@
     content: "";
     position: absolute;
     inset: -0.5px;
-    padding: 1px;
+    border: 1px solid var(--glow-border);
     border-radius: inherit;
-    background:
-        radial-gradient(90px circle at var(--drift) 0%, var(--glow-patch), transparent 100%),
-        linear-gradient(var(--glow-rim), var(--glow-rim));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    -webkit-mask-image: radial-gradient(90px circle at var(--drift) 0%, #000, var(--glow-dimmed) 100%);
+    mask-image: radial-gradient(90px circle at var(--drift) 0%, #000, var(--glow-dimmed) 100%);
     opacity: 0;
     transition: opacity 0.4s ease;
     pointer-events: none;
@@ -70,9 +66,8 @@
 
 @media (hover: hover) {
     .project-tab:hover::before {
-        background:
-            radial-gradient(90px circle at var(--light-x, 50%) var(--light-y, 0%), var(--glow-patch), transparent 100%),
-            linear-gradient(var(--glow-rim), var(--glow-rim));
+        -webkit-mask-image: radial-gradient(90px circle at var(--light-x, 50%) var(--light-y, 0%), #000, var(--glow-dimmed) 100%);
+        mask-image: radial-gradient(90px circle at var(--light-x, 50%) var(--light-y, 0%), #000, var(--glow-dimmed) 100%);
         animation: none;
     }
 }
@@ -179,16 +174,16 @@
    (no pointer) it drifts slowly along the top instead (panel.css). */
 .project-card:has(:focus-visible)::before,
 .project-card.is-centred::before {
-    background:
-        radial-gradient(220px circle at var(--drift) 0%, var(--glow-patch), transparent 100%),
-        linear-gradient(var(--glow-rim), var(--glow-rim));
+    --rim-light: radial-gradient(220px circle at var(--drift) 0%, #000, var(--glow-dimmed) 100%);
+
+    border-color: var(--glow-border);
     animation: drifting-light var(--glow-drift-time) ease-in-out infinite alternate;
 }
 
 .project-card:hover::before {
-    background:
-        radial-gradient(220px circle at var(--light-x, 50%) var(--light-y, 0%), var(--glow-patch), transparent 100%),
-        linear-gradient(var(--glow-rim), var(--glow-rim));
+    --rim-light: radial-gradient(220px circle at var(--light-x, 50%) var(--light-y, 0%), #000, var(--glow-dimmed) 100%);
+
+    border-color: var(--glow-border);
     animation: none;
 }
 
@@ -262,12 +257,10 @@
     content: "";
     position: absolute;
     inset: 0;
-    padding: 1px;
+    border: 1px solid rgb(255 255 255 / 0.5);
     border-radius: inherit;
-    background: radial-gradient(140px circle at var(--light-x, 50%) 0%, rgb(255 255 255 / 0.5), transparent 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    -webkit-mask-image: radial-gradient(140px circle at var(--light-x, 50%) 0%, #000, transparent 100%);
+    mask-image: radial-gradient(140px circle at var(--light-x, 50%) 0%, #000, transparent 100%);
     opacity: 0;
     transition: opacity 0.4s ease;
     pointer-events: none;

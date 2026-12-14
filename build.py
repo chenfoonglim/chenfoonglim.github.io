@@ -204,6 +204,21 @@ def file_version(relative_path):
     return digest[:8]
 
 
+def build_script_versions():
+    """An import map: gives the scripts that main.js imports a fingerprint too.
+
+    The scripts import each other by plain name ('./swarm-about.js'). The map
+    tells the browser to load "swarm-about.js?v=<fingerprint>" instead, so a
+    changed script is fetched again straight away. Very old browsers ignore it.
+    """
+    lines = []
+    for path in sorted((REPO_ROOT / "js").rglob("*.js")):
+        name = path.relative_to(REPO_ROOT).as_posix()
+        if name != "js/main.js":       # has its own link in the template
+            lines.append(f'    "./{name}": "./{name}?v={file_version(name)}"')
+    return '{ "imports": {\n' + ",\n".join(lines) + "\n} }"
+
+
 def indent(text, spaces):
     """Indent every line of a block of HTML, so the generated page stays readable."""
     padding = " " * spaces
@@ -322,26 +337,26 @@ def build_about(profile, tools_file, projects):
     return f"""<h2 class="section-title">{escape(about["title"])}</h2>
 
 <div class="about-grid">
-    <article class="panel about-card about-background">
+    <article class="panel about-card about-background" data-glass-spectrum="0">
         <h3 class="about-card-title">{escape(about["background"]["title"])}</h3>
 {indent(chr(10).join(paragraphs), 8)}
     </article>
 
-    <article class="panel about-card about-education">
+    <article class="panel about-card about-education" data-glass-spectrum="0">
         <h3 class="about-card-title">{escape(education["title"])}</h3>
         <p class="education-degree">{escape(education["degree"])}<br>{escape(education["major"])}</p>
         <p class="education-school">{escape(education["school"])}, {escape(education["year"])}</p>
         <p class="education-wam"><strong class="education-wam-score">{escape(education["wam"])}</strong> <span class="education-wam-label">{escape(education["wamLabel"])}</span></p>
     </article>
 
-    <article class="panel about-card about-work-areas">
+    <article class="panel about-card about-work-areas" data-glass-spectrum="0">
         <h3 class="about-card-title">{escape(about["workAreas"]["title"])}</h3>
         <div class="work-area-list">
 {indent(chr(10).join(work_areas), 12)}
         </div>
     </article>
 
-    <article class="panel about-card about-skills">
+    <article class="panel about-card about-skills" data-glass-spectrum="0">
         <h3 class="about-card-title">{escape(about["skillsTitle"])}</h3>
         <p class="skills-hint">{escape(about["skillsHint"])}</p>
         <dl class="skill-rows">
@@ -582,6 +597,7 @@ def main():
         "copyright": escape(profile["site"]["copyright"]),
     }
     blocks = {
+        "scriptVersions": build_script_versions(),
         "nav": build_nav(profile),
         "hero": build_hero(profile),
         "about": build_about(profile, tools_file, projects),

@@ -61,7 +61,7 @@
    curved glass disc and springs three variables after it (--disc-angle:
    which way the light comes from, --disc-light: how strong). Drawn in two
    layers:
-     ::before            the rim catching the light: brightest facing the
+     ::before, ::after   the rim catching the light: brightest facing the
                          lamp, fading round both sides, with a faint
                          warm/cool split and a small glint on the far side
      .hero-photo-bevel   a very soft pie slice of light inside the glass,
@@ -79,41 +79,43 @@
     background: rgb(var(--glass-tint-rgb) / var(--glass-tint-top));
 }
 
-/* The ring is cut with one round mask (the panel's rectangle cut-out
-   doesn't fit a circle and let the light spill over the face). */
+/* Two thin rings, one warm and one cool, turned slightly apart: white where
+   they overlap, a hint of colour to each side. They are real borders that a
+   mask dims away from the lamp, so no light can spill over the face. */
+.hero-photo-circle::before,
+.hero-photo-circle::after {
+    --rim-light: conic-gradient(
+        from calc(var(--disc-angle) + var(--ring-turn)),
+        rgb(0 0 0 / calc(0.67 * var(--disc-light))) 0deg,
+        rgb(0 0 0 / calc(0.13 * var(--disc-light))) 45deg,
+        rgb(0 0 0 / 0.02) 100deg,
+        rgb(0 0 0 / 0.02) 155deg,
+        rgb(0 0 0 / calc(0.16 * var(--disc-light))) 180deg,
+        rgb(0 0 0 / 0.02) 205deg,
+        rgb(0 0 0 / 0.02) 260deg,
+        rgb(0 0 0 / calc(0.13 * var(--disc-light))) 315deg,
+        rgb(0 0 0 / calc(0.67 * var(--disc-light))) 360deg
+    );
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 1px solid;
+    border-radius: 50%;
+    -webkit-mask-image: var(--rim-light);
+    mask-image: var(--rim-light);
+    pointer-events: none;
+}
+
 .hero-photo-circle::before {
-    padding: 0;
-    background:
-        conic-gradient(
-            from calc(var(--disc-angle) - 14deg),
-            rgb(255 200 165 / calc(0.32 * var(--disc-light))) 0deg,
-            transparent 50deg,
-            transparent 310deg,
-            rgb(255 200 165 / calc(0.32 * var(--disc-light))) 360deg
-        ),
-        conic-gradient(
-            from calc(var(--disc-angle) + 14deg),
-            rgb(155 192 255 / calc(0.32 * var(--disc-light))) 0deg,
-            transparent 50deg,
-            transparent 310deg,
-            rgb(155 192 255 / calc(0.32 * var(--disc-light))) 360deg
-        ),
-        conic-gradient(
-            from var(--disc-angle),
-            rgb(255 255 255 / calc(0.75 * var(--disc-light))) 0deg,
-            rgb(255 255 255 / calc(0.22 * var(--disc-light))) 45deg,
-            rgb(255 255 255 / 0.04) 100deg,
-            rgb(255 255 255 / 0.04) 155deg,
-            rgb(255 255 255 / calc(0.3 * var(--disc-light))) 180deg,
-            rgb(255 255 255 / 0.04) 205deg,
-            rgb(255 255 255 / 0.04) 260deg,
-            rgb(255 255 255 / calc(0.22 * var(--disc-light))) 315deg,
-            rgb(255 255 255 / calc(0.75 * var(--disc-light))) 360deg
-        );
-    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 1.75px), #000 calc(100% - 0.5px));
-    -webkit-mask-composite: source-over;
-    mask: radial-gradient(closest-side, transparent calc(100% - 1.75px), #000 calc(100% - 0.5px));
-    mask-composite: add;
+    --ring-turn: -10deg;
+    border-color: rgb(255 228 210);
+}
+
+.hero-photo-circle::after {
+    --ring-turn: 10deg;
+    border-color: rgb(214 229 255);
 }
 
 /* The light inside the glass: a very soft pie slice that fans out from
@@ -228,16 +230,16 @@
 /* In use: the rim glows, like the project cards. The bright patch
    follows the mouse; with keyboard focus it drifts slowly instead. */
 .social-link:focus-visible::before {
-    background:
-        radial-gradient(40px circle at var(--drift) 0%, var(--glow-patch), transparent 100%),
-        linear-gradient(var(--glow-rim), var(--glow-rim));
+    --rim-light: radial-gradient(40px circle at var(--drift) 0%, #000, var(--glow-dimmed) 100%);
+
+    border-color: var(--glow-border);
     animation: drifting-light var(--glow-drift-time) ease-in-out infinite alternate;
 }
 
 .social-link:hover::before {
-    background:
-        radial-gradient(50px circle at var(--light-x, 50%) var(--light-y, 0%), var(--glow-patch), transparent 100%),
-        linear-gradient(var(--glow-rim), var(--glow-rim));
+    --rim-light: radial-gradient(50px circle at var(--light-x, 50%) var(--light-y, 0%), #000, var(--glow-dimmed) 100%);
+
+    border-color: var(--glow-border);
     animation: none;
 }
 

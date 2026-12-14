@@ -20,6 +20,7 @@
 }
 
 .about-card {
+    --color-text-muted: #9ca5b0;     /* a little lighter here: bright dots of the background pass behind the cards */
     min-width: 0;
     padding: clamp(1.5rem, 3vw, 2.25rem);
 }
@@ -214,14 +215,10 @@ button.skill-tag::before {
     content: "";
     position: absolute;
     inset: 0;
-    padding: 1px;
+    border: 1px solid var(--glow-border);
     border-radius: inherit;
-    background:
-        radial-gradient(var(--light-size) circle at var(--light-x, 50%) var(--light-y, 0%), var(--glow-patch), transparent 100%),
-        linear-gradient(var(--glow-rim), var(--glow-rim));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    -webkit-mask-image: radial-gradient(var(--light-size) circle at var(--light-x, 50%) var(--light-y, 0%), #000, var(--glow-dimmed) 100%);
+    mask-image: radial-gradient(var(--light-size) circle at var(--light-x, 50%) var(--light-y, 0%), #000, var(--glow-dimmed) 100%);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;

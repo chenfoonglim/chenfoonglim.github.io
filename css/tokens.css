@@ -72,10 +72,10 @@
     --glass-spectrum:
         inset 1.5px 1.5px 0 -0.25px rgb(var(--spectrum-warm-rgb) / 0.1),
         inset -1.5px -1.5px 0 -0.25px rgb(var(--spectrum-cool-rgb) / 0.12);
-    /* The rim light's colour split near the pointer: warm on one side of the
-       lit patch, cool on the other (stronger than the resting edge) */
-    --spectrum-light-warm: rgb(255 196 160 / 0.5);
-    --spectrum-light-cool: rgb(150 190 255 / 0.55);
+    /* The light on a card's rim near the pointer: warm on the top and left
+       edges, cool on the right and bottom ones (panel.css) */
+    --rim-warm: rgb(255 234 220 / 0.8);
+    --rim-cool: rgb(220 232 255 / 0.8);
 
     /* The simple fill used by small glass pieces (tabs, outlined button, icon buttons) */
     --glass-fill: linear-gradient(180deg, rgb(var(--ink-rgb) / 0.05), rgb(var(--ink-rgb) / 0.018));
@@ -95,8 +95,8 @@
 
     /* Hovered or selected items: the rim glows, and a brighter patch drifts
        slowly along the top (panel.css) */
-    --glow-rim: rgb(255 255 255 / 0.16);      /* the whole rim */
-    --glow-patch: rgb(255 255 255 / 0.55);    /* the drifting patch */
+    --glow-border: rgb(255 255 255 / 0.62);   /* the rim at the patch */
+    --glow-dimmed: rgb(0 0 0 / 0.26);         /* how much of it is left far from the patch */
     --glow-drift-time: 9s;                    /* one sway, left to right */
 
     /* Particle swarm behind the page (js/features/swarm.js): colour of resting particles */
