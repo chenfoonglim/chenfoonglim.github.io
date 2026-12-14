@@ -14,12 +14,16 @@
    dots light up, like a moving sign.
    ============================================================ */
 
-const GRID_SPACING_DESKTOP = 17;     // pixels between dots
-const GRID_SPACING_TABLET = 15;
-const GRID_SPACING_PHONE = 13;
-const SMALLEST_DOT = 1.1;            // in a valley
-const LARGEST_DOT = 4.4;             // on a hill
-const PIXEL_SIZE = 7.5;              // a fully lit dot
+// Pixels between dots. Closer together makes smaller, sharper icons; very large
+// windows get a little more, so there are enough particles to fill them.
+const GRID_SPACING_DESKTOP = 12;
+const GRID_SPACING_TABLET = 11;
+const GRID_SPACING_PHONE = 10;
+// Dot sizes, as a share of that
+const SMALLEST_DOT = 0.075;          // in a valley
+const LARGEST_DOT = 0.26;            // on a hill
+const PIXEL_SIZE = 0.46;             // a fully lit dot
+const BESIDE_HEADING_FROM = 901;     // window width; narrower ones show one icon above it (same as in about.css)
 const TURN_TIME = 4200;              // milliseconds each icon stays bright
 const BRIGHT = 0.85;
 const DIM = 0.5;
@@ -141,7 +145,7 @@ export function createAboutShape(swarm) {
         const needed = widthOf(CODE);
         // Beside the heading: as far out as the cards reach, or the window's edge if the icon needs more.
         const hasRoom = left - container.left >= needed + spacing;
-        const isNarrow = left - spacing < needed;
+        const isNarrow = view.width < BESIDE_HEADING_FROM || left - spacing < needed;
         places = {
             isNarrow: isNarrow,
             codeX: (left + (hasRoom ? container.left : 0)) / 2,
@@ -210,14 +214,14 @@ export function createAboutShape(swarm) {
         const facing = (heightAt(dotX[i] + 24, pageY + 24) - height) * 2.4;
         const lit = Math.min(1, Math.max(0, 0.5 + facing * 0.6 + height * 0.35));
         const lift = HILL_LIFT * (1 - (1 - ICON_RIDES) * Math.min(1, light[i] * 2));
-        const size = SMALLEST_DOT + (LARGEST_DOT - SMALLEST_DOT) * lit * lit;
+        const size = (SMALLEST_DOT + (LARGEST_DOT - SMALLEST_DOT) * lit * lit) * spacing;
 
         // Scaled up to cancel the perspective, so the dots land where they should on the screen.
         const undoPerspective = (view.cameraDistance + depth) / view.cameraDistance;
         out.x = dotX[i] * undoPerspective;
         out.y = (dotY[i] - height * lift) * undoPerspective;
         out.z = depth;
-        out.size = size + Math.max(0, PIXEL_SIZE - size) * Math.min(1, light[i] * 1.15);
+        out.size = size + Math.max(0, PIXEL_SIZE * spacing - size) * Math.min(1, light[i] * 1.15);
         out.light = Math.max(light[i], HILL_LIGHT * lit * lit);
         out.firm = Math.min(1, 0.4 + light[i] * 2);
     }
