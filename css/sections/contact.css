@@ -2,6 +2,12 @@
    contact.css: the three contact detail cards and the form.
    ============================================================ */
 
+/* The space above the heading is for the globe the background draws there
+   (js/features/swarm-contact.js); on wide screens it sits beside the form. */
+.section-contact .section-title {
+    margin-top: 12rem;
+}
+
 .contact-body {
     max-width: 900px;
     margin: 0 auto;
@@ -73,6 +79,10 @@
 }
 
 @media (min-width: 601px) {
+    .section-contact .section-title {
+        margin-top: 15rem;
+    }
+
     .contact-details {
         flex-direction: row;
         flex-wrap: wrap;
@@ -96,6 +106,10 @@
 }
 
 @media (min-width: 1201px) {
+    .section-contact .section-title {
+        margin-top: 2rem;
+    }
+
     .form-row {
         gap: 1rem;
     }

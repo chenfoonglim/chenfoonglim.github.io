@@ -6,6 +6,9 @@
    in the accent colour, like text in a code editor), sweeps round the
    left of the page, and loosens into a brushstroke on its way out at
    the front. The particles flow along it, so code keeps turning into paint.
+   The change is spread over most of the ribbon: each particle leaves its
+   line at its own moment and drifts over slowly, so there is no spot where
+   code suddenly becomes paint.
    About a tenth of the particles float around it as loose dust.
    ============================================================ */
 
@@ -13,8 +16,9 @@ const SHARE_IN_RIBBON = 0.95;
 const ARC_START = 62 * Math.PI / 180;      // where the ribbon comes in (0 = right, 90 = top, 180 = left)
 const ARC_END = 305 * Math.PI / 180;       // where it would leave; both ends are off screen
 const JOURNEY_TIME = 120000;               // milliseconds for a particle to travel the whole ribbon
-const CODE_UNTIL = 0.42;                   // share of the way round where the code starts to loosen
-const BRUSH_FROM = 0.6;                    // and where it is fully a brushstroke
+const CODE_UNTIL = 0.14;                   // share of the way round where the first particles leave their line
+const LOOSEN_SPREAD = 0.2;                 // the last ones leave this much further on
+const LOOSEN_TIME = 0.36;                  // how much of the way each one takes to become paint
 const STROKE_ENDS = 0.8;                   // the bristles run dry from here on, each at its own moment
 
 const CODE_LINES_DESKTOP = 11;
@@ -31,6 +35,7 @@ export function createHomeShape(swarm) {
     const line = new Float32Array(count);          // -1..1: which line of code
     const bristle = new Float32Array(count);       // about -1..1: which bristle of the brush
     const smear = new Float32Array(count);         // how far the brush drags it along
+    const loosenAt = new Float32Array(count);      // where it starts to leave its line of code
     const runsDry = new Float32Array(count);       // where its bristle leaves no more paint
     const loose = new Float32Array(count);         // off the surface of the ribbon
     const codeLight = new Float32Array(count);
@@ -87,6 +92,7 @@ export function createHomeShape(swarm) {
                 bristle[i] = (Math.random() * 2 - 1) * 1.6;
             }
             smear[i] = (Math.random() - 0.5) * 0.06;
+            loosenAt[i] = CODE_UNTIL + Math.random() * LOOSEN_SPREAD;
             // Neighbouring hairs run dry at different places.
             const hair = Math.sin(Math.round(spread * BRISTLES) * 12.9898) * 43758.5453;
             runsDry[i] = STROKE_ENDS + (hair - Math.floor(hair)) * 0.09 + (Math.random() - 0.5) * 0.02;
@@ -144,7 +150,7 @@ export function createHomeShape(swarm) {
 
         // Slower toward the end, so paint is laid on thicker than code.
         const place = 0.05 + 0.9 * (1 - Math.pow(1 - share, 1.65));
-        const paint = smoothStep((place - CODE_UNTIL) / (BRUSH_FROM - CODE_UNTIL));
+        const paint = smoothStep((place - loosenAt[i]) / LOOSEN_TIME);
         const at = place + smear[i] * paint;
         const angle = ARC_START + (ARC_END - ARC_START) * at;
         const cosine = Math.cos(angle);
@@ -155,14 +161,9 @@ export function createHomeShape(swarm) {
         const halfWidth = view.height * (CODE_WIDTH + (BRUSH_WIDTH * press - CODE_WIDTH) * paint);
         const across = (line[i] + (bristle[i] - line[i]) * paint) * halfWidth;
 
-        // Step sideways from the path, at a right angle to it.
-        let outX = cosine * path.high;
-        let outY = -sine * path.wide;
-        const length = Math.sqrt(outX * outX + outY * outY);
-        outX /= length;
-        outY /= length;
-        const x = cosine * path.wide + outX * across;
-        const y = -sine * path.high + outY * across + loose[i] * view.height * 0.003 * paint;
+        // Step sideways: the lines are ovals inside each other, so they never cross in the tight bend.
+        const x = cosine * (path.wide + across);
+        const y = -sine * (path.high + across) + loose[i] * view.height * 0.003 * paint;
 
         // The top of the oval is far away and the bottom is close. The ribbon also
         // rolls a little, so one edge is nearer than the other.

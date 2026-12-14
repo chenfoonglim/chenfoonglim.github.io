@@ -97,7 +97,7 @@ const MAX_SPEED = 4.5;               // speed limit for reactions (pixels per fr
 const TRAVEL_SPEED = 0.012;          // particles far from home may go a little faster: this much per pixel away
 
 // Text with no card behind it. Particles passing behind it shrink and dim, so it stays easy to read.
-const QUIET_TEXT = '.hero-greeting, .hero-name, .hero-role, .hero-tagline, .section-title, .section-subtitle';
+const QUIET_TEXT = '.hero-greeting, .hero-name, .hero-role, .hero-tagline, .hero-copy-cv, .section-title, .section-subtitle, .contact-form label';
 const QUIET_EDGE = 26;               // pixels around the text over which they fade back
 const QUIET_SIZE = 0.5;
 
@@ -118,8 +118,7 @@ export function initSwarm() {
     const colors = readBackgroundColors();
     const fillStyles = makeFillStyles(colors);
     const drawColors = {
-        bright: function (opacity) { return rgba(colors.accentLight, opacity); },
-        text: function (opacity) { return rgba(colors.text, opacity); }
+        bright: function (opacity) { return rgba(colors.accentLight, opacity); }
     };
 
     let width = 0;
@@ -277,7 +276,7 @@ export function initSwarm() {
         drawnOnTop.fill(0);
         drawnOnTop[shown] = 1;
         updateShapes(1);
-        const scatter = reduceMotion ? 2 : 20;
+        const scatter = reduceMotion ? 0.6 : 20;
         for (let i = 0; i < count; i++) {
             findHome(i);
             currentSize[i] = home.size;
@@ -822,7 +821,6 @@ function readBackgroundColors() {
     return {
         accentLight: readCssColor('--color-accent-light', [169, 196, 238]),
         accent: readCssColor('--color-accent', [143, 179, 232]),
-        text: readCssColor('--color-text', [238, 241, 245]),
         rest: readCssColor('--particle-color', [142, 152, 164]),
         restOpacity: parseFloat(readCssValue('--particle-opacity')) || 0.16
     };
